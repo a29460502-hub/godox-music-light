@@ -11,8 +11,16 @@ eq('k2 nid', k2.nid, 0x7f); eq('k2 enc', x(k2.enc), '9f589181a0f50de73c8070c7a6d
 eq('k3', x(G.k3(h('f7a2a44f8e8a8029064f173ddc1e2b00'))), 'ff046958233db014');
 eq('k4', G.k4(h('3216d1509884b533248541792b877f98')), 0x38);
 eq('power off', x(G.godoxPower(false)), 'fe01ffffffffff48');
-eq('cct 80% 3700K（對照原專案）', x(G.godoxCct(80, 3700)).slice(0, 12), 'f05025320000');
-eq('cct 10000K', x(G.godoxCct(61, 10000)).slice(0, 12), 'f03d64320000');
+eq('cct 75% 5600K', x(G.godoxCct(75, 5600)), 'f04b38320000003c');
+eq('cct GM -100', x(G.godoxCct(61, 3700, -100)), 'f03d25ce009c006b');
+eq('cct GM +100', x(G.godoxCct(61, 3700, 100)), 'f03d259600640040');
+eq('fx v3 蠟燭', x(G.godoxFxV3(10, 80, { speed: 60 })), 'f7075000053c9c');
+eq('fx v3 閃光燈 色相202', x(G.godoxFxV3(5, 61, { speed: 50, option: 1, option_value: 202 })), 'f70d3d00003200000100ca643a');
+eq('fx v3 閃光燈 預設', x(G.godoxFxV3(5, 61, { speed: 50 })), 'f70d3d00003200000041ff32fb');
+eq('fx v3 雷閃電', x(G.godoxFxV3(6, 70, { temperature: 56 })), 'f70a4600011300083865');
+eq('fx v3 SOS', x(G.godoxFxV3(16, 70, { option: 0, option_value: 32 })), 'f70a46000b0020ff3275');
+eq('fx v3 彩光循環', x(G.godoxFxV3(3, 70, { speed: 30 })), 'f70846000c1e32aa');
+eq('fx v3 警車', x(G.godoxFxV3(15, 70)), 'f70846000a000049');
 eq('effect（對照原專案）', x(G.godoxEffect(6, 61, 50)), 'f33d0632ffffff11');
 eq('rgb 紅', JSON.stringify(G.rgbwToHsi(100, 0, 0, 0)), '{"hue":0,"sat":100,"level":1}');
 eq('rgb 藍+白', JSON.stringify(G.rgbwToHsi(0, 0, 50, 50)), '{"hue":240,"sat":50,"level":0.5}');

@@ -164,13 +164,60 @@
     const h = clamp(hue, 0, 360);
     return godoxFrame(0xf1, [clamp(bright, 0, 100), h & 0xff, h >> 8, clamp(sat, 0, 100), 0], 0);
   }
-  /** 色溫（0xF0）：kelvin 以 100K 為單位；gm 為 -100~100，送出時換成 0~100（50 = 不偏色） */
-  function godoxCct(bright, kelvin, gm = 0) {
-    return godoxFrame(0xf0, [clamp(bright, 0, 100), clamp(kelvin / 100, 0, 255), clamp(50 + gm / 2, 0, 100), 0, 0], 0);
+  /** 色溫（0xF0）：kelvin 以 100K 為單位；gm 為 -100~100（負＝偏綠，正＝偏洋紅），編碼同 Godox App */
+  function godoxCct(bright, kelvin, gm = 0, supportsGm = true) {
+    const g = clamp(gm, -100, 100);
+    return godoxFrame(0xf0, [clamp(bright, 0, 100), clamp(kelvin / 100, 0, 255), (g + 50) & 0xff, 0, supportsGm ? g & 0xff : 0], 0);
   }
   /** 燈內建光效（0xF3）：亮度、光效代碼、速度 */
   const godoxEffect = (symbol, bright, speed = 0) =>
     godoxFrame(0xf3, [clamp(bright, 0, 100), clamp(symbol, 0, 255), clamp(speed, 0, 255)]);
+  /** V3 變長指令：cmd、長度、資料、CRC */
+  function godoxV3(cmd, data) {
+    const p = [cmd, data.length + 3, ...data];
+    return [...p, godoxCrc(p)];
+  }
+  /* 新一代光效（0xF7，Fixture 的 fxVersion = 1，ML100R 屬於這種）。
+     symbol = Godox 光效目錄 id − 1；送出的是對照表裡的 selector，不是 symbol。
+     參數順序與預設值照 Godox App（參考 binary-person/ha-godox-mesh, MIT） */
+  const FX_V3 = {
+    3: [12, ['speed', 'sat']],                                                // 彩光循環
+    4: [13, ['speed', 'sat']],                                                // 派對
+    5: [0, ['speed', 'trigger', 'mode', 'option', 'option_value', 'gm']],     // 閃光燈
+    6: [1, ['frequency', 'trigger', 'twinkling', 'temperature']],             // 雷閃電
+    7: [2, ['speed', 'light_dark']],                                          // 多雲
+    8: [3, ['speed', 'option', 'option_value', 'gm']],                        // 壞燈泡
+    9: [4, ['speed', 'option']],                                              // 電視機
+    10: [5, ['speed']],                                                       // 蠟燭
+    11: [6, ['speed']],                                                       // 火
+    12: [7, ['speed', 'ember']],                                              // 煙花
+    13: [8, ['speed', 'ember', 'trigger', 'option', 'option_value', 'gm']],   // 爆炸
+    14: [9, ['speed', 'option', 'option_value', 'gm']],                       // 焊接
+    15: [10, ['mode', 'color']],                                              // 警車
+    16: [11, ['option', 'option_value', 'gm']],                               // SOS
+  };
+  const FX_V3_DEF = { speed: 50, sat: 50, mode: 0, trigger: 0, option: 0, option_value: 50, gm: 50, frequency: 19, twinkling: 8, temperature: 65, light_dark: 30, ember: 50, color: 0 };
+  const FX_V3_EXTRA = { 5: { option_value: 65 }, 12: { speed: 10, ember: 1 }, 13: { option_value: 65 }, 14: { option_value: 65 } };
+  /** p：{speed, option(0=色溫,1=色相), option_value(色溫÷100 或色相), temperature, …}，沒給的用 App 預設值 */
+  function godoxFxV3(symbol, bright, p = {}) {
+    const e = FX_V3[symbol];
+    if (!e) return null;
+    const [sel, names] = e;
+    const v = { ...FX_V3_DEF, ...(FX_V3_EXTRA[symbol] || {}) };
+    for (const k of names) if (p[k] != null) v[k] = p[k];
+    if (names.includes('gm') && p.gm == null) v.gm = v.option === 1 ? 100 : 50;
+    const b = Math.max(0, Math.min(100, bright));
+    const pct = Math.floor(b), tenths = Math.min(9, Math.round((b - pct) * 10));
+    const body = [pct, tenths, sel];
+    for (const k of names) {
+      if (k === 'option_value') {
+        if (v.option === 1) { const h = clamp(v[k], 0, 0xffff); body.push(h >> 8, h & 0xff); }
+        else body.push(clamp(v[k], 0, 255), 0xff);
+      } else body.push(clamp(v[k], 0, 255));
+    }
+    return godoxV3(0xf7, body);
+  }
+  const fxV3Params = symbol => (FX_V3[symbol] || [0, []])[1];
   /** RGBW（各 0~100）換成 HSI：色相、飽和度、亮度倍率（0~1）。白色越多飽和度越低 */
   function rgbwToHsi(r, g, b, w = 0) {
     const R = r / 100, Gc = g / 100, B = b / 100, W = w / 100;
@@ -297,7 +344,7 @@
 
   root.GodoxCore = {
     aesEncrypt, cmac, ccmEncrypt, ccmDecrypt, k2, k3, k4, makeKeys, hex, fromHex, be,
-    VENDOR_OPCODE, godoxPower, godoxHsi, godoxCct, godoxEffect, rgbwToHsi, networkPdu, upperTransport, proxySegments,
+    VENDOR_OPCODE, godoxPower, godoxHsi, godoxCct, godoxEffect, godoxFxV3, fxV3Params, godoxV3, rgbwToHsi, networkPdu, upperTransport, proxySegments,
     parseBeacon, isFilterStatus, parseMeshJson, BeatDetector, ColorMapper,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

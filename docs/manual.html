@@ -184,7 +184,7 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
   <section class="panel" id="p-fx" role="tabpanel" aria-labelledby="tab-fx" hidden>
     <div class="slider" data-key="speed" data-label="速度" data-min="0" data-max="100" data-step="1"></div>
     <div class="play"><button id="fxPlay" aria-pressed="false">▶ 播放</button></div>
-    <p class="hint">光效指令照社群資料推算，ML100R 還沒實測</p>
+    <p class="hint">光效顏色固定 6500K；要換顏色請用首頁的燈控程式</p>
     <div class="fx" id="fxGrid"></div>
   </section>
 
@@ -428,7 +428,7 @@ function applyRgb() {
   setPreview(`hsl(${c.hue} ${c.sat}% ${100 - c.sat / 2}%)`);
   want(G.godoxHsi(S.bright * c.level, c.hue, c.sat));
 }
-function applyFx() { if (fxOn) want(G.godoxEffect(S.fx, S.bright, S.speed)); }
+function applyFx() { if (fxOn) want(G.godoxFxV3(S.fx - 1, S.bright, { speed: S.speed })); }   // ML100R：新一代光效（0xF7），代碼 = 目錄 id − 1
 const APPLY = { cct: applyCct, hsi: applyHsi, rgb: applyRgb, fx: applyFx, music: () => {} };
 function manual(fn) { return () => { stopMusic(); if (!power) { power = true; renderPower(); sendFrame(G.godoxPower(true)); } fn(); }; }
 function applyTab() { if (power && S.tab !== 'music') APPLY[S.tab](); }

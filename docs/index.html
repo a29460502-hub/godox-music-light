@@ -474,20 +474,29 @@ const pendingFrames = new Map();   // addr -> frame
 const lastKey = new Map();         // addr -> 上次送出的內容
 const powered = new Map();         // addr -> 燈目前是開(true)/關(false)
 const shown = new Map();           // addr -> 畫面上目前的狀態（燈卡預覽用）
-function frameFor(st) {
+function frameFor(st, light) {
   const k = opts.master / 100;
   if (st.m === 'cct') return G.godoxCct(st.i * k, st.k, st.gm || 0);
   if (st.m === 'hsi') return G.godoxHsi(st.i * k, st.h, st.s);
-  if (st.m === 'fx') return G.godoxEffect(st.fx, st.i * k, st.sp);
+  if (st.m === 'fx') {
+    const sym = st.fx - 1;   // Godox 光效目錄 id − 1
+    if (light && light.fxv === 0) return G.godoxEffect(sym, st.i * k, Math.round((st.sp || 0) / 34));   // 舊一代（0xF3），速度只有 0~2 檔
+    const names = G.fxV3Params(sym), p = { speed: st.sp };
+    if (names.includes('option_value')) { p.option = st.c === 'hsi' ? 1 : 0; p.option_value = st.c === 'hsi' ? st.h : Math.round(st.k / 100); }
+    if (names.includes('temperature')) p.temperature = Math.round(st.k / 100);
+    return G.godoxFxV3(sym, Math.round(st.i * k), p);
+  }
   return null;
 }
+const lightAt = addr => lights().find(l => l.address === addr);
 function applyState(addr, st, immediate) {
   if (!st) return;
   shown.set(addr, st); paintLamp(addr);
   if (!link.ready) return;
   if (st.m === 'off') { pendingFrames.delete(addr); if (powered.get(addr) !== false) { sendTo(addr, G.godoxPower(false)); powered.set(addr, false); lastKey.delete(addr); } return; }
   if (powered.get(addr) === false) { sendTo(addr, G.godoxPower(true)); powered.set(addr, true); lastKey.delete(addr); }
-  const f = frameFor(st);
+  const f = frameFor(st, lightAt(addr));
+  if (!f) return;
   if (immediate) { pendingFrames.delete(addr); sendFrame(addr, f); } else pendingFrames.set(addr, f);
 }
 function sendFrame(addr, f) { const k = f.join(','); if (lastKey.get(addr) === k) return; lastKey.set(addr, k); sendTo(addr, f); }
@@ -536,12 +545,12 @@ $('powerBtn').onclick = () => {
 };
 
 // ======================================================================= 匯入金鑰
-function useMesh(text, names = {}) {
+function useMesh(text, names = {}, fxv = {}) {
   try {
     const c = G.parseMeshJson(text);
     if (!c) throw new Error('找不到已配對的 Godox 燈');
     if (!G.makeKeys(c.netKey, c.appKey)) throw new Error('金鑰格式不正確');
-    for (const l of c.lights) if (names[l.address]) l.name = names[l.address];
+    for (const l of c.lights) { if (names[l.address]) l.name = names[l.address]; l.fxv = fxv[l.address] != null ? fxv[l.address] : 1; }
     c.lights.sort((a, b) => a.address - b.address);
     cfg = c; store.set('godox.cfg', cfg); store.set('godox.seq', 0); link.seq = 0;
     // 還沒動過的範例程式，依實際燈數重建
@@ -573,14 +582,14 @@ $('dbFile').addEventListener('change', async e => {
     for (const [id, t] of projects) {
       try { const c = G.parseMeshJson(t); if (c && (!best || c.lights.length > best.c.lights.length)) best = { id, t, c }; } catch {}
     }
-    const names = {};
+    const names = {}, fxv = {};
     if (best) try {
-      const n = db.exec('SELECT address, name FROM Node WHERE projectId = ' + Number(best.id));
-      if (n.length) for (const [a, nm] of n[0].values) if (nm) names[a] = nm;
+      const n = db.exec('SELECT n.address, n.name, f.fxVersion FROM Node n LEFT JOIN Fixture f ON upper(f.id) = upper(n.deviceType) WHERE n.projectId = ' + Number(best.id));
+      if (n.length) for (const [a, nm, v] of n[0].values) { if (nm) names[a] = nm; if (v != null) fxv[a] = +v; }
     } catch {}
     db.close();
     if (!best) throw new Error('檔案裡找不到已配對的 Godox 燈');
-    useMesh(best.t, names);
+    useMesh(best.t, names, fxv);
   } catch (err) { $('keyInfo').textContent = '匯入失敗：' + err.message; $('keyInfo').style.color = 'var(--bad)'; }
   e.target.value = '';
 });
@@ -713,7 +722,7 @@ const FX = [
   [4, '彩光循環', '<path d="M19 12a7 7 0 01-12 5M5 12a7 7 0 0112-5"/><path d="M17 3v4h-4M7 21v-4h4"/>'],
   [5, '派對', '<circle cx="12" cy="13" r="5.5"/><path d="M12 3v4.5M3 13h3M18 13h3M12 18.5V21"/>'],
 ];
-const DEF = { cct: { m: 'cct', k: 5600, gm: 0, i: 70 }, hsi: { m: 'hsi', h: 0, s: 100, i: 70 }, fx: { m: 'fx', fx: 6, sp: 50, i: 70 }, off: { m: 'off' } };
+const DEF = { cct: { m: 'cct', k: 5600, gm: 0, i: 70 }, hsi: { m: 'hsi', h: 0, s: 100, i: 70 }, fx: { m: 'fx', fx: 6, sp: 50, i: 70, c: 'cct', k: 6500, h: 0 }, off: { m: 'off' } };
 const SWATCH = [[0, 100], [28, 100], [55, 100], [110, 100], [180, 100], [230, 100], [280, 100], [320, 100]];
 let ec = -1, el = 0;   // 編輯中的步驟、燈
 function openCue(i) {
@@ -779,9 +788,19 @@ function renderLightEditor() {
   if (m === 'fx') {
     const g = add(); g.className = 'fx';
     g.innerHTML = FX.map(([s, n, ic]) => `<button data-s="${s}" aria-pressed="${st.fx === s}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${ic}</svg></span>${n}</button>`).join('');
-    g.querySelectorAll('button').forEach(b => b.onclick = () => { st.fx = +b.dataset.s; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); changed(true); });
-    slider(add(), { label: '速度', min: 0, max: 100, step: 1, get: () => st.sp, set: v => { st.sp = v; changed(); } });
-    const n = add(); n.className = 'note'; n.textContent = '光效指令照社群資料推算，ML100R 還沒實測';
+    g.querySelectorAll('button').forEach(b => b.onclick = () => { st.fx = +b.dataset.s; renderLightEditor(); changed(true); });
+    if (st.c == null) Object.assign(st, { c: 'cct', k: 6500, h: 0 });
+    const names = G.fxV3Params(st.fx - 1);
+    if (names.includes('speed')) slider(add(), { label: '速度', min: 0, max: 100, step: 1, get: () => st.sp, set: v => { st.sp = v; changed(); } });
+    if (names.includes('option_value')) {
+      const sg = add(); sg.className = 'seg'; sg.style.gridTemplateColumns = '1fr 1fr';
+      sg.innerHTML = `<button data-c="cct" aria-pressed="${st.c !== 'hsi'}">CCT</button><button data-c="hsi" aria-pressed="${st.c === 'hsi'}">HSI</button>`;
+      sg.querySelectorAll('button').forEach(b => b.onclick = () => { st.c = b.dataset.c; renderLightEditor(); changed(true); });
+    }
+    if (names.includes('temperature') || (names.includes('option_value') && st.c !== 'hsi'))
+      slider(add(), { label: '色溫', min: 1800, max: 10000, step: 100, unit: 'K', track: 'linear-gradient(90deg,#f5c48f,#fbe2c5 25%,#fff 45%,#e9eefc 65%,#a9b9fb)', get: () => st.k, set: v => { st.k = v; changed(); } });
+    if (names.includes('option_value') && st.c === 'hsi')
+      slider(add(), { label: '色相', min: 0, max: 360, step: 1, unit: '°', track: 'linear-gradient(90deg,#e33,#ee3,#3e3,#3ee,#33e,#e3e,#e33)', get: () => st.h, set: v => { st.h = v; changed(); } });
   }
   slider(add(), { label: '亮度', min: 0, max: 100, step: 1, unit: '%', get: () => st.i, set: v => { st.i = v; changed(); } });
 }
@@ -841,7 +860,7 @@ function validState(s) {
   if (s.m === 'off') return { m: 'off' };
   if (s.m === 'cct') return { m: 'cct', k: Math.round(n(s.k, 1800, 10000, 5600) / 100) * 100, gm: n(s.gm, -100, 100, 0), i: n(s.i, 0, 100, 70) };
   if (s.m === 'hsi') return { m: 'hsi', h: n(s.h, 0, 360, 0), s: n(s.s, 0, 100, 100), i: n(s.i, 0, 100, 70) };
-  if (s.m === 'fx') return { m: 'fx', fx: n(s.fx, 0, 255, 6), sp: n(s.sp, 0, 100, 50), i: n(s.i, 0, 100, 70) };
+  if (s.m === 'fx') return { m: 'fx', fx: n(s.fx, 0, 255, 6), sp: n(s.sp, 0, 100, 50), i: n(s.i, 0, 100, 70), c: s.c === 'hsi' ? 'hsi' : 'cct', k: Math.round(n(s.k, 1800, 10000, 6500) / 100) * 100, h: n(s.h, 0, 360, 0) };
   return null;
 }
 function importProgram(text) {
