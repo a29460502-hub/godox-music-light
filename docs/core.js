@@ -1,0 +1,280 @@
+// 神牛音樂燈：加密、Godox 協定、節拍偵測、顏色映射（純 JavaScript，瀏覽器和 Node 都能跑）
+// Godox 協定改寫自 SegulaLabs/ha-godox-ble-mesh（MIT License, Copyright (c) 2026 Guy）。
+(function (root) {
+  'use strict';
+
+  // ---------------------------------------------------------------- AES-128（只需加密）
+  const SBOX = new Uint8Array(256);
+  (function buildSbox() {
+    // 由 GF(2^8) 反元素 + 仿射轉換產生，避免手抄表格出錯
+    let p = 1, q = 1;
+    do {
+      p = p ^ ((p << 1) & 0xff) ^ (p & 0x80 ? 0x1b : 0);
+      q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 0xff;
+      if (q & 0x80) q ^= 0x09;
+      const x = q ^ ((q << 1 | q >> 7) & 0xff) ^ ((q << 2 | q >> 6) & 0xff) ^
+        ((q << 3 | q >> 5) & 0xff) ^ ((q << 4 | q >> 4) & 0xff);
+      SBOX[p] = (x ^ 0x63) & 0xff;
+    } while (p !== 1);
+    SBOX[0] = 0x63;
+  })();
+  const RCON = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36];
+  const xtime = b => ((b << 1) ^ (b & 0x80 ? 0x1b : 0)) & 0xff;
+
+  function expandKey(key) {
+    const w = Array.from(key);
+    for (let i = 16; i < 176; i += 4) {
+      let t = w.slice(i - 4, i);
+      if (i % 16 === 0) {
+        t = [t[1], t[2], t[3], t[0]].map(b => SBOX[b]);
+        t[0] ^= RCON[i / 16 - 1];
+      }
+      for (let j = 0; j < 4; j++) w.push(w[i - 16 + j] ^ t[j]);
+    }
+    return w;
+  }
+
+  function aesEncrypt(key, block) {
+    const rk = expandKey(key);
+    let s = Array.from(block, (b, i) => b ^ rk[i]);
+    for (let round = 1; round <= 10; round++) {
+      s = s.map(b => SBOX[b]);
+      const t = s.slice();
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) t[c * 4 + r] = s[((c + r) % 4) * 4 + r];
+      s = t;
+      if (round !== 10) {
+        for (let c = 0; c < 4; c++) {
+          const [a0, a1, a2, a3] = s.slice(c * 4, c * 4 + 4);
+          const all = a0 ^ a1 ^ a2 ^ a3;
+          s[c * 4] = a0 ^ all ^ xtime(a0 ^ a1);
+          s[c * 4 + 1] = a1 ^ all ^ xtime(a1 ^ a2);
+          s[c * 4 + 2] = a2 ^ all ^ xtime(a2 ^ a3);
+          s[c * 4 + 3] = a3 ^ all ^ xtime(a3 ^ a0);
+        }
+      }
+      for (let i = 0; i < 16; i++) s[i] ^= rk[round * 16 + i];
+    }
+    return s;
+  }
+
+  // ---------------------------------------------------------------- CMAC / CCM
+  function cmac(key, msg) {
+    const dbl = b => {
+      const out = new Array(16);
+      let carry = 0;
+      for (let i = 15; i >= 0; i--) { out[i] = ((b[i] << 1) & 0xff) | carry; carry = b[i] >> 7; }
+      if (b[0] & 0x80) out[15] ^= 0x87;
+      return out;
+    };
+    const k1 = dbl(aesEncrypt(key, new Array(16).fill(0))), k2 = dbl(k1);
+    const n = Math.max(1, Math.ceil(msg.length / 16));
+    const complete = msg.length > 0 && msg.length % 16 === 0;
+    let x = new Array(16).fill(0);
+    for (let i = 0; i < n; i++) {
+      const block = new Array(16).fill(0);
+      const start = i * 16, end = Math.min(start + 16, msg.length);
+      for (let j = start; j < end; j++) block[j - start] = msg[j];
+      if (i === n - 1) {
+        if (complete) for (let j = 0; j < 16; j++) block[j] ^= k1[j];
+        else { block[end - start] = 0x80; for (let j = 0; j < 16; j++) block[j] ^= k2[j]; }
+      }
+      x = aesEncrypt(key, x.map((v, j) => v ^ block[j]));
+    }
+    return x;
+  }
+
+  function ccmParts(key, nonce, plain, micLen) {
+    let x = aesEncrypt(key, [((micLen - 2) / 2) << 3 | 1, ...nonce, plain.length >> 8, plain.length & 0xff]);
+    for (let i = 0; i < plain.length; i += 16) {
+      for (let j = 0; j < 16 && i + j < plain.length; j++) x[j] ^= plain[i + j];
+      x = aesEncrypt(key, x);
+    }
+    const ctr = c => aesEncrypt(key, [0x01, ...nonce, c >> 8, c & 0xff]);
+    const s0 = ctr(0);
+    return { mic: x.slice(0, micLen).map((v, j) => v ^ s0[j]), ctr };
+  }
+
+  function ctrXor(ctr, data) {
+    const out = Array.from(data);
+    for (let i = 0, c = 1; i < out.length; i += 16, c++) {
+      const ks = ctr(c);
+      for (let j = 0; j < 16 && i + j < out.length; j++) out[i + j] ^= ks[j];
+    }
+    return out;
+  }
+
+  function ccmEncrypt(key, nonce, plain, micLen) {
+    const { mic, ctr } = ccmParts(key, nonce, plain, micLen);
+    return [...ctrXor(ctr, plain), ...mic];
+  }
+
+  function ccmDecrypt(key, nonce, data, micLen) {
+    if (data.length < micLen) return null;
+    const ctr0 = ccmParts(key, nonce, [], micLen).ctr;
+    const plain = ctrXor(ctr0, data.slice(0, data.length - micLen));
+    const { mic } = ccmParts(key, nonce, plain, micLen);
+    const got = data.slice(data.length - micLen);
+    return mic.every((v, i) => v === got[i]) ? plain : null;
+  }
+
+  // ---------------------------------------------------------------- Mesh 金鑰
+  const utf8 = s => Array.from(new TextEncoder().encode(s));
+  const s1 = m => cmac(new Array(16).fill(0), m);
+  const hex = a => Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+  const fromHex = s => (s.replace(/\s/g, '').match(/../g) || []).map(h => parseInt(h, 16));
+  const be = (v, n) => Array.from({ length: n }, (_, i) => (v >>> (8 * (n - 1 - i))) & 0xff);
+
+  function k2(n) {
+    const t = cmac(s1(utf8('smk2')), n);
+    const t1 = cmac(t, [0x00, 0x01]);
+    const t2 = cmac(t, [...t1, 0x00, 0x02]);
+    const t3 = cmac(t, [...t2, 0x00, 0x03]);
+    return { nid: t1[15] & 0x7f, enc: t2, priv: t3 };
+  }
+  const k3 = n => cmac(cmac(s1(utf8('smk3')), n), [...utf8('id64'), 1]).slice(8);
+  const k4 = n => cmac(cmac(s1(utf8('smk4')), n), [...utf8('id6'), 1])[15] & 0x3f;
+
+  function makeKeys(netHex, appHex) {
+    const net = fromHex(netHex), app = fromHex(appHex);
+    if (net.length !== 16 || app.length !== 16) return null;
+    const { nid, enc, priv } = k2(net);
+    return {
+      net, app, nid, enc, priv, aid: k4(app), networkId: k3(net),
+      beaconKey: cmac(cmac(s1(utf8('nkbk')), net), [...utf8('id128'), 1]),
+    };
+  }
+
+  // ---------------------------------------------------------------- Godox 指令
+  function godoxCrc(data) {
+    let crc = 0;
+    for (const b of data) {
+      crc ^= b;
+      for (let i = 0; i < 8; i++) crc = crc & 1 ? (crc >> 1) ^ 0x8c : crc >> 1;
+    }
+    return crc;
+  }
+  function godoxFrame(cmd, data, end = 0xff) {
+    const body = [cmd, ...data, ...new Array(5 - data.length).fill(0xff), end];
+    return [...body, godoxCrc(body)];
+  }
+  const VENDOR_OPCODE = [0xf0, 0x11, 0x02];
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+  const godoxPower = on => godoxFrame(0xfe, [on ? 0 : 1]);
+  function godoxHsi(bright, hue, sat) {
+    const h = clamp(hue, 0, 360);
+    return godoxFrame(0xf1, [clamp(bright, 0, 100), h & 0xff, h >> 8, clamp(sat, 0, 100), 0], 0);
+  }
+
+  // ---------------------------------------------------------------- Mesh 封包
+  const pecb = (k, iv, rnd) => aesEncrypt(k.priv, [0, 0, 0, 0, 0, ...be(iv, 4), ...rnd.slice(0, 7)]);
+
+  function networkPdu(k, iv, ctl, ttl, seq, src, dst, transport, proxy = false) {
+    const ctlTtl = (ctl ? 0x80 : 0) | (ttl & 0x7f);
+    const nonce = [proxy ? 3 : 0, proxy ? 0 : ctlTtl, ...be(seq, 3), ...be(src, 2), 0, 0, ...be(iv, 4)];
+    const enc = ccmEncrypt(k.enc, nonce, [...be(dst, 2), ...transport], ctl ? 8 : 4);
+    const hdr = [ctlTtl, ...be(seq, 3), ...be(src, 2)];
+    const p = pecb(k, iv, enc);
+    return [((iv & 1) << 7) | k.nid, ...hdr.map((b, i) => b ^ p[i]), ...enc];
+  }
+
+  function upperTransport(k, iv, seq, src, dst, access) {
+    const nonce = [1, 0, ...be(seq, 3), ...be(src, 2), ...be(dst, 2), ...be(iv, 4)];
+    return [0x40 | k.aid, ...ccmEncrypt(k.app, nonce, access, 4)];
+  }
+
+  function proxySegments(type, pdu, chunk = 20) {
+    const room = chunk - 1;
+    if (pdu.length <= room) return [[type, ...pdu]];
+    const parts = [];
+    for (let i = 0; i < pdu.length; i += room) parts.push(pdu.slice(i, i + room));
+    return parts.map((p, i) => [((i === 0 ? 1 : i === parts.length - 1 ? 3 : 2) << 6) | type, ...p]);
+  }
+
+  function parseBeacon(k, pdu) {
+    if (pdu.length !== 22 || pdu[0] !== 1 || hex(pdu.slice(2, 10)) !== hex(k.networkId)) return null;
+    if (hex(cmac(k.beaconKey, pdu.slice(1, 14)).slice(0, 8)) !== hex(pdu.slice(14, 22))) return null;
+    return ((pdu[10] << 24) | (pdu[11] << 16) | (pdu[12] << 8) | pdu[13]) >>> 0;
+  }
+
+  function isFilterStatus(k, iv, pdu) {
+    if (pdu.length < 14 || (pdu[0] & 0x7f) !== k.nid) return false;
+    for (const cand of [iv, iv - 1]) {
+      if (cand < 0 || (cand & 1) !== pdu[0] >> 7) continue;
+      const p = pecb(k, cand, pdu.slice(7));
+      const hdr = pdu.slice(1, 7).map((b, i) => b ^ p[i]);
+      const nonce = [3, 0, ...hdr.slice(1, 6), 0, 0, ...be(cand, 4)];
+      const plain = ccmDecrypt(k.enc, nonce, pdu.slice(7), 8);
+      if (plain && plain.length >= 3) return plain[2] === 0x03;
+    }
+    return false;
+  }
+
+  /** 解析 Godox App 的 meshJson；只挑公司代碼 0211 的節點 */
+  function parseMeshJson(text) {
+    const m = JSON.parse(text);
+    const lights = (m.nodes || []).filter(n => String(n.cid || '').toLowerCase() === '0211')
+      .map(n => ({ name: n.name || n.unicastAddress, address: parseInt(n.unicastAddress, 16) }));
+    if (!m.netKeys || !m.appKeys || !lights.length) return null;
+    return { netKey: m.netKeys[0].key, appKey: m.appKeys[0].key, lights };
+  }
+
+  // ---------------------------------------------------------------- 節拍偵測
+  class BeatDetector {
+    constructor(sampleRate, fftSize) {
+      Object.assign(this, { sampleRate, fftSize, sensitivity: 1.5, minBeatGap: 0.18 });
+      this.prev = null; this.hist = []; this.lastBeat = -1; this.peak = 1e-6;
+    }
+    /** mag：線性振幅陣列；time：秒 */
+    process(mag, time) {
+      const binHz = this.sampleRate / this.fftSize;
+      const band = (lo, hi) => {
+        const a = Math.max(0, Math.floor(lo / binHz)), b = Math.min(mag.length, Math.floor(hi / binHz));
+        let s = 0;
+        for (let i = a; i < b; i++) s += mag[i] * mag[i];
+        return b > a ? Math.sqrt(s / (b - a)) : 0;
+      };
+      const total = band(20, 250) + band(250, 2000) + band(2000, 10000);
+      this.peak = Math.max(this.peak * 0.999, total);
+      const level = total / this.peak;
+
+      const fc = Math.min(mag.length, Math.floor(2000 / binHz));
+      let flux = 0;
+      if (this.prev) for (let i = 0; i < fc; i++) flux += Math.max(0, mag[i] - this.prev[i]);
+      this.prev = Array.from(mag.slice(0, fc));
+      this.hist.push(flux);
+      if (this.hist.length > 43) this.hist.shift();
+      const avg = this.hist.reduce((a, b) => a + b, 0) / this.hist.length;
+      const beat = flux > avg * this.sensitivity && flux > 1e-3 && time - this.lastBeat > this.minBeatGap;
+      if (beat) this.lastBeat = time;
+
+      let num = 0, den = 1e-9;
+      for (let i = 0; i < mag.length; i++) { num += i * binHz * mag[i]; den += mag[i]; }
+      return { level, beat, centroid: num / den };
+    }
+  }
+
+  class ColorMapper {
+    constructor() {
+      Object.assign(this, { mode: 'beat', hueStep: 60, minBright: 0.15, maxBright: 1, smooth: 0.6 });
+      this.hue = 0; this.bright = 0; this.flash = 0;
+    }
+    update(f) {
+      if (this.mode === 'beat') {
+        if (f.beat) { this.hue = (this.hue + this.hueStep) % 360; this.flash = 1; }
+      } else {
+        const c = Math.min(1, Math.max(0, (Math.log2(Math.max(f.centroid, 100)) - Math.log2(200)) / 5));
+        this.hue = this.hue * this.smooth + c * 280 * (1 - this.smooth);
+      }
+      this.flash *= 0.8;
+      this.bright = this.bright * this.smooth + Math.max(f.level, this.flash) * (1 - this.smooth);
+      const i = this.minBright + (this.maxBright - this.minBright) * Math.min(this.bright, 1);
+      return { hue: this.hue, sat: 1, bright: i };
+    }
+  }
+
+  root.GodoxCore = {
+    aesEncrypt, cmac, ccmEncrypt, ccmDecrypt, k2, k3, k4, makeKeys, hex, fromHex, be,
+    VENDOR_OPCODE, godoxPower, godoxHsi, networkPdu, upperTransport, proxySegments,
+    parseBeacon, isFilterStatus, parseMeshJson, BeatDetector, ColorMapper,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,6 @@
+{
+  "net_key": "從 meshJson 的 netKeys[0].key 複製",
+  "app_key": "從 meshJson 的 appKeys[0].key 複製",
+  "lights": [258],
+  "src_address": 1280
+}

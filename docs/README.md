@@ -1,0 +1,9 @@
+# 神牛音樂燈（網頁版）
+
+用 iPhone 的 Bluefy 瀏覽器開啟，就能用麥克風聽音樂，再透過藍牙讓 Godox ML100R 跟著變色。不用安裝 App，也不用簽名。
+
+- `index.html`：介面、Web Bluetooth、麥克風
+- `core.js`：AES/CMAC/CCM、Godox 協定、節拍偵測（`node test.js` 可以跑測試）
+- `vendor/`：sql.js 1.13.0（MIT），用來讀 GodoxLight.db
+
+網頁必須放在 HTTPS 網址上（藍牙和麥克風都要求 HTTPS），例如 GitHub Pages。

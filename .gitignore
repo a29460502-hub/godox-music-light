@@ -1,0 +1,8 @@
+ios/*.xcodeproj
+build/
+Payload/
+*.ipa
+.DS_Store
+python/godox_config.json
+python/*.state.json
+__pycache__/

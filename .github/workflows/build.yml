@@ -1,0 +1,30 @@
+name: Build iOS app
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: brew install xcodegen && xcodegen generate
+      - name: Run unit tests (simulator)
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -m1 -o 'iPhone [^(]*' | sed 's/ *$//')
+          xcodebuild test -project GodoxMusicLight.xcodeproj -scheme GodoxMusicLight \
+            -destination "platform=iOS Simulator,name=$SIM" CODE_SIGNING_ALLOWED=NO | tail -40
+          exit ${PIPESTATUS[0]}
+      - name: Build unsigned IPA
+        run: |
+          xcodebuild build -project GodoxMusicLight.xcodeproj -scheme GodoxMusicLight \
+            -configuration Release -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/GodoxMusicLight.app Payload/
+          zip -qr GodoxMusicLight.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GodoxMusicLight-ipa
+          path: ios/GodoxMusicLight.ipa

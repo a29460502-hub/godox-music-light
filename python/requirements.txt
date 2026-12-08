@@ -1,0 +1,5 @@
+numpy
+sounddevice      # 麥克風 / 系統音訊輸入
+bleak            # 藍牙（--output godox）
+cryptography     # Bluetooth Mesh 加密（--output godox）
+pyserial         # 只有 --output enttec 才需要
