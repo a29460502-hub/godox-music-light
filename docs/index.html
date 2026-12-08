@@ -17,30 +17,28 @@ button:focus-visible,input:focus-visible,label.btn:focus-within{outline:2px soli
 .app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 svg{display:block}
 
-/* 頂列 */
-.top{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 14px 4px 18px}
+.top{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 14px 4px 18px}
 .title{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:500;min-height:44px;text-align:left}
 .title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
 .icon-btn svg{width:28px;height:28px}
-.livebtn{min-height:38px;padding:0 14px;border-radius:19px;background:var(--acc);color:var(--acc-ink);font-size:15px;font-weight:700}
 .linkbar{display:flex;align-items:center;gap:8px;padding:0 18px 6px;color:var(--dim);font-size:14px;min-height:34px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
 .dot.on{background:var(--ok)}.dot.busy{background:var(--acc)}
 .linkbar button{color:var(--acc);min-height:34px;padding:0 4px}
-
-/* 分頁 */
 .tabs{display:flex;gap:30px;padding:6px 18px 0}
 .tab{min-height:48px;font-size:19px;color:#9a9a9a;position:relative}
 .tab[aria-selected=true]{color:var(--acc)}
 .tab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:2px;background:var(--acc)}
 .panel{flex:1;padding:14px 14px 28px}
 .panel[hidden]{display:none}
+.hint{color:var(--dim);font-size:13px;text-align:center;margin:8px 0 0}
 
 /* 設備 */
+.grouphead{display:flex;justify-content:space-between;align-items:center;color:#bbb;font-size:15px;font-weight:600;margin:16px 4px 8px}
+.grouphead small{color:var(--dim);font-weight:400;font-size:13px}
 .dcard{background:var(--card);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}
 .drow{display:grid;grid-template-columns:56px 1fr 52px 32px;gap:12px;align-items:center}
-.drow.all{grid-template-columns:56px 1fr 52px 32px}
 .thumb{width:56px;height:56px;border-radius:10px;background:#5b5b5b;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;position:relative;overflow:hidden}
 .thumb .face{position:absolute;inset:11px;border-radius:50%;box-shadow:0 0 0 3px #e6e6e6,0 0 0 6px #bdbdbd}
 .thumb .tagc{position:absolute;left:3px;top:3px;font-size:11px;background:#0008;border-radius:4px;padding:0 4px;line-height:16px}
@@ -55,62 +53,73 @@ svg{display:block}
 .bright{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:8px;color:#bbb;font-size:15px}
 .bright span{display:flex;align-items:center;gap:6px;min-width:66px;font-variant-numeric:tabular-nums}
 .bright span svg{width:20px;height:20px}
-.hint{color:var(--dim);font-size:13px;text-align:center;margin:6px 0 0}
 
 /* 場景 */
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.scard{background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;border:2px solid transparent;position:relative}
+.scard{background:var(--card);border-radius:14px;overflow:hidden;text-align:left;display:flex;flex-direction:column;border:2px solid transparent}
 .scard.cur{border-color:var(--acc)}
-.scard .sw5{display:flex;height:74px}
-.scard .sw5 i{flex:1}
+.sw5{display:flex;height:74px}
+.sw5 i{flex:1}
 .scard .lbl{display:flex;align-items:center;gap:6px;padding:8px 6px 8px 12px;min-height:48px}
 .scard .lbl b{flex:1;font-size:16px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scard .lbl small{color:var(--dim);font-size:12px}
 .scard .ed{width:40px;height:40px;display:grid;place-items:center;border-radius:9px;color:#bbb}
 .scard .ed svg{width:18px;height:18px}
-.addcard{min-height:124px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--acc);font-size:16px}
+.addcard{min-height:124px;border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--acc);font-size:16px;padding:10px}
 .addcard span{width:52px;height:52px;border-radius:12px;background:#333;display:grid;place-items:center;color:#fff}
 .addcard span svg{width:26px;height:26px}
 .sec{font-size:15px;color:#bbb;margin:22px 2px 10px;font-weight:600}
 .tplrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .tplb{min-height:78px;border-radius:12px;background:var(--card2);text-align:left;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.tplb[aria-pressed=true]{outline:2px solid var(--acc)}
 .tplb b{font-size:15px}
 .tplb small{color:var(--dim);font-size:12px;line-height:1.35}
 .strip{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:auto}
 .strip i{flex:1}
 
-/* 程式 */
-.progbar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:10px}
-.progname{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:600;min-height:44px;text-align:left}
-.progname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.progname svg{width:12px;height:12px;flex:none}
-.player{background:var(--card);border-radius:16px;padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.play{width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
-.play svg{width:26px;height:26px}
-.play.on{background:#4a4a4a}
-.pinfo b{display:block;font-size:17px;font-weight:600}
-.pinfo small{color:#bbb;font-size:13px}
-.prog{height:4px;border-radius:2px;background:#444;margin-top:6px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--acc)}
-.go{min-height:52px;padding:0 16px;border-radius:10px;background:var(--btn);font-size:17px;font-weight:600}
-.go.ready{background:var(--acc2);color:#fff}
-.opts{display:flex;gap:8px;padding:10px 0 4px;flex-wrap:wrap}
+/* 歌曲 */
+.songbar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:10px}
+.songname{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:600;min-height:44px;text-align:left}
+.songname span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songname svg{width:12px;height:12px;flex:none}
+.audiocard{background:var(--card);border-radius:16px;padding:12px}
+.wave{position:relative;height:96px;border-radius:10px;background:#141414;overflow:hidden;touch-action:none;cursor:pointer}
+.wave canvas{width:100%;height:100%;display:block}
+.clock{display:flex;justify-content:space-between;align-items:baseline;margin:8px 2px 2px;font-variant-numeric:tabular-nums}
+.clock b{font-size:26px;font-weight:700}
+.clock small{color:var(--dim);font-size:14px}
+.transport{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;margin-top:10px}
+.tbtn{height:52px;border-radius:12px;background:var(--btn);display:grid;place-items:center}
+.tbtn svg{width:22px;height:22px}
+.startbtn{height:64px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+.startbtn svg{width:24px;height:24px}
+.startbtn.on{background:#c0392b;color:#fff}
+.markbtn{height:52px;padding:0 14px;border-radius:12px;background:var(--btn);font-weight:700;font-size:15px}
+.opts{display:flex;gap:8px;padding:10px 0 2px;flex-wrap:wrap}
 .pill{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid #4a4a4a;color:#bbb;font-size:14px}
 .pill[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-.cues{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.cue{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 10px 10px 12px;border:2px solid transparent;text-align:left;width:100%}
+.pill.danger[aria-pressed=true]{border-color:#c0392b;background:#c0392b;color:#fff}
+.noaudio{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;height:96px;border-radius:10px;border:1.5px dashed #555;color:var(--acc);font-size:16px;cursor:pointer;text-align:center;padding:0 10px}
+.noaudio small{color:var(--dim);font-size:12px}
+.noaudio input{display:none}
+.actions2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.actions2 button{min-height:48px;border-radius:12px;background:var(--card);font-size:15px;font-weight:600;color:#ddd}
+.cues{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.cue{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:9px 10px;border:2px solid transparent;text-align:left;width:100%}
 .cue.cur{border-color:var(--acc)}
-.cue .n{font-size:20px;font-weight:700;color:#9a9a9a;text-align:center}
-.cue.cur .n{color:var(--acc)}
-.cue .meta{font-size:13px;color:#aaa;margin-bottom:6px}
-.chipsrow{display:flex;flex-wrap:wrap;gap:6px}
+.cue .tm{font-variant-numeric:tabular-nums;line-height:1.2}
+.cue .tm b{display:block;font-size:16px}
+.cue .tm small{color:var(--dim);font-size:11px}
+.cue.cur .tm b{color:var(--acc)}
+.chipsrow{display:flex;flex-wrap:wrap;gap:5px}
 .lchip{display:flex;align-items:center;gap:4px;font-size:12px;color:#ddd;background:#1c1c1c;border-radius:6px;padding:2px 6px 2px 3px}
 .lchip i{width:16px;height:16px;border-radius:4px;flex:none}
-.lchip.same{color:#666}
+.lchip.same{display:none}
+.cue .fade{font-size:11px;color:var(--dim);margin-top:4px}
 .edit{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--btn)}
 .edit svg{width:20px;height:20px}
-.addcue{min-height:52px;border:1.5px dashed #555;border-radius:12px;color:#bbb;font-size:16px}
-.empty{color:var(--dim);text-align:center;padding:24px 10px;font-size:15px}
+.empty{color:var(--dim);text-align:center;padding:22px 10px;font-size:15px}
+.count{position:fixed;inset:0;z-index:30;background:#000c;display:none;place-items:center;font-size:160px;font-weight:800;color:#fff}
+.count.on{display:grid}
 
 /* 滑桿 */
 .slider{margin:0 0 20px}
@@ -123,8 +132,8 @@ svg{display:block}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;--track:linear-gradient(90deg,#e6e6e6 var(--p,50%),#3a3a3a var(--p,50%))}
 input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--track)}
 input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--track)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--knob,#111);border:6px solid #fff;box-shadow:0 0 0 2px #111}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--knob,#111);border:6px solid #fff;box-shadow:0 0 0 2px #111}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#111;border:6px solid #fff;box-shadow:0 0 0 2px #111}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#111;border:6px solid #fff;box-shadow:0 0 0 2px #111}
 input[type=range]:disabled{opacity:.35}
 
 /* 抽屜 */
@@ -132,7 +141,6 @@ input[type=range]:disabled{opacity:.35}
 .sheet-bg.open{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#1e1e1e;border-radius:16px 16px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 22px);transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;z-index:11}
 .sheet.open{transform:none;visibility:visible;transition:transform .25s}
-.sheet.top2{z-index:13}.sheet-bg.top2{z-index:12}
 .grab{width:56px;height:6px;border-radius:3px;background:#555;margin:0 auto 14px}
 .sheet h2{font-size:18px;margin:6px 0 10px}
 .sheet p{color:var(--dim);font-size:14px;margin:6px 0 12px}
@@ -156,10 +164,12 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
 .ltabs{display:flex;background:var(--tabs);border-radius:10px;overflow-x:auto;margin:6px 0 8px;scrollbar-width:none}
 .ltab{flex:1 0 auto;min-height:50px;padding:0 12px;color:#aaa;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
 .ltab i{width:12px;height:12px;border-radius:3px}
+.ltab small{font-size:11px;color:#777}
 .ltab[aria-selected=true]{color:var(--acc)}
 .ltab[aria-selected=true]::after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;border-radius:2px;background:var(--acc)}
-.selbar{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--dim);font-size:13px}
-.selbar button{min-height:34px;padding:0 12px;border-radius:7px;background:var(--btn);color:#ddd;font-size:13px}
+.selbar{display:flex;gap:6px;justify-content:space-between;align-items:center;margin:0 0 12px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+.selbar span:last-child{display:flex;gap:6px}
+.selbar button{min-height:34px;padding:0 10px;border-radius:7px;background:var(--btn);color:#ddd;font-size:13px}
 .selbar button[aria-pressed=true]{background:var(--acc2);color:#fff}
 .seg{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;margin:0 0 18px;border:1.5px solid #444;border-radius:7px;overflow:hidden}
 .seg button{min-height:44px;font-size:15px;color:#bbb;border-left:1.5px solid #444}
@@ -177,63 +187,18 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
 .fx button[aria-pressed=true]{color:#fff}
 .fx button[aria-pressed=true] span{border-color:var(--acc);color:var(--acc)}
 .offmsg{color:var(--dim);text-align:center;padding:22px 0 26px}
-.unit{display:inline-grid;grid-template-columns:1fr 1fr;border:1.5px solid #444;border-radius:7px;overflow:hidden;margin:0 0 10px}
-.unit button{min-height:36px;min-width:64px;color:#bbb;font-size:14px}
-.unit button[aria-pressed=true]{background:var(--acc2);color:#fff}
-.center{text-align:center}
+.timebox{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.timebox .tt{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+.timebox .tt b{font-size:24px}
+.timebox .tt small{color:var(--dim)}
+.nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.nudge button{min-height:40px;border-radius:8px;background:var(--btn);font-size:14px}
 .fromscene{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none;align-items:center}
 .fromscene small{color:var(--dim);flex:none;font-size:13px}
 .fromscene button{flex:none;min-height:36px;padding:0 10px 0 6px;border-radius:8px;background:var(--card2);display:flex;align-items:center;gap:6px;font-size:14px}
 .fromscene button i{width:20px;height:20px;border-radius:4px}
-.tap{display:block;width:100%;min-height:120px;border-radius:16px;background:var(--btn);font-size:24px;font-weight:700;margin:6px 0 18px}
+.tap{display:block;width:100%;min-height:110px;border-radius:16px;background:var(--btn);font-size:24px;font-weight:700;margin:6px 0 18px}
 .tap:active{background:var(--acc2)}
-
-/* 現場模式 */
-.live{position:fixed;inset:0;background:#0d0d0d;z-index:20;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 12px calc(env(safe-area-inset-bottom) + 10px)}
-.live.open{display:flex}
-.live-top{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;margin-bottom:6px}
-.live-top b{font-size:17px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.live-top small{display:block;color:#888;font-size:13px}
-.bo{min-height:44px;padding:0 16px;border-radius:9px;background:#2a2a2a;color:#ddd;font-weight:700}
-.bo[aria-pressed=true]{background:#c0392b;color:#fff}
-.lsec{color:#888;font-size:13px;margin:10px 2px 6px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.lscroll{flex:1;overflow:auto;padding:2px}
-.tile{position:relative;min-height:84px;border-radius:12px;overflow:hidden;background:#1d1d1d;border:3px solid transparent;text-align:left;display:flex;flex-direction:column}
-.tile.cur{border-color:var(--acc)}
-.tile .sw5{display:flex;flex:1;min-height:46px}
-.tile .sw5 i{flex:1}
-.tile span{padding:6px 10px;font-size:14px;color:#ddd;background:#1d1d1d;display:flex;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden}
-.live-ctl{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;padding-top:10px}
-.live-ctl button{min-height:78px;border-radius:14px;background:#262626;font-size:18px;font-weight:700;color:#eee}
-.live-ctl .lp{background:var(--acc);color:#1a1a1a}
-.live-ctl .lp.on{background:#444;color:#fff}
-.live-ctl .ln.ready{background:var(--acc2);color:#fff}
-.lbar{height:4px;border-radius:2px;background:#333;margin-top:8px;overflow:hidden}
-.lbar i{display:block;height:100%;width:0;background:var(--acc)}
-
-.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-@media (orientation:landscape){.pads{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
-.pad{position:relative;min-height:112px;border-radius:14px;overflow:hidden;background:#1d1d1d;border:3px solid transparent;text-align:left;display:flex;flex-direction:column}
-.pad.cur{border-color:var(--acc);box-shadow:0 0 0 2px #0d0d0d inset}
-.pad .sw5{display:flex;flex:1;min-height:64px}
-.pad .sw5 i{flex:1}
-.pad span{padding:7px 10px;font-size:16px;font-weight:600;color:#eee;background:#1d1d1d;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}
-.pad kbd{font:700 13px -apple-system,sans-serif;min-width:22px;height:22px;border-radius:6px;background:#333;color:#ddd;display:inline-grid;place-items:center;padding:0 5px;flex:none}
-.pad.cur kbd{background:var(--acc);color:#1a1a1a}
-.react{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:#181818;border-radius:12px;padding:8px 10px;margin:10px 0 0}
-.react b{font-size:14px;color:#bbb;font-weight:600}
-.react .seg{margin:0}
-.react .seg button{min-height:40px}
-.react small{grid-column:1/3;color:#777;font-size:12px}
-.beat{display:inline-block;width:10px;height:10px;border-radius:50%;background:#333;margin-left:6px;vertical-align:middle;transition:background .08s}
-.beat.on{background:var(--acc)}
-.live-ctl2{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding-top:10px}
-.live-ctl2 button{min-height:76px;border-radius:14px;background:#262626;font-size:18px;font-weight:700;color:#eee;user-select:none;-webkit-user-select:none;touch-action:none}
-.live-ctl2 .flash{background:#f2f2f2;color:#111}
-.live-ctl2 .flash.held{background:#fff;box-shadow:0 0 24px #fff}
-.keyhint{color:#666;font-size:12px;text-align:center;margin-top:8px}
-details.lprog summary{color:#888;font-size:13px;min-height:36px;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:92vw;display:flex;align-items:center;gap:12px}
 .toast.show{opacity:1}
 .toast.act{pointer-events:auto}
@@ -246,47 +211,56 @@ details.lprog summary{color:#888;font-size:13px;min-height:36px;margin-top:12px}
   <header class="top">
     <button class="title" id="setupBtn" aria-label="連線與匯入"><span id="projName">神牛燈控</span>
       <svg viewBox="0 0 12 8" width="12" height="8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button>
-    <button class="livebtn" id="liveBtn">現場控台</button>
     <button class="icon-btn" id="shareBtn" aria-label="匯入或分享">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5V19h16.5l2-8.5H7.2L5 19"/><path d="M3 6.5h6l2 2h7.5v2"/></svg>
     </button>
-    <button class="icon-btn" id="menuBtn" aria-label="更多">
+    <button class="icon-btn" id="menuBtn" aria-label="連線設定">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="4.5" cy="6.5" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor"/><path d="M9 6.5h11M9 12h11M9 17.5h11"/></svg>
     </button>
   </header>
   <div class="linkbar"><i class="dot" id="linkDot"></i><span id="linkText">未連線</span><button id="linkBtn">連線</button></div>
 
   <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-song" aria-controls="p-song">歌曲燈控</button>
     <button class="tab" role="tab" id="tab-dev" aria-controls="p-dev">設備</button>
     <button class="tab" role="tab" id="tab-scene" aria-controls="p-scene">場景</button>
-    <button class="tab" role="tab" id="tab-prog" aria-controls="p-prog">燈控程式</button>
   </nav>
 
-  <section class="panel" id="p-dev" role="tabpanel" aria-labelledby="tab-dev"><div id="devList"></div></section>
-
-  <section class="panel" id="p-scene" role="tabpanel" aria-labelledby="tab-scene" hidden>
-    <div class="scenes" id="sceneList"></div>
-    <div class="sec">常用範本（依你的燈數產生）</div>
-    <div class="tplrow" id="sceneTpl"></div>
-  </section>
-
-  <section class="panel" id="p-prog" role="tabpanel" aria-labelledby="tab-prog" hidden>
-    <div class="progbar">
-      <button class="progname" id="progBtn" aria-haspopup="dialog"><span id="progName">燈控程式</span><svg viewBox="0 0 12 8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button>
+  <section class="panel" id="p-song" role="tabpanel" aria-labelledby="tab-song">
+    <div class="songbar"><button class="songname" id="songBtn" aria-haspopup="dialog"><span id="songName">歌曲</span><svg viewBox="0 0 12 8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button></div>
+    <div class="audiocard">
+      <div id="waveBox"></div>
+      <div class="clock"><b id="clockT">0:00.0</b><small id="clockB"></small></div>
+      <div class="transport">
+        <button class="tbtn" id="rewBtn" aria-label="回到開頭"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="startbtn" id="startBtn"></button>
+        <button class="markbtn" id="markBtn">＋加在這裡</button>
+      </div>
+      <div class="opts">
+        <button class="pill" id="bpmBtn">♩ 120 BPM</button>
+        <button class="pill" id="cntBtn" aria-pressed="true">倒數 3 秒</button>
+        <button class="pill" id="snapBtn" aria-pressed="true">對齊節拍</button>
+        <button class="pill" id="previewBtn" aria-pressed="true">編輯時燈同步</button>
+        <button class="pill danger" id="boBtn" aria-pressed="false">全黑</button>
+      </div>
     </div>
-    <div class="player">
-      <button class="play" id="playBtn" aria-label="播放"></button>
-      <div class="pinfo"><b id="pTitle">停止</b><small id="pSub"></small><div class="prog"><i id="pBar"></i></div></div>
-      <button class="go" id="goBtn">下一步</button>
-    </div>
-    <div class="opts">
-      <button class="pill" id="bpmBtn">♩ 120 BPM</button>
-      <button class="pill" id="loopBtn" aria-pressed="true">重複播放</button>
-      <button class="pill" id="previewBtn" aria-pressed="true">編輯時燈同步</button>
+    <div class="actions2">
+      <button id="arrangeBtn">🎨 自動編排背景燈</button>
+      <button id="openingBtn">💡 開場燈光設定</button>
     </div>
     <div class="cues" id="cues"></div>
   </section>
+
+  <section class="panel" id="p-dev" role="tabpanel" aria-labelledby="tab-dev" hidden><div id="devList"></div></section>
+
+  <section class="panel" id="p-scene" role="tabpanel" aria-labelledby="tab-scene" hidden>
+    <div class="scenes" id="sceneList"></div>
+    <div class="sec">常用範本（依你的燈組產生）</div>
+    <div class="tplrow" id="sceneTpl"></div>
+  </section>
 </div>
+
+<div class="count" id="count" aria-live="assertive"></div>
 
 <!-- 連線／金鑰 -->
 <div class="sheet" id="setupSheet" role="dialog" aria-label="匯入與連線">
@@ -303,6 +277,9 @@ details.lprog summary{color:#888;font-size:13px;min-height:36px;margin-top:12px}
   <h2>連線</h2>
   <p id="linkStatus">先把 Godox App 從背景完全關掉，燈一次只接受一個連線。連上任何一盞，指令會透過 Mesh 傳給同專案的所有燈。</p>
   <button class="btn" id="connectBtn">連線</button>
+  <h2 style="margin-top:14px">藍牙延遲補償</h2>
+  <p>燈會比音樂晚一點點才變。這裡設定提前多少送出指令，讓燈剛好踩在拍子上。</p>
+  <div id="leadSl"></div>
   <p>需要支援藍牙的瀏覽器，iPhone 請用 Bluefy。<a href="manual.html" style="color:var(--acc)">單燈手動控制與音樂模式</a></p>
 </div>
 <div class="sheet-bg" data-close="setupSheet"></div>
@@ -321,56 +298,77 @@ details.lprog summary{color:#888;font-size:13px;min-height:36px;margin-top:12px}
   <div class="grab"></div>
   <h2 id="lsTitle">燈</h2>
   <p id="lsSub"></p>
+  <div class="seg" id="lsGroup" role="group" aria-label="燈組"><button data-g="front">前燈（打光）</button><button data-g="back">背景燈（色燈）</button></div>
   <label for="lsName" style="font-size:14px;color:var(--dim)">自訂名稱（現場好認）</label>
   <input type="text" id="lsName" maxlength="20" style="margin:6px 0 10px">
   <div class="roles" id="roles"></div>
-  <button class="btn" id="lsSave">儲存名稱</button>
+  <button class="btn" id="lsSave">儲存</button>
   <button class="btn ghost" id="lsBlink">閃一下找燈</button>
 </div>
 <div class="sheet-bg" data-close="lightSheet"></div>
 
-<!-- 場景／步驟編輯（共用） -->
+<!-- 場景／燈光變化 編輯（共用） -->
 <div class="sheet" id="lookSheet" role="dialog" aria-label="編輯">
   <div class="grab"></div>
   <div class="sheethead"><h2 id="lookTitle">編輯</h2><button class="btn" id="lookDone">完成</button></div>
   <div id="sceneHead"><input type="text" id="sceneName" maxlength="20" aria-label="場景名稱" style="margin-bottom:12px"></div>
   <div id="cueHead">
-    <div class="seg" id="advSeg" role="group" aria-label="怎麼進到下一步"><button data-v="auto">時間到自動換</button><button data-v="manual">按「下一步」才換</button></div>
-    <div class="center"><div class="unit" id="unitSeg" role="group" aria-label="停留時間的單位"><button data-u="s">秒</button><button data-u="beat">拍</button></div></div>
-    <div id="durSl"></div>
+    <div class="timebox" id="timeBox">
+      <div class="tt"><b id="cueTime">0:00.00</b><small id="cueBeat"></small></div>
+      <div class="nudge"><button data-n="-beat">−1 拍</button><button data-n="-0.05">−0.05 秒</button><button data-n="+0.05">+0.05 秒</button><button data-n="+beat">+1 拍</button></div>
+      <div class="nudge" style="grid-template-columns:1fr 1fr"><button data-n="here">移到目前播放位置</button><button data-n="listen">從前 2 秒試聽</button></div>
+    </div>
     <div id="fadeSl"></div>
     <div class="fromscene" id="fromScene"></div>
   </div>
   <div class="ltabs" id="ltabs" role="tablist" aria-multiselectable="true"></div>
-  <div class="selbar"><span id="selInfo"></span><span><button id="multiBtn" aria-pressed="false">多選</button> <button id="allBtn">全選</button></span></div>
+  <div class="selbar"><span id="selInfo"></span><span><button id="multiBtn" aria-pressed="false">多選</button><button id="frontBtn">前燈</button><button id="backBtn">背景燈</button><button id="allBtn">全部</button></span></div>
   <div class="seg" id="modeSeg" role="group" aria-label="這盞燈的模式"></div>
   <div id="lookBox"></div>
   <div class="row-actions" id="lookActions"></div>
 </div>
 <div class="sheet-bg" data-close="lookSheet"></div>
 
-<!-- 程式清單 -->
-<div class="sheet" id="progSheet" role="dialog" aria-label="燈控程式">
+<!-- 自動編排背景燈 -->
+<div class="sheet" id="arrangeSheet" role="dialog" aria-label="自動編排背景燈">
   <div class="grab"></div>
-  <div class="sheethead"><h2>燈控程式</h2><button class="btn ghost" id="newProg">＋ 空白程式</button></div>
-  <div class="menu" id="progMenu"></div>
-  <h2 style="margin-top:18px">從範本建立</h2>
-  <div class="tplrow" id="progTpl"></div>
-  <h2 style="margin-top:18px">目前的程式</h2>
-  <input type="text" id="progRename" maxlength="30" aria-label="程式名稱">
+  <div class="sheethead"><h2>自動編排背景燈</h2><button class="btn" id="arrangeGo">產生</button></div>
+  <p>依 BPM 自動排好背景燈的變化，之後再手動調整副歌、killing part。前燈不會被改。</p>
+  <h2>配色</h2>
+  <div class="tplrow" id="palList"></div>
+  <h2 style="margin-top:16px">多久換一次</h2>
+  <div class="seg" id="everySeg"><button data-e="1">每拍</button><button data-e="2">2 拍</button><button data-e="4">1 小節</button><button data-e="8">2 小節</button><button data-e="16">4 小節</button></div>
+  <h2>變化方式</h2>
+  <div class="seg" id="styleSeg"><button data-s="same">同色一起換</button><button data-s="alt">兩邊錯開</button><button data-s="chase">輪流亮</button></div>
+  <div id="arrFadeSl"></div>
+  <div id="arrBrightSl"></div>
+  <h2>範圍</h2>
+  <div class="seg" id="rangeSeg"><button data-r="all">整首歌</button><button data-r="from">從目前位置到結尾</button></div>
+  <p id="arrangeInfo"></p>
+</div>
+<div class="sheet-bg" data-close="arrangeSheet"></div>
+
+<!-- 歌曲清單 -->
+<div class="sheet" id="songSheet" role="dialog" aria-label="歌曲">
+  <div class="grab"></div>
+  <div class="sheethead"><h2>歌曲</h2><button class="btn" id="newSong">＋ 新歌曲</button></div>
+  <div class="menu" id="songMenu"></div>
+  <h2 style="margin-top:18px">目前的歌曲</h2>
+  <input type="text" id="songRename" maxlength="40" aria-label="歌曲名稱">
   <div class="row-actions">
-    <button class="btn ghost" id="renameProg">改名</button>
-    <button class="btn ghost" id="dupProg">複製一份</button>
-    <button class="btn danger" id="delProg">刪除</button>
+    <button class="btn ghost" id="renameSong">改名</button>
+    <label class="btn ghost">換音樂檔<input id="audioFile2" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav"></label>
+    <button class="btn ghost" id="dupSong">複製一份</button>
+    <button class="btn danger" id="delSong">刪除</button>
   </div>
 </div>
-<div class="sheet-bg" data-close="progSheet"></div>
+<div class="sheet-bg" data-close="songSheet"></div>
 
 <!-- 匯入／分享 -->
 <div class="sheet" id="shareSheet" role="dialog" aria-label="匯入或分享">
   <div class="grab"></div>
-  <h2>分享</h2>
-  <p>把<b>全部場景和目前的燈控程式</b>存成檔案或文字，傳給別的攝影師。燈照 A、B、C… 的順序對應，對方匯入後會套到他自己的燈。</p>
+  <h2>分享燈控</h2>
+  <p>把<b>目前歌曲的燈控和全部場景</b>存成檔案或文字傳給別的攝影師。<b>不包含音樂檔</b>，對方匯入後選同一首歌的音檔就能用。燈照 A、B、C… 對應。</p>
   <button class="btn" id="exportFile">存成檔案</button>
   <button class="btn ghost" id="exportCopy">複製文字</button>
   <h2 style="margin-top:14px">匯入</h2>
@@ -384,42 +382,18 @@ details.lprog summary{color:#888;font-size:13px;min-height:36px;margin-top:12px}
 <div class="sheet-bg" data-close="shareSheet"></div>
 
 <!-- 節拍 -->
-<div class="sheet" id="bpmSheet" role="dialog" aria-label="設定 BPM">
+<div class="sheet" id="bpmSheet" role="dialog" aria-label="節拍設定">
   <div class="grab"></div>
-  <h2>節拍速度（BPM）</h2>
-  <p>跟著音樂在下面連點 4 下以上會自動算出 BPM。步驟的停留時間選「拍」時，會照這個速度換。</p>
+  <h2>節拍</h2>
+  <p>匯入音樂時會自動偵測。不準的話：跟著音樂連點 TAP 4 下以上，或直接調 BPM。</p>
   <button class="tap" id="tapBtn">TAP</button>
   <div id="bpmSl"></div>
+  <h2>第一拍位置</h2>
+  <p>節拍格線從這裡開始算。播放到第一個重拍時按下面的按鈕，或用滑桿微調。</p>
+  <button class="btn ghost" id="offsetHere">設成目前播放位置</button>
+  <div id="offsetSl"></div>
 </div>
 <div class="sheet-bg" data-close="bpmSheet"></div>
-
-<!-- 現場模式（控台） -->
-<div class="live" id="live" role="dialog" aria-label="現場控台">
-  <div class="live-top">
-    <button class="icon-btn" id="liveClose" aria-label="離開現場控台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div><b id="liveName"></b><small id="liveSub"></small></div>
-    <button class="bo" id="boBtn" aria-pressed="false">全黑 <kbd style="font-size:11px;opacity:.7">B</kbd></button>
-  </div>
-  <div class="lscroll">
-    <div class="pads" id="pads"></div>
-    <div class="react">
-      <b>跟音樂<i class="beat" id="beatDot"></i></b>
-      <div class="seg" id="reactSeg" role="group" aria-label="跟音樂的方式"><button data-r="off">關</button><button data-r="pulse">亮度脈衝</button><button data-r="hue">每拍換色</button></div>
-      <small id="reactInfo">用手機麥克風聽現場音樂，疊在目前的場景上。</small>
-    </div>
-    <details class="lprog"><summary>燈控程式・<span id="liveProgName"></span>（事先排好的才需要）</summary>
-      <div class="tiles" id="liveCues"></div>
-      <div class="live-ctl" style="padding-top:10px"><button id="livePrev">◀ 上一步</button><button class="lp" id="livePlay">▶ 播放</button><button class="ln" id="liveNext">下一步 ▶</button></div>
-      <div class="lbar"><i id="liveBar"></i></div>
-    </details>
-  </div>
-  <div class="live-ctl2">
-    <button id="padPrev">◀ 上一個</button>
-    <button class="flash" id="flashBtn">按住閃白 <kbd style="font-size:11px;opacity:.6">W</kbd></button>
-    <button id="padNext">下一個 ▶</button>
-  </div>
-  <div class="keyhint">可接藍牙翻頁器／踏板：數字 1–9 直接切場景、← → 上一個／下一個、B 全黑、按住 W 閃白</div>
-</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -438,41 +412,52 @@ const clone = o => o == null ? null : JSON.parse(JSON.stringify(o));
 const uid = () => Math.random().toString(36).slice(2, 9);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-
 let toastT = 0;
 function toast(msg, action) {
-  const t = $('toast');
-  t.innerHTML = ''; t.append(msg);
+  const t = $('toast'); t.innerHTML = ''; t.append(msg);
   if (action) { const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { action.run(); t.classList.remove('show', 'act'); }; t.append(b); }
   t.classList.add('show'); t.classList.toggle('act', !!action);
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show', 'act'), action ? 5000 : 2200);
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show', 'act'), action ? 5000 : 2400);
 }
 
 // ======================================================================= 資料
-let cfg = store.get('godox.cfg', null);          // { netKey, appKey, title, lights:[{name,address,fxv}] }
+let cfg = store.get('godox.cfg', null);
 let nicks = store.get('godox.nicks', {});
-let scenes = store.get('godox.scenes', []);      // [{ id, name, s:[狀態或 null，依 A、B、C 順序] }]
-let programs = store.get('godox.programs', null);// [{ id, name, bpm, cues:[{ adv, unit, dur, fade, s:[...] }] }]
-let curId = store.get('godox.curProg', null);
-let opts = Object.assign({ loop: true, preview: true, master: 100, tab: 'dev' }, store.get('godox.opts', {}));
-const saveAll = () => { store.set('godox.programs', programs); store.set('godox.curProg', curId); store.set('godox.opts', opts); store.set('godox.scenes', scenes); };
+let groups = store.get('godox.groups', {});          // address -> 'front' | 'back'
+let scenes = store.get('godox.scenes', []);
+let songs = store.get('godox.songs', null);          // [{ id, name, bpm, offset, duration, audioName, peaks, cues:[{ id, t, fade, s:[] }] }]
+let curSongId = store.get('godox.curSong', null);
+let opts = Object.assign({ preview: true, master: 100, tab: 'song', countdown: true, snap: true, lead: 0.08 }, store.get('godox.opts', {}));
+if (!['song', 'dev', 'scene'].includes(opts.tab)) opts.tab = 'song';
+const saveAll = () => { store.set('godox.songs', songs); store.set('godox.curSong', curSongId); store.set('godox.opts', opts); store.set('godox.scenes', scenes); };
 const lights = () => cfg ? cfg.lights : [];
 const nLights = () => Math.max(lights().length, 1);
 const label = l => nicks[l.address] || l.name;
-/* 狀態：null = 不變／不包含；{m:'off'}；{m:'cct',k,gm,i}；{m:'hsi',h,s,i}；{m:'fx',fx,sp,i,c,k,h} */
+/** 預設燈組：4 盞以上時最後 2 盞是背景燈（前三後二），否則第 1 盞前燈、其他背景燈 */
+const groupOf = (l, j) => groups[l.address] || (lights().length >= 4 ? (j < lights().length - 2 ? 'front' : 'back') : (j === 0 ? 'front' : 'back'));
+const idxOfGroup = g => lights().map((l, j) => groupOf(l, j) === g ? j : -1).filter(j => j >= 0);
+const isBack = j => !!lights()[j] && groupOf(lights()[j], j) === 'back';
+/* 狀態：null = 不變；{m:'off'}；{m:'cct',k,gm,i}；{m:'hsi',h,s,i}；{m:'fx',fx,sp,i,c,k,h} */
+const cct = (k, i, gm = 0) => ({ m: 'cct', k, gm, i }), hsi = (h, i, s = 100) => ({ m: 'hsi', h, s, i });
 
-function sampleProgram() {
-  const n = lights().length || 2, mk = f => Array.from({ length: n }, (_, j) => f(j));
-  return { id: uid(), name: '範例：紅藍交替', sample: true, bpm: 120, cues: [
-    { adv: 'auto', unit: 'beat', dur: 2, fade: 0, s: mk(j => ({ m: 'hsi', h: j % 2 ? 230 : 0, s: 100, i: 80 })) },
-    { adv: 'auto', unit: 'beat', dur: 2, fade: 0, s: mk(j => ({ m: 'hsi', h: j % 2 ? 0 : 230, s: 100, i: 80 })) },
-    { adv: 'auto', unit: 's', dur: 3, fade: 2, s: mk(() => ({ m: 'cct', k: 5600, gm: 0, i: 70 })) },
-  ] };
+function openingStates() {
+  const n = lights().length || 5;
+  return Array.from({ length: n }, (_, j) => (lights().length ? isBack(j) : j >= 3) ? hsi(230, 70) : cct(5600, 70));
 }
-if (!programs || !programs.length) { programs = [sampleProgram()]; curId = programs[0].id; }
-for (const p of programs) { p.bpm = p.bpm || 120; for (const c of p.cues) c.unit = c.unit || 's'; }
-if (!programs.find(p => p.id === curId)) curId = programs[0].id;
-const prog = () => programs.find(p => p.id === curId);
+function newSong(name = '新歌曲') { return { id: uid(), name, bpm: 120, offset: 0, duration: 0, audioName: '', peaks: null, cues: [{ id: uid(), t: 0, fade: 0, s: openingStates() }] }; }
+// 舊版「燈控程式」轉成歌曲時間軸
+if (!songs) {
+  songs = [];
+  for (const p of store.get('godox.programs', []) || []) {
+    if (p.sample) continue;
+    const bpm = p.bpm || 120; let t = 0;
+    const cues = p.cues.map(c => { const cue = { id: uid(), t: +t.toFixed(3), fade: c.fade || 0, s: c.s }; t += c.unit === 'beat' ? c.dur * 60 / bpm : c.dur; return cue; });
+    if (cues.length) songs.push({ id: uid(), name: p.name, bpm, offset: 0, duration: 0, audioName: '', peaks: null, cues });
+  }
+  if (!songs.length) songs.push(newSong('我的第一首歌'));
+}
+if (!songs.find(s => s.id === curSongId)) curSongId = songs[0].id;
+const song = () => songs.find(s => s.id === curSongId);
 saveAll();
 
 // ======================================================================= 抽屜
@@ -495,12 +480,10 @@ function slider(el, o) {
   const input = el.querySelector('input'), out = el.querySelector('output');
   const show = v => {
     out.textContent = o.fmt ? o.fmt(v) : v + (o.unit || '');
-    const p = ((v - o.min) / (o.max - o.min) * 100).toFixed(1) + '%';
-    input.style.setProperty('--p', p);
+    input.style.setProperty('--p', ((v - o.min) / (o.max - o.min) * 100).toFixed(1) + '%');
     if (o.track) input.style.setProperty('--track', o.track);
-    else if (o.color) input.style.setProperty('--track', `linear-gradient(90deg,${o.color} ${p},#3a3a3a ${p})`);
   };
-  const set = v => { v = +clamp(Math.round(v / o.step) * o.step, o.min, o.max).toFixed(2); input.value = v; show(v); o.set(v); };
+  const set = v => { v = +clamp(Math.round(v / o.step) * o.step, o.min, o.max).toFixed(3); input.value = v; show(v); o.set(v); };
   input.addEventListener('input', () => set(+input.value));
   el.querySelectorAll('.step').forEach((b, i) => {
     const d = i ? 1 : -1; let t = 0, r = 0;
@@ -512,7 +495,6 @@ function slider(el, o) {
   const v0 = o.get(); input.value = v0; show(v0);
   return { refresh() { const v = o.get(); input.value = v; show(v); } };
 }
-/** 卡片上的小亮度條（沒有 −/+） */
 function miniRange(el, o) {
   el.innerHTML = `<span>${SUN}<b>${o.get()}%</b></span><input type="range" min="0" max="100" step="1" aria-label="${o.label}">`;
   const input = el.querySelector('input'), b = el.querySelector('b');
@@ -525,6 +507,8 @@ const PWR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const DOTS = '<svg viewBox="0 0 6 22"><circle cx="3" cy="3" r="2.2" fill="currentColor"/><circle cx="3" cy="11" r="2.2" fill="currentColor"/><circle cx="3" cy="19" r="2.2" fill="currentColor"/></svg>';
 const EDIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
 const PLUS_BIG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const STOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
 
 // ======================================================================= 顏色與文字
 function kelvinRgb(k) {
@@ -555,11 +539,22 @@ function stateText(st) {
   return `${fxName(st.fx)} ${st.i}%`;
 }
 const stripHtml = arr => `<div class="sw5">${(arr.length ? arr : [null]).map(st => `<i style="background:${stateCss(st, st && st.i < 40)}"></i>`).join('')}</div>`;
+const fmtT = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s < 9.95 ? '0' : ''}${s.toFixed(1)}`; };
+const fmtT2 = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s < 9.995 ? '0' : ''}${s.toFixed(2)}`; };
+const spb = () => 60 / (song().bpm || 120);
+function beatPos(t) {
+  const b = (t - (song().offset || 0)) / spb();
+  if (b < -0.01) return null;
+  const bb = Math.floor(b + 1e-6);
+  return { bar: Math.floor(bb / 4) + 1, beat: bb % 4 + 1 };
+}
+const beatLabel = t => { const p = beatPos(t); return p ? `第 ${p.bar} 小節 ${p.beat} 拍` : '前奏（第一拍之前）'; };
+const snapT = t => { if (!opts.snap) return +t.toFixed(3); const s = spb() / 2, o = song().offset || 0; return +Math.max(0, o + Math.round((t - o) / s) * s).toFixed(3); };
 
 // ======================================================================= 藍牙 Mesh
 const SRC = 0x0700;
 const PROBE = [0x10, 0x40000, 0x50000, 0x60000, 0x80000, 0xA0000, 0xC0000, 0x100000, 0x180000, 0x200000, 0x300000, 0x500000];
-const link = { keys: null, ch: null, dev: null, iv: store.get('godox.iv', 0), seq: store.get('godox.seq', 0), ready: false, busy: false, rx: [], filterOk: false, mtu: 20, userClosed: false };
+const link = { keys: null, ch: null, dev: null, iv: store.get('godox.iv', 0), seq: store.get('godox.seq', 0), ready: false, busy: false, rx: [], filterOk: false, mtu: 20 };
 if (/[?&]debug\b/.test(location.search)) window.__link = link;
 const nextSeq = () => { link.seq += 1; if (link.seq % 32 === 0) store.set('godox.seq', link.seq); return link.seq; };
 let writeChain = Promise.resolve();
@@ -637,14 +632,13 @@ async function connect() {
   } catch (e) { setStatus('連線失敗：' + e.message, 'bad'); }
   finally { link.busy = false; renderLink(); }
 }
-/** 斷線時自動重連 3 次（2、4、8 秒後），現場不用再去按連線 */
 async function onDisconnect() {
   const wasReady = link.ready;
   link.ready = false; renderLink();
   if (!wasReady || link.busy) return;
   toast('連線中斷，自動重連中…');
   link.busy = true; renderLink();
-  for (const wait of [2000, 4000, 8000]) {
+  for (const wait of [1500, 3000, 6000]) {
     await sleep(wait);
     try { await attach(link.dev); toast('已重新連線'); reapplyAll(); break; } catch {}
   }
@@ -660,10 +654,11 @@ function renderLink() {
   $('linkText').textContent = !cfg ? '還沒匯入燈' : link.ready ? `已連線・${lights().length} 盞燈` : link.busy ? '連線中…' : `未連線・${lights().length} 盞燈`;
   $('linkBtn').textContent = !cfg ? '匯入' : link.ready ? '設定' : link.busy ? '' : '連線';
 }
+slider($('leadSl'), { label: '提前', min: 0, max: 0.3, step: 0.01, fmt: v => Math.round(v * 1000) + ' 毫秒', get: () => opts.lead, set: v => { opts.lead = v; store.set('godox.opts', opts); } });
 
-// ======================================================================= 送出（每盞燈各自節流，只送最新的）
+// ======================================================================= 送出
 const pendingFrames = new Map(), lastKey = new Map(), powered = new Map();
-const shown = new Map(Object.entries(store.get('godox.live', {})).map(([a, s]) => [+a, s]));   // 每盞燈目前的樣子
+const shown = new Map(Object.entries(store.get('godox.live', {})).map(([a, s]) => [+a, s]));
 const lastOn = new Map(Object.entries(store.get('godox.lastOn', {})).map(([a, s]) => [+a, s]));
 let liveSaveT = 0;
 const saveLive = () => { clearTimeout(liveSaveT); liveSaveT = setTimeout(() => { store.set('godox.live', Object.fromEntries(shown)); store.set('godox.lastOn', Object.fromEntries(lastOn)); }, 400); };
@@ -673,7 +668,7 @@ function frameFor(st, light) {
   if (st.m === 'cct') return G.godoxCct(st.i * k, st.k, st.gm || 0);
   if (st.m === 'hsi') return G.godoxHsi(st.i * k, st.h, st.s);
   if (st.m === 'fx') {
-    const sym = st.fx - 1;   // Godox 光效目錄 id − 1
+    const sym = st.fx - 1;
     if (light && light.fxv === 0) return G.godoxEffect(sym, st.i * k, Math.round((st.sp || 0) / 34));
     const names = G.fxV3Params(sym), p = { speed: st.sp };
     if (names.includes('option_value')) { p.option = st.c === 'hsi' ? 1 : 0; p.option_value = st.c === 'hsi' ? st.h : Math.round(st.k / 100); }
@@ -697,40 +692,41 @@ setInterval(() => { for (const [a, f] of pendingFrames) sendFrame(a, f); pending
 function applyList(arr, immediate = true) { lights().forEach((l, j) => arr[j] && applyState(l.address, arr[j], immediate)); }
 function reapplyAll() { lastKey.clear(); powered.clear(); lights().forEach(l => { const st = shown.get(l.address); if (st) applyState(l.address, st, true); }); }
 function setBlackout(on) {
-  blackout = on;
-  $('boBtn').setAttribute('aria-pressed', on);
-  if (on) { stop(); pendingFrames.clear(); lights().forEach(l => { sendTo(l.address, G.godoxPower(false)); powered.set(l.address, false); }); }
+  blackout = on; $('boBtn').setAttribute('aria-pressed', on);
+  if (on) { pendingFrames.clear(); lights().forEach(l => { sendTo(l.address, G.godoxPower(false)); powered.set(l.address, false); }); }
   else reapplyAll();
 }
+$('boBtn').onclick = () => setBlackout(!blackout);
 
 // ======================================================================= 設備分頁
 function renderDevices() {
   const box = $('devList');
   if (!cfg) { box.innerHTML = `<button class="addcard" style="width:100%" id="devImport"><span>${PLUS_BIG}</span>匯入 GodoxLight.db</button><p class="hint">從 Godox App 取出燈的金鑰檔後匯入，同專案的燈會一起出現。</p>`; $('devImport').onclick = () => openSheet('setupSheet'); return; }
-  const allOn = lights().some(l => (shown.get(l.address) || {}).m !== 'off');
-  box.innerHTML = `<div class="dcard"><div class="drow all"><div class="thumb">ALL</div>
-      <div class="dname"><b>所有燈</b><small>${lights().length} 盞・總亮度</small></div>
-      <button class="pwr" id="allPwr" aria-label="全部電源" aria-pressed="${allOn}">${PWR}</button><span></span></div>
-      <div class="bright" id="masterR"></div></div>` +
-    lights().map((l, j) => `<div class="dcard" data-a="${l.address}"><div class="drow">
+  const ls = lights(), allOn = ls.some(l => (shown.get(l.address) || {}).m !== 'off');
+  const card = (l, j) => `<div class="dcard" data-a="${l.address}"><div class="drow">
       <div class="thumb"><i class="face"></i><span class="tagc">${LETTERS[j]}</span></div>
       <button class="dname" data-ctl="${l.address}"><b>${esc(label(l))}</b><small data-st></small></button>
       <button class="pwr" data-pwr="${l.address}" aria-label="${esc(label(l))} 電源">${PWR}</button>
       <button class="more" data-more="${l.address}" aria-label="${esc(label(l))} 設定">${DOTS}</button></div>
-      <div class="bright" data-br="${l.address}"></div></div>`).join('') +
-    `<p class="hint">點燈名可以調色溫、顏色、光效；右邊 ⋮ 可以取名字、閃一下找燈。</p>`;
+      <div class="bright" data-br="${l.address}"></div></div>`;
+  box.innerHTML = `<div class="dcard"><div class="drow"><div class="thumb">ALL</div>
+      <div class="dname"><b>所有燈</b><small>${ls.length} 盞・總亮度</small></div>
+      <button class="pwr" id="allPwr" aria-label="全部電源" aria-pressed="${allOn}">${PWR}</button><span></span></div>
+      <div class="bright" id="masterR"></div></div>` +
+    `<div class="grouphead">前燈（打光）<small>色溫、出力</small></div>` + (idxOfGroup('front').map(j => card(ls[j], j)).join('') || '<p class="hint">沒有前燈</p>') +
+    `<div class="grouphead">背景燈（色燈）<small>跟著音樂變化</small></div>` + (idxOfGroup('back').map(j => card(ls[j], j)).join('') || '<p class="hint">沒有背景燈</p>') +
+    `<p class="hint">點燈名調整；⋮ 可以改成前燈／背景燈、取名字、閃一下找燈。</p>`;
   miniRange($('masterR'), { label: '總亮度', get: () => opts.master, set: v => { opts.master = v; store.set('godox.opts', opts); lights().forEach(l => { const st = shown.get(l.address); if (st && st.m !== 'off') applyState(l.address, st); }); } });
   $('allPwr').onclick = () => {
     const on = $('allPwr').getAttribute('aria-pressed') !== 'true';
-    if (!on) stop();
-    lights().forEach(l => applyState(l.address, on ? (lastOn.get(l.address) || { m: 'cct', k: 5600, gm: 0, i: 50 }) : { m: 'off' }, true));
+    lights().forEach(l => applyState(l.address, on ? (lastOn.get(l.address) || cct(5600, 50)) : { m: 'off' }, true));
     renderDevices();
   };
   box.querySelectorAll('[data-ctl]').forEach(b => b.onclick = () => openCtl(+b.dataset.ctl));
   box.querySelectorAll('[data-more]').forEach(b => b.onclick = () => openLight(+b.dataset.more));
   box.querySelectorAll('[data-pwr]').forEach(b => b.onclick = () => {
     const a = +b.dataset.pwr, st = shown.get(a), on = !st || st.m === 'off';
-    applyState(a, on ? (lastOn.get(a) || { m: 'cct', k: 5600, gm: 0, i: 50 }) : { m: 'off' }, true);
+    applyState(a, on ? (lastOn.get(a) || cct(5600, 50)) : { m: 'off' }, true);
   });
   lights().forEach(l => paintLight(l.address));
 }
@@ -745,58 +741,50 @@ function paintLight(addr) {
     br.dataset.ready = 1; br.dataset.on = on;
     miniRange(br, { label: '亮度', disabled: !on, get: () => on ? st.i : 0, set: v => { const s = shown.get(addr); if (s && s.m !== 'off') applyState(addr, { ...s, i: v }); } });
   } else if (on) { const inp = br.querySelector('input'); if (+inp.value !== st.i && document.activeElement !== inp) { inp.value = st.i; inp.style.setProperty('--p', st.i + '%'); br.querySelector('b').textContent = st.i + '%'; } }
-  const any = lights().some(l => (shown.get(l.address) || {}).m !== 'off');
-  if ($('allPwr')) $('allPwr').setAttribute('aria-pressed', any);
+  if ($('allPwr')) $('allPwr').setAttribute('aria-pressed', lights().some(l => (shown.get(l.address) || {}).m !== 'off'));
 }
-
-// ----- 單盞燈控制
 let ctlAddr = null;
 function openCtl(addr) {
   ctlAddr = addr;
   const j = lights().findIndex(l => l.address === addr);
   $('ctlTitle').textContent = `${LETTERS[j]}・${label(lights()[j])}`;
-  $('ctlPwr').innerHTML = PWR;
-  renderCtl(); openSheet('ctlSheet');
+  $('ctlPwr').innerHTML = PWR; renderCtl(); openSheet('ctlSheet');
 }
 function renderCtl() {
-  let st = shown.get(ctlAddr);
-  const on = !!st && st.m !== 'off';
+  const st = shown.get(ctlAddr), on = !!st && st.m !== 'off';
   $('ctlPwr').setAttribute('aria-pressed', on);
-  let work = on ? clone(st) : clone(lastOn.get(ctlAddr) || { m: 'cct', k: 5600, gm: 0, i: 50 });
-  stateEditor({
-    seg: $('ctlSeg'), box: $('ctlBox'), modes: ['cct', 'hsi', 'fx'],
-    get: () => work, set: s => { work = s; },
-    change: imm => { stop(); applyState(ctlAddr, clone(work), imm); $('ctlPwr').setAttribute('aria-pressed', true); },
-  });
+  let work = on ? clone(st) : clone(lastOn.get(ctlAddr) || cct(5600, 50));
+  stateEditor({ seg: $('ctlSeg'), box: $('ctlBox'), modes: ['cct', 'hsi', 'fx'], get: () => work, set: s => { work = s; },
+    change: imm => { applyState(ctlAddr, clone(work), imm); $('ctlPwr').setAttribute('aria-pressed', true); } });
 }
-$('ctlPwr').onclick = () => {
-  const st = shown.get(ctlAddr), on = !st || st.m === 'off';
-  applyState(ctlAddr, on ? (lastOn.get(ctlAddr) || { m: 'cct', k: 5600, gm: 0, i: 50 }) : { m: 'off' }, true);
-  renderCtl();
-};
-
-// ----- 燈的名稱
-let lsAddr = null;
-const ROLES = ['主燈', '補光', '輪廓燈', '背景燈', '髮光', '氛圍燈', '左', '右'];
+$('ctlPwr').onclick = () => { const st = shown.get(ctlAddr), on = !st || st.m === 'off'; applyState(ctlAddr, on ? (lastOn.get(ctlAddr) || cct(5600, 50)) : { m: 'off' }, true); renderCtl(); };
+let lsAddr = null, lsGroup = 'front';
+const ROLES = ['主燈', '補光', '左前', '中前', '右前', '左後', '右後', '背景'];
 function openLight(addr) {
   lsAddr = addr;
   const j = lights().findIndex(l => l.address === addr), l = lights()[j];
+  lsGroup = groupOf(l, j);
   $('lsTitle').textContent = `${LETTERS[j]} 燈・${label(l)}`;
   $('lsSub').textContent = `Godox 名稱：${l.name}　Mesh 位址：0x${addr.toString(16).padStart(4, '0')}`;
   $('lsName').value = nicks[addr] || '';
   $('roles').innerHTML = ROLES.map(r => `<button>${r}</button>`).join('');
   $('roles').querySelectorAll('button').forEach(b => b.onclick = () => { $('lsName').value = b.textContent; });
-  openSheet('lightSheet');
+  const rg = () => $('lsGroup').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.g === lsGroup); b.onclick = () => { lsGroup = b.dataset.g; rg(); }; });
+  rg(); openSheet('lightSheet');
 }
-$('lsSave').onclick = () => { const v = $('lsName').value.trim(); if (v) nicks[lsAddr] = v; else delete nicks[lsAddr]; store.set('godox.nicks', nicks); renderAll(); closeSheet('lightSheet'); };
+$('lsSave').onclick = () => {
+  const v = $('lsName').value.trim(); if (v) nicks[lsAddr] = v; else delete nicks[lsAddr];
+  groups[lsAddr] = lsGroup; store.set('godox.nicks', nicks); store.set('godox.groups', groups);
+  renderAll(); closeSheet('lightSheet');
+};
 $('lsBlink').onclick = async () => {
   if (!link.ready) return toast('先連線才能找燈');
   const back = shown.get(lsAddr);
-  for (let n = 0; n < 3; n++) { applyState(lsAddr, { m: 'hsi', h: 0, s: 0, i: 100 }, true); await sleep(250); applyState(lsAddr, { m: 'hsi', h: 0, s: 0, i: 3 }, true); await sleep(250); }
+  for (let n = 0; n < 3; n++) { applyState(lsAddr, hsi(0, 100, 0), true); await sleep(250); applyState(lsAddr, hsi(0, 3, 0), true); await sleep(250); }
   if (back) applyState(lsAddr, back, true);
 };
 
-// ======================================================================= 狀態編輯器（設備、場景、步驟共用）
+// ======================================================================= 狀態編輯器
 const FX = [
   [6, '閃光燈', '<path d="M5 9h3l1.5-2h5L16 9h3v10H5z"/><circle cx="12" cy="14" r="3"/>'],
   [7, '雷閃電', '<path d="M7 16a4 4 0 010-8 5 5 0 019.6 1.5A3.3 3.3 0 0117 16"/><path d="M12.5 11l-2 4h3l-2 4"/>'],
@@ -813,15 +801,14 @@ const FX = [
   [4, '彩光循環', '<path d="M19 12a7 7 0 01-12 5M5 12a7 7 0 0112-5"/><path d="M17 3v4h-4M7 21v-4h4"/>'],
   [5, '派對', '<circle cx="12" cy="13" r="5.5"/><path d="M12 3v4.5M3 13h3M18 13h3M12 18.5V21"/>'],
 ];
-const DEF = { cct: { m: 'cct', k: 5600, gm: 0, i: 70 }, hsi: { m: 'hsi', h: 0, s: 100, i: 70 }, fx: { m: 'fx', fx: 11, sp: 50, i: 70, c: 'cct', k: 6500, h: 0 }, off: { m: 'off' } };
+const DEF = { cct: cct(5600, 70), hsi: hsi(0, 70), fx: { m: 'fx', fx: 11, sp: 50, i: 70, c: 'cct', k: 6500, h: 0 }, off: { m: 'off' } };
 const MODE_LABEL = { keep: '不變', cct: 'CCT', hsi: 'HSI', fx: '光效', off: '關' };
 const SWATCH = [[0, 100], [28, 100], [55, 100], [110, 100], [180, 100], [230, 100], [280, 100], [320, 100]];
 const CCT_TRACK = 'linear-gradient(90deg,#f5c48f,#fbe2c5 25%,#fff 45%,#e9eefc 65%,#a9b9fb)';
 const HUE_TRACK = 'linear-gradient(90deg,#e33,#ee3,#3e3,#3ee,#33e,#e3e,#e33)';
-/** o: { seg, box, modes, get, set, change(immediate), keepText } */
 function stateEditor(o) {
   const st = o.get(), m = st ? st.m : 'keep';
-  o.seg.innerHTML = o.modes.map(k => `<button data-m="${k}" aria-pressed="${k === m}">${MODE_LABEL[k]}</button>`).join('');
+  o.seg.innerHTML = o.modes.map(k => `<button data-m="${k}" aria-pressed="${k === m}">${(o.labels && o.labels[k]) || MODE_LABEL[k]}</button>`).join('');
   o.seg.querySelectorAll('button').forEach(b => b.onclick = () => {
     const nm = b.dataset.m, cur = o.get();
     if (nm === 'keep') o.set(null);
@@ -853,7 +840,7 @@ function stateEditor(o) {
     g.innerHTML = FX.map(([s, n, ic]) => `<button data-s="${s}" aria-pressed="${st.fx === s}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${ic}</svg></span>${n}</button>`).join('');
     g.querySelectorAll('button').forEach(b => b.onclick = () => { st.fx = +b.dataset.s; stateEditor(o); ch(true); });
     const names = G.fxV3Params(st.fx - 1);
-    if (names.includes('speed')) slider(add(), { label: '速度', min: 0, max: 100, step: 1, get: () => st.sp, set: v => { st.sp = v; ch(); } });
+    if (names.includes('speed')) slider(add(), { label: '速度（頻率）', min: 0, max: 100, step: 1, get: () => st.sp, set: v => { st.sp = v; ch(); } });
     if (names.includes('option_value')) {
       const sg = add(); sg.className = 'seg';
       sg.innerHTML = `<button data-c="cct" aria-pressed="${st.c !== 'hsi'}">CCT</button><button data-c="hsi" aria-pressed="${st.c === 'hsi'}">HSI</button>`;
@@ -864,88 +851,94 @@ function stateEditor(o) {
     if (names.includes('option_value') && st.c === 'hsi')
       slider(add(), { label: '色相', min: 0, max: 360, step: 1, unit: '°', track: HUE_TRACK, get: () => st.h, set: v => { st.h = v; ch(); } });
   }
-  slider(add(), { label: '亮度', min: 0, max: 100, step: 1, unit: '%', get: () => st.i, set: v => { st.i = v; ch(); } });
+  slider(add(), { label: '出力（亮度）', min: 0, max: 100, step: 1, unit: '%', get: () => st.i, set: v => { st.i = v; ch(); } });
 }
 
-// ======================================================================= 場景／步驟編輯
-let look = null;   // { kind:'scene'|'cue', obj, idx }
+// ======================================================================= 場景／燈光變化 編輯器
+let look = null;   // { kind:'scene'|'cue', obj }
 let sel = new Set([0]), multi = false;
-function openLook(kind, obj, idx) {
-  stop();
-  look = { kind, obj, idx };
+const isOpeningCue = c => song().cues[0] === c;
+function openLook(kind, obj, focus) {
+  look = { kind, obj };
   while (obj.s.length < lights().length) obj.s.push(null);
-  if (kind === 'cue') delete prog().sample;
-  sel = new Set([[...sel][0] < nLights() ? [...sel][0] : 0]); multi = false;
+  const fg = focus && idxOfGroup(focus);
+  sel = fg && fg.length ? new Set(fg) : new Set([clamp([...sel][0] || 0, 0, nLights() - 1)]);
+  multi = sel.size > 1;
   $('sceneHead').hidden = kind !== 'scene'; $('cueHead').hidden = kind !== 'cue';
   if (kind === 'scene') { $('lookTitle').textContent = '編輯場景'; $('sceneName').value = obj.name; }
-  else { $('lookTitle').textContent = `第 ${idx + 1} 步`; renderTiming(); }
+  else { $('lookTitle').textContent = isOpeningCue(obj) ? '開場燈光（所有燈的起始狀態）' : '燈光變化'; renderCueTime(); renderCueExtras(); }
+  if (multi) syncSel();
   renderActions(); renderLtabs(); renderLookEditor();
   openSheet('lookSheet');
-  if (opts.preview) applyList(kind === 'cue' ? stateAt(idx) : obj.s);
+  if (opts.preview && !play.on) applyList(kind === 'cue' ? stateAtT(obj.t) : obj.s);
 }
 function onLookClosed() {
   if (!look) return;
-  if (look.kind === 'scene') { look.obj.name = $('sceneName').value.trim() || look.obj.name; }
-  look = null; saveAll(); renderScenes(); renderCues();
+  if (look.kind === 'scene') look.obj.name = $('sceneName').value.trim() || look.obj.name;
+  else sortCues();
+  look = null; saveAll(); renderScenes(); renderSong();
 }
 $('lookDone').onclick = () => closeSheet('lookSheet');
 const primary = () => Math.min(...sel);
 function renderLtabs() {
   const ls = lights().length ? lights() : [{ name: '燈', address: -1 }];
-  $('ltabs').innerHTML = ls.map((l, j) => `<button class="ltab" role="tab" aria-selected="${sel.has(j)}" data-j="${j}"><i style="background:${stateCss(look.obj.s[j])}"></i>${LETTERS[j]} ${esc(l.address >= 0 ? label(l) : '')}</button>`).join('');
+  $('ltabs').innerHTML = ls.map((l, j) => `<button class="ltab" role="tab" aria-selected="${sel.has(j)}" data-j="${j}"><i style="background:${stateCss(look.obj.s[j])}"></i>${LETTERS[j]} ${esc(l.address >= 0 ? label(l) : '')}<small>${l.address >= 0 ? (groupOf(l, j) === 'front' ? '前' : '後') : ''}</small></button>`).join('');
   $('ltabs').querySelectorAll('.ltab').forEach(b => b.onclick = () => {
     const j = +b.dataset.j;
-    if (multi) { if (sel.has(j) && sel.size > 1) sel.delete(j); else sel.add(j); }
+    if (multi) { if (sel.has(j) && sel.size > 1) sel.delete(j); else { sel.add(j); syncSel(); } }
     else sel = new Set([j]);
     renderLtabs(); renderLookEditor();
   });
   $('multiBtn').setAttribute('aria-pressed', multi);
-  $('selInfo').textContent = sel.size > 1 ? `同時調整 ${[...sel].sort().map(j => LETTERS[j]).join('、')} 燈` : '點「多選」可以一次調好幾盞';
+  $('selInfo').textContent = sel.size > 1 ? `同時調整 ${[...sel].sort().map(j => LETTERS[j]).join('、')}` : '';
 }
-$('multiBtn').onclick = () => { multi = !multi; if (!multi) sel = new Set([primary()]); renderLtabs(); };
-$('allBtn').onclick = () => { multi = true; sel = new Set(lights().map((_, j) => j)); if (!sel.size) sel.add(0); syncSel(); renderLtabs(); renderLookEditor(); previewLook(true); };
+function pickSet(js) { if (!js.length) return; multi = js.length > 1; sel = new Set(js); syncSel(); renderLtabs(); renderLookEditor(); previewLook(true); }
+$('multiBtn').onclick = () => { multi = !multi; if (!multi) sel = new Set([primary()]); renderLtabs(); renderLookEditor(); };
+$('allBtn').onclick = () => pickSet(lights().map((_, j) => j));
+$('frontBtn').onclick = () => pickSet(idxOfGroup('front'));
+$('backBtn').onclick = () => pickSet(idxOfGroup('back'));
 function syncSel() { const p = look.obj.s[primary()]; for (const j of sel) if (j !== primary()) look.obj.s[j] = clone(p); }
 function previewLook(imm) {
-  if (!opts.preview) return;
-  const base = look.kind === 'cue' ? stateAt(look.idx) : look.obj.s;
+  if (!opts.preview || play.on) return;
+  const base = look.kind === 'cue' ? stateAtT(look.obj.t) : look.obj.s;
   for (const j of sel) { const l = lights()[j]; if (l && base[j]) applyState(l.address, base[j], imm); }
 }
 function renderLookEditor() {
-  const p = primary();
+  const p = primary(), opening = look.kind === 'cue' && isOpeningCue(look.obj);
+  if (opening && !look.obj.s[p]) look.obj.s[p] = cct(5600, 70);
   stateEditor({
-    seg: $('modeSeg'), box: $('lookBox'), modes: ['keep', 'cct', 'hsi', 'fx', 'off'],
-    keepText: look.kind === 'scene' ? '這盞燈不包含在這個場景裡，套用場景時維持原樣。' : '這盞燈在這一步維持上一步的樣子。',
+    seg: $('modeSeg'), box: $('lookBox'), modes: opening ? ['cct', 'hsi', 'fx', 'off'] : ['keep', 'cct', 'hsi', 'fx', 'off'],
+    labels: { keep: look.kind === 'scene' ? '不包含' : '不變' },
+    keepText: look.kind === 'scene' ? '這盞燈不包含在這個場景裡，套用時維持原樣。' : '這盞燈維持上一個變化的樣子。',
     get: () => look.obj.s[p], set: s => { look.obj.s[p] = s; },
     change: imm => { syncSel(); for (const j of sel) { const i = $('ltabs').querySelector(`[data-j="${j}"] i`); if (i) i.style.background = stateCss(look.obj.s[j]); } previewLook(imm); },
   });
-  $('modeSeg').querySelector('[data-m="keep"]').textContent = look.kind === 'scene' ? '不包含' : '不變';
 }
-function renderTiming() {
-  const c = look.obj, p = prog();
-  $('advSeg').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', c.adv === b.dataset.v); b.onclick = () => { c.adv = b.dataset.v; renderTiming(); }; });
-  const auto = c.adv !== 'manual';
-  $('unitSeg').parentElement.hidden = !auto; $('durSl').hidden = !auto;
-  $('unitSeg').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', c.unit === b.dataset.u); b.onclick = () => {
-    const ms = cueMs(c); c.unit = b.dataset.u;
-    c.dur = c.unit === 'beat' ? Math.max(0.25, Math.round(ms / (60000 / p.bpm) * 4) / 4) : Math.max(0.1, Math.round(ms / 100) / 10);
-    renderTiming(); }; });
-  if (c.unit === 'beat') slider($('durSl'), { label: '停留', min: 0.25, max: 32, step: 0.25, fmt: v => `${v} 拍`, get: () => c.dur, set: v => c.dur = v });
-  else slider($('durSl'), { label: '停留', min: 0.1, max: 30, step: 0.1, fmt: v => v + ' 秒', get: () => c.dur, set: v => c.dur = v });
-  slider($('fadeSl'), { label: '漸變', min: 0, max: 10, step: 0.1, fmt: v => v ? v + ' 秒' : '直接切', get: () => c.fade || 0, set: v => c.fade = v });
+function renderCueTime() { $('cueTime').textContent = fmtT2(look.obj.t); $('cueBeat').textContent = beatLabel(look.obj.t); }
+function renderCueExtras() {
+  const c = look.obj, opening = isOpeningCue(c);
+  $('timeBox').hidden = opening; $('fadeSl').hidden = opening;
+  if (!opening) slider($('fadeSl'), { label: '漸變', min: 0, max: 8, step: 0.1, fmt: v => v ? v + ' 秒' : '直接切', get: () => c.fade || 0, set: v => c.fade = v });
   $('fromScene').innerHTML = scenes.length ? '<small>帶入場景：</small>' + scenes.map(s => `<button data-id="${s.id}"><i style="background:${stateCss(s.s.find(Boolean), false)}"></i>${esc(s.name)}</button>`).join('') : '';
   $('fromScene').querySelectorAll('button').forEach(b => b.onclick = () => {
     const s = scenes.find(x => x.id === b.dataset.id);
-    s.s.forEach((st, j) => { if (st) look.obj.s[j] = clone(st); });
-    renderLtabs(); renderLookEditor(); if (opts.preview) applyList(stateAt(look.idx)); toast(`已帶入「${s.name}」`);
+    s.s.forEach((st, j) => { if (st) c.s[j] = clone(st); });
+    renderLtabs(); renderLookEditor(); if (opts.preview && !play.on) applyList(stateAtT(c.t)); toast(`已帶入「${s.name}」`);
   });
 }
+document.querySelectorAll('#timeBox [data-n]').forEach(b => b.onclick = () => {
+  const c = look.obj, n = b.dataset.n;
+  if (n === 'here') c.t = Math.max(0.001, snapT(clockNow()));
+  else if (n === 'listen') { closeSheet('lookSheet'); startAt(Math.max(0, c.t - 2), false); return; }
+  else if (n.endsWith('beat')) c.t = +Math.max(0.001, c.t + (n[0] === '-' ? -1 : 1) * spb()).toFixed(3);
+  else c.t = +Math.max(0.001, c.t + +n).toFixed(3);
+  renderCueTime();
+});
 function renderActions() {
   const box = $('lookActions');
-  if (look.kind === 'scene') {
-    box.innerHTML = '<button class="btn ghost" data-a="dup">複製場景</button><button class="btn danger" data-a="del">刪除場景</button>';
-  } else {
-    box.innerHTML = '<button class="btn ghost" data-a="up">上移</button><button class="btn ghost" data-a="down">下移</button><button class="btn ghost" data-a="dup">複製這步</button><button class="btn danger" data-a="del">刪除這步</button>';
-  }
+  if (look.kind === 'scene') box.innerHTML = '<button class="btn ghost" data-a="dup">複製場景</button><button class="btn danger" data-a="del">刪除場景</button>';
+  else if (isOpeningCue(look.obj)) box.innerHTML = '';
+  else box.innerHTML = '<button class="btn ghost" data-a="dup">複製到下一拍</button><button class="btn danger" data-a="del">刪除這個變化</button>';
   box.querySelectorAll('button').forEach(b => b.onclick = () => lookAction(b.dataset.a));
 }
 function lookAction(a) {
@@ -955,16 +948,9 @@ function lookAction(a) {
     if (a === 'del') { const gone = look.obj; scenes.splice(i, 1); look = null; closeSheet('lookSheet'); saveAll(); renderScenes(); toast(`已刪除「${gone.name}」`, { label: '復原', run: () => { scenes.splice(i, 0, gone); saveAll(); renderScenes(); } }); }
     return;
   }
-  const c = prog().cues, i = look.idx;
-  if (a === 'up' || a === 'down') {
-    const j = i + (a === 'up' ? -1 : 1); if (j < 0 || j >= c.length) return;
-    [c[i], c[j]] = [c[j], c[i]]; look.idx = j; curCue = j; $('lookTitle').textContent = `第 ${j + 1} 步`; saveAll(); renderCues(); toast(`移到第 ${j + 1} 步`);
-  }
-  if (a === 'dup') { c.splice(i + 1, 0, clone(c[i])); saveAll(); closeSheet('lookSheet'); renderCues(); openLook('cue', c[i + 1], i + 1); toast('已複製成下一步'); }
-  if (a === 'del') {
-    const gone = c[i], p = prog(); c.splice(i, 1); look = null; curCue = -1; closeSheet('lookSheet'); saveAll(); renderCues();
-    toast(`已刪除第 ${i + 1} 步`, { label: '復原', run: () => { p.cues.splice(i, 0, gone); saveAll(); renderCues(); } });
-  }
+  const sg = song(), cs = sg.cues, c = look.obj, i = cs.indexOf(c);
+  if (a === 'dup') { const n = clone(c); n.id = uid(); n.t = +(c.t + spb()).toFixed(3); cs.push(n); look = null; closeSheet('lookSheet'); sortCues(); saveAll(); renderSong(); openLook('cue', n); toast('已複製到下一拍'); }
+  if (a === 'del') { cs.splice(i, 1); look = null; closeSheet('lookSheet'); saveAll(); renderSong(); toast(`已刪除 ${fmtT(c.t)} 的變化`, { label: '復原', run: () => { sg.cues.push(c); sortCues(); saveAll(); renderSong(); } }); }
 }
 
 // ======================================================================= 場景分頁
@@ -972,8 +958,8 @@ let curScene = null;
 function renderScenes() {
   const box = $('sceneList');
   box.innerHTML = scenes.map(s => `<div class="scard${curScene === s.id ? ' cur' : ''}" data-id="${s.id}" role="button" tabindex="0" aria-label="套用場景 ${esc(s.name)}">
-      ${stripHtml(s.s.slice(0, nLights()))}<div class="lbl"><b>${scenes.indexOf(s) < 9 ? `<span style="color:var(--dim);font-weight:700;margin-right:6px">${scenes.indexOf(s) + 1}</span>` : ''}${esc(s.name)}</b><button class="ed" data-ed="${s.id}" aria-label="編輯 ${esc(s.name)}">${EDIT_SVG}</button></div></div>`).join('') +
-    `<button class="addcard" id="addScene"><span>${PLUS_BIG}</span>${scenes.length ? '把目前的燈存成場景' : '去添加：把目前的燈存成場景'}</button>`;
+      ${stripHtml(s.s.slice(0, nLights()))}<div class="lbl"><b>${esc(s.name)}</b><button class="ed" data-ed="${s.id}" aria-label="編輯 ${esc(s.name)}">${EDIT_SVG}</button></div></div>`).join('') +
+    `<button class="addcard" id="addScene"><span>${PLUS_BIG}</span>把目前的燈存成場景</button>`;
   box.querySelectorAll('.scard').forEach(el => {
     const fire = () => applyScene(el.dataset.id);
     el.onclick = e => { if (!e.target.closest('.ed')) fire(); };
@@ -981,310 +967,372 @@ function renderScenes() {
   });
   box.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => openLook('scene', scenes.find(s => s.id === b.dataset.ed)));
   $('addScene').onclick = () => {
-    const s = { id: uid(), name: `場景 ${scenes.length + 1}`, s: lights().map(l => clone(shown.get(l.address)) || { m: 'cct', k: 5600, gm: 0, i: 70 }) };
-    if (!s.s.length) s.s = [{ m: 'cct', k: 5600, gm: 0, i: 70 }];
+    const s = { id: uid(), name: `場景 ${scenes.length + 1}`, s: lights().map(l => clone(shown.get(l.address)) || cct(5600, 70)) };
+    if (!s.s.length) s.s = [cct(5600, 70)];
     scenes.push(s); saveAll(); renderScenes(); openLook('scene', s);
   };
-  $('sceneTpl').innerHTML = SCENE_TPL.map((t, i) => { const s = t.make(nLights()); return `<button class="tplb" data-t="${i}"><b>${t.name}</b><small>${t.desc}</small><div class="strip">${s.map(x => `<i style="background:${stateCss(x, false)}"></i>`).join('')}</div></button>`; }).join('');
+  $('sceneTpl').innerHTML = SCENE_TPL.map((t, i) => { const s = t.make(); return `<button class="tplb" data-t="${i}"><b>${t.name}</b><small>${t.desc}</small><div class="strip">${s.map(x => `<i style="background:${stateCss(x, false)}"></i>`).join('')}</div></button>`; }).join('');
   $('sceneTpl').querySelectorAll('button').forEach(b => b.onclick = () => {
-    const t = SCENE_TPL[+b.dataset.t], s = { id: uid(), name: t.name, s: t.make(nLights()) };
+    const t = SCENE_TPL[+b.dataset.t], s = { id: uid(), name: t.name, s: t.make() };
     scenes.push(s); saveAll(); renderScenes(); applyScene(s.id); toast(`已新增「${t.name}」並套用`);
   });
 }
 function applyScene(id) {
   const s = scenes.find(x => x.id === id); if (!s) return;
-  stop(); if (blackout) setBlackout(false);
+  if (blackout) setBlackout(false);
   curScene = id; applyList(s.s);
-  if (react.mode !== 'off') react.base = lights().map(l => shown.get(l.address));
   document.querySelectorAll('.scard').forEach(el => el.classList.toggle('cur', el.dataset.id === id));
-  renderLiveCur();
 }
-const cct = (k, i, gm = 0) => ({ m: 'cct', k, gm, i }), hsi = (h, i, s = 100) => ({ m: 'hsi', h, s, i });
+const byGroup = (front, back) => () => {
+  const n = nLights(), bi = idxOfGroup('back');
+  return Array.from({ length: n }, (_, j) => lights().length ? (isBack(j) ? clone(back(bi.indexOf(j))) : clone(front(j))) : (j >= 3 ? clone(back(j - 3)) : clone(front(j))));
+};
 const SCENE_TPL = [
-  { name: '人像：主燈＋輪廓', desc: 'A 日光主燈，B 暖色輪廓，其他低亮補光', make: n => Array.from({ length: n }, (_, j) => j === 0 ? cct(5600, 80) : j === 1 ? cct(3200, 60) : cct(4300, 30)) },
-  { name: '電影感 橘青', desc: '冷暖對比，A 橘、B 青，依序交錯', make: n => Array.from({ length: n }, (_, j) => j % 2 ? hsi(195, 70) : hsi(28, 75)) },
-  { name: '霓虹 洋紅＋藍', desc: '夜店、賽博風', make: n => Array.from({ length: n }, (_, j) => j % 2 ? hsi(225, 80) : hsi(310, 80)) },
-  { name: '彩虹分佈', desc: '每盞燈不同顏色', make: n => Array.from({ length: n }, (_, j) => hsi(Math.round(j * 360 / Math.max(n, 1)), 75)) },
-  { name: '全白 5600K', desc: '日光，拍商品、證件、檢查曝光', make: n => Array.from({ length: n }, () => cct(5600, 80)) },
-  { name: '暖光 3200K', desc: '室內、夜晚氛圍', make: n => Array.from({ length: n }, () => cct(3200, 60)) },
+  { name: '日光＋背景藍', desc: '前燈 5600K 70%，背景燈藍色', make: byGroup(() => cct(5600, 70), () => hsi(230, 80)) },
+  { name: '暖光＋背景洋紅', desc: '前燈 4300K，背景燈洋紅', make: byGroup(() => cct(4300, 65), () => hsi(310, 80)) },
+  { name: '日光＋背景橘青', desc: '背景燈一橘一青', make: byGroup(() => cct(5600, 70), b => b % 2 ? hsi(190, 80) : hsi(28, 85)) },
+  { name: '日光＋背景紅藍', desc: '背景燈一紅一藍', make: byGroup(() => cct(5600, 70), b => b % 2 ? hsi(230, 85) : hsi(0, 85)) },
+  { name: '剪影：只留背景燈', desc: '前燈關，背景燈紫色', make: byGroup(() => ({ m: 'off' }), () => hsi(275, 90)) },
+  { name: '全白 5600K', desc: '全部日光，檢查曝光', make: byGroup(() => cct(5600, 80), () => cct(5600, 80)) },
 ];
 
-// ======================================================================= 播放
-const play = { on: false, idx: -1, timer: 0, fadeTimer: 0, t0: 0, dur: 0, waiting: false };
-const cueMs = c => c.unit === 'beat' ? c.dur * 60000 / (prog().bpm || 120) : c.dur * 1000;
-function stateAt(n) { const out = []; const cs = prog().cues; for (let c = 0; c <= n && c < cs.length; c++) cs[c].s.forEach((st, j) => { if (st) out[j] = st; }); return out; }
+// ======================================================================= 音樂檔（存在這支手機的 IndexedDB）
+const idb = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('godox-audio', 1); r.onupgradeneeded = () => r.result.createObjectStore('a'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('a', mode); const q = fn(t.objectStore('a')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  return { get: k => tx('readonly', s => s.get(k)), put: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)) };
+})();
+const audio = new Audio(); audio.preload = 'auto';
+if (/[?&]debug\b/.test(location.search)) window.__audio = audio;
+let audioUrl = null, audioFor = null;
+async function loadAudioFor(sg) {
+  if (audioFor === sg.id) return;
+  audioFor = sg.id;
+  if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
+  audio.removeAttribute('src');
+  try { const blob = await idb.get(sg.id); if (blob && audioFor === sg.id) { audioUrl = URL.createObjectURL(blob); audio.src = audioUrl; audio.load(); } } catch {}
+  renderSong();
+}
+const hasAudio = () => !!audioUrl;
+async function importAudio(file) {
+  const sg = song();
+  toast('分析音樂中…');
+  try {
+    const buf = await file.arrayBuffer();
+    const Ctx = window.AudioContext || window.webkitAudioContext, ctx = new Ctx();
+    const ab = await new Promise((res, rej) => ctx.decodeAudioData(buf.slice(0), res, rej));
+    if (ctx.close) ctx.close();
+    await idb.put(sg.id, file);
+    const { peaks, bpm, offset } = analyse(ab);
+    Object.assign(sg, { duration: ab.duration, peaks, audioName: file.name });
+    if (!sg.bpmSet) { sg.bpm = bpm; sg.offset = offset; }
+    if (sg.name === '新歌曲' || sg.name === '我的第一首歌') sg.name = file.name.replace(/\.[^.]+$/, '').slice(0, 40);
+    audioFor = null; headT = 0; saveAll(); await loadAudioFor(sg);
+    toast(`偵測到約 ${sg.bpm} BPM，不準可以按 ♩ 調整`);
+  } catch (e) { toast('無法讀取這個音樂檔：' + (e && e.message || e)); }
+}
+/** 波形 + 粗略 BPM 與第一拍位置 */
+function analyse(ab) {
+  const ch = ab.getChannelData(0), sr = ab.sampleRate, n = ch.length;
+  const P = 800, peaks = [];
+  for (let p = 0; p < P; p++) { let m = 0; const a = Math.floor(p * n / P), b = Math.floor((p + 1) * n / P); for (let i = a; i < b; i += 16) { const v = Math.abs(ch[i]); if (v > m) m = v; } peaks.push(+m.toFixed(3)); }
+  const hop = Math.round(sr / 100), env = [];
+  let prev = 0;
+  for (let i = 0; i + hop < n; i += hop) { let e = 0; for (let k = 0; k < hop; k += 4) e += ch[i + k] * ch[i + k]; e = Math.sqrt(e / (hop / 4)); env.push(Math.max(0, e - prev)); prev = e; }
+  let best = 120, bestScore = -1;
+  for (let bpm = 70; bpm <= 180; bpm += 0.5) {
+    const lag = 6000 / bpm; let s = 0;
+    for (let i = 0; i + lag * 2 < env.length; i += 2) s += env[i] * (env[Math.round(i + lag)] + 0.5 * env[Math.round(i + lag * 2)]);
+    if (s > bestScore) { bestScore = s; best = bpm; }
+  }
+  // 細調：在粗估值附近，用「節拍梳」對整首歌找最對齊的 BPM 與相位（可插值，不受 10ms 取樣限制）
+  const at = x => { const i = Math.floor(x), f = x - i; return (env[i] || 0) * (1 - f) + (env[i + 1] || 0) * f; };
+  const comb = (bpm) => { const lag = 6000 / bpm; let bs = -1, bp = 0; for (let ph = 0; ph < lag; ph += 0.5) { let s = 0; for (let x = ph; x < env.length - 1; x += lag) s += at(x); if (s > bs) { bs = s; bp = ph; } } return [bs, bp]; };
+  let fine = best, bestPh = 0, bestPs = -1;
+  for (let bpm = best - 1.5; bpm <= best + 1.5; bpm += 0.05) { const [sc, ph] = comb(bpm); if (sc > bestPs) { bestPs = sc; fine = bpm; bestPh = ph; } }
+  best = Math.round(fine * 10) / 10;
+  if (Math.abs(best - Math.round(best)) < 0.15) best = Math.round(best);
+  // 第一拍：音樂真正開始（第一個明顯起音）之後，最近的一個節拍格點
+  const mx = Math.max(...env), lagF = 6000 / best;
+  let first = env.findIndex(v => v > mx * 0.3); if (first < 0) first = 0;
+  let off = bestPh + Math.round((first - bestPh) / lagF) * lagF; if (off < 0) off += lagF;
+  return { peaks, bpm: best, offset: +(off / 100).toFixed(3) };
+}
+
+// ======================================================================= 歌曲分頁
+const sortCues = () => { const cs = song().cues, first = cs[0]; const rest = cs.slice(1).sort((a, b) => a.t - b.t); first.t = 0; song().cues = [first, ...rest]; };
+function stateAtT(t) { const out = []; for (const c of song().cues) { if (c.t > t + 1e-6) break; c.s.forEach((st, j) => { if (st) out[j] = st; }); } return out; }
+const songLen = () => Math.max(song().duration || 0, (song().cues[song().cues.length - 1] || { t: 0 }).t + 8, 30);
+let cueEls = [];
+function renderSong() {
+  const sg = song();
+  $('songName').textContent = sg.name;
+  $('bpmBtn').textContent = `♩ ${sg.bpm} BPM`;
+  $('cntBtn').setAttribute('aria-pressed', opts.countdown);
+  $('snapBtn').setAttribute('aria-pressed', opts.snap);
+  $('previewBtn').setAttribute('aria-pressed', opts.preview);
+  const wb = $('waveBox');
+  if (!hasAudio()) {
+    wb.innerHTML = `<label class="noaudio">🎵 選擇這首歌的音樂檔<small>${sg.audioName ? `之前用的是「${esc(sg.audioName)}」，請重新選擇` : 'mp3、m4a 都可以，會自動偵測 BPM；沒有音檔也能先排、照時間跑'}</small><input type="file" id="audioFile" accept="audio/*,.mp3,.m4a,.aac,.wav"></label>`;
+    $('audioFile').onchange = e => { const f = e.target.files[0]; if (f) importAudio(f); };
+  } else if (!wb.querySelector('canvas')) {
+    wb.innerHTML = '<div class="wave" id="wave" aria-label="波形，點一下跳到那個時間"><canvas></canvas></div>';
+    const w = $('wave');
+    const seek = e => { const r = w.getBoundingClientRect(); seekTo(clamp((e.clientX - r.left) / r.width, 0, 1) * songLen()); };
+    w.addEventListener('pointerdown', e => { w.setPointerCapture(e.pointerId); seek(e); });
+    w.addEventListener('pointermove', e => { if (w.hasPointerCapture(e.pointerId)) seek(e); });
+  }
+  const box = $('cues');
+  cueEls = [];
+  box.innerHTML = sg.cues.map((c, i) => {
+    const opening = i === 0, bp = beatPos(c.t);
+    return `<div class="cue" data-i="${i}" role="button" tabindex="0" aria-label="${opening ? '開場' : fmtT(c.t)}，點一下跳到這裡">
+      <div class="tm"><b>${opening ? '開場' : fmtT(c.t)}</b><small>${opening ? '所有燈' : bp ? `${bp.bar} 小節 ${bp.beat} 拍` : '前奏'}</small></div>
+      <div><div class="chipsrow">${c.s.slice(0, nLights()).map((st, j) => `<span class="lchip${st ? '' : ' same'}"><i style="background:${stateCss(st)}"></i>${LETTERS[j]} ${esc(stateText(st))}</span>`).join('')}${c.s.some(Boolean) ? '' : '<span class="lchip">（沒有變化）</span>'}</div>
+      ${c.fade ? `<div class="fade">漸變 ${c.fade} 秒</div>` : ''}</div>
+      <button class="edit" data-edit="${i}" aria-label="編輯">${EDIT_SVG}</button></div>`;
+  }).join('') + (sg.cues.length <= 1 ? '<div class="empty">播放時在想換燈的地方按「＋加在這裡」，或用「自動編排背景燈」一次排好整首。</div>' : '');
+  box.querySelectorAll('.cue').forEach(el => {
+    const i = +el.dataset.i; cueEls[i] = el;
+    el.onclick = e => { if (!e.target.closest('.edit')) seekTo(song().cues[i].t + 0.001); };
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seekTo(song().cues[i].t + 0.001); } };
+  });
+  box.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { const i = +b.dataset.edit; openLook('cue', song().cues[i], i === 0 ? null : 'back'); });
+  curCueIdx = -1; renderTransport(); updateClock(); drawWave();
+}
+function drawWave() {
+  const w = $('wave'); if (!w) return;
+  const cv = w.querySelector('canvas'), dpr = window.devicePixelRatio || 1;
+  const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+  if (!W) return;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const g = cv.getContext('2d'), sg = song(), L = songLen(), x = t => t / L * W;
+  g.clearRect(0, 0, W, H);
+  const bar = spb() * 4;
+  g.fillStyle = '#262626';
+  for (let t = sg.offset || 0; t < L; t += bar) g.fillRect(Math.round(x(t)), 0, 1, H);
+  const pk = sg.peaks || [], d = sg.duration || L;
+  g.fillStyle = '#5a5a5a';
+  for (let p = 0; p < pk.length; p++) { const xx = x(p / pk.length * d), h = Math.max(1, pk[p] * H * 0.9); g.fillRect(xx, (H - h) / 2, Math.max(1, W / pk.length * d / L), h); }
+  sg.cues.forEach((c, i) => {
+    if (i === 0) return;
+    const st = c.s.find((s, j) => s && isBack(j)) || c.s.find(Boolean);
+    g.fillStyle = !st ? '#888' : st.m === 'fx' ? '#eea43c' : stateCss(st, false);
+    g.fillRect(Math.round(x(c.t)) - dpr, 0, 2 * dpr, H * 0.3);
+  });
+  g.fillStyle = '#fff'; g.fillRect(Math.round(x(clockNow())) - dpr, 0, 2 * dpr, H);
+}
+window.addEventListener('resize', drawWave);
+function renderTransport() {
+  const b = $('startBtn');
+  b.innerHTML = play.on || play.counting ? `${STOP_SVG} 停止` : `${PLAY_SVG} ${clockNow() > 0.05 ? '從這裡開始' : '開始'}`;
+  b.classList.toggle('on', play.on || play.counting);
+}
+$('songBtn').onclick = () => { renderSongMenu(); openSheet('songSheet'); };
+$('cntBtn').onclick = () => { opts.countdown = !opts.countdown; saveAll(); renderSong(); };
+$('snapBtn').onclick = () => { opts.snap = !opts.snap; saveAll(); renderSong(); };
+$('previewBtn').onclick = () => { opts.preview = !opts.preview; saveAll(); renderSong(); };
+$('openingBtn').onclick = () => openLook('cue', song().cues[0]);
+$('markBtn').onclick = () => {
+  const sg = song(), t = Math.max(0.001, snapT(clockNow()));
+  let c = sg.cues.find(x => Math.abs(x.t - t) < 0.02 && x !== sg.cues[0]);
+  if (!c) {
+    const cur = stateAtT(t);
+    c = { id: uid(), t, fade: 0, s: Array.from({ length: nLights() }, (_, j) => isBack(j) || !lights().length ? clone(cur[j]) : null) };
+    sg.cues.push(c); sortCues(); saveAll();
+  }
+  if (play.on) { toast(`已在 ${fmtT(t)} 加標記，停下來再設定燈`); renderSong(); return; }
+  renderSong(); openLook('cue', c, 'back');
+};
+
+// ======================================================================= 播放（音樂時鐘驅動）
+const play = { on: false, lastT: 0, fadeTimers: [], startPerf: 0, startT: 0, counting: false };
+let headT = 0;
+function clockNow() {
+  if (play.on) return hasAudio() ? audio.currentTime : play.startT + (performance.now() - play.startPerf) / 1000;
+  return headT;
+}
+function seekTo(t) {
+  t = clamp(t, 0, songLen());
+  const was = play.on;
+  if (was) stopPlay();
+  headT = t; if (hasAudio()) try { audio.currentTime = t; } catch {}
+  if (blackout) setBlackout(false);
+  applyList(stateAtT(t));
+  renderTransport(); updateClock(); drawWave();
+  if (was) startAt(t, false);
+}
+async function startAt(t, countdown = opts.countdown) {
+  if (play.counting || play.on) return;
+  if (!link.ready && cfg) toast('還沒連線，只在畫面上預覽');
+  if (blackout) setBlackout(false);
+  headT = t; applyList(stateAtT(t));   // 先把燈設成這個時間點的樣子
+  if (hasAudio()) try { audio.currentTime = t; } catch {}
+  if (countdown) {
+    play.counting = true; renderTransport();
+    const c = $('count'); c.classList.add('on');
+    for (const n of ['3', '2', '1']) { c.textContent = n; beep(n === '1' ? 880 : 660); await sleep(1000); if (!play.counting) { c.classList.remove('on'); renderTransport(); return; } }
+    c.classList.remove('on'); play.counting = false;
+  }
+  play.on = true; play.lastT = t - 1e-3;
+  if (hasAudio()) { try { audio.currentTime = t; await audio.play(); } catch (e) { toast('無法播放音樂：' + e.message); play.on = false; renderTransport(); return; } }
+  play.startPerf = performance.now(); play.startT = t;
+  wake(true); renderTransport();
+}
+function stopPlay() {
+  if (play.counting) { play.counting = false; $('count').classList.remove('on'); }
+  if (play.on) {
+    headT = clockNow(); play.on = false;
+    if (hasAudio()) audio.pause();
+    play.fadeTimers.forEach(clearInterval); play.fadeTimers = [];
+    wake(false);
+  }
+  renderTransport(); updateClock();
+}
+audio.addEventListener('ended', () => { if (play.on) { stopPlay(); headT = 0; toast('歌曲結束'); renderTransport(); updateClock(); drawWave(); } });
+$('startBtn').onclick = () => (play.on || play.counting) ? stopPlay() : startAt(clockNow() >= songLen() - 0.1 ? 0 : clockNow());
+$('rewBtn').onclick = () => seekTo(0);
+let beepCtx = null;
+function beep(f) { try { beepCtx = beepCtx || new (window.AudioContext || window.webkitAudioContext)(); const o = beepCtx.createOscillator(), g = beepCtx.createGain(); o.frequency.value = f; g.gain.value = 0.15; o.connect(g); g.connect(beepCtx.destination); o.start(); o.stop(beepCtx.currentTime + 0.08); } catch {} }
+function fireCue(c) {
+  const fade = c.fade || 0;
+  lights().forEach((l, j) => {
+    const st = c.s[j]; if (!st) return;
+    const from = shown.get(l.address);
+    if (fade > 0 && from && from.m === st.m && (st.m === 'cct' || st.m === 'hsi')) {
+      const t0 = performance.now();
+      const id = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / (fade * 1000));
+        applyState(l.address, k >= 1 ? st : lerpState(from, st, k), k >= 1);
+        if (k >= 1 || !play.on) clearInterval(id);
+      }, 100);
+      play.fadeTimers.push(id);
+    } else applyState(l.address, st, true);
+  });
+}
 function lerpState(a, b, t) {
-  if (!a || !b || a.m !== b.m || (a.m !== 'cct' && a.m !== 'hsi')) return b;
   const L = (x, y) => Math.round(x + (y - x) * t);
-  if (b.m === 'cct') return { m: 'cct', k: L(a.k, b.k), gm: L(a.gm || 0, b.gm || 0), i: L(a.i, b.i) };
+  if (b.m === 'cct') return { m: 'cct', k: Math.round(L(a.k, b.k) / 100) * 100, gm: L(a.gm || 0, b.gm || 0), i: L(a.i, b.i) };
   const dh = ((b.h - a.h + 540) % 360) - 180;
   return { m: 'hsi', h: Math.round((a.h + dh * t + 360) % 360), s: L(a.s, b.s), i: L(a.i, b.i) };
 }
-function enterCue(n) {
-  const p = prog(); if (!p.cues.length) return stop();
-  if (blackout) setBlackout(false);
-  clearTimeout(play.timer); clearInterval(play.fadeTimer);
-  play.idx = n; play.waiting = false; curScene = null;
-  const cue = p.cues[n], from = lights().map(l => shown.get(l.address));
-  const fade = cue.fade || 0;
-  const fades = j => fade > 0 && cue.s[j] && lerpState(from[j], cue.s[j], 0) !== cue.s[j];
-  lights().forEach((l, j) => { if (cue.s[j] && !fades(j)) applyState(l.address, cue.s[j], true); });
-  if (fade > 0) {
-    const t0 = performance.now();
-    play.fadeTimer = setInterval(() => {
-      const t = Math.min(1, (performance.now() - t0) / (fade * 1000));
-      lights().forEach((l, j) => { if (fades(j)) applyState(l.address, t >= 1 ? cue.s[j] : lerpState(from[j], cue.s[j], t), t >= 1); });
-      if (t >= 1) clearInterval(play.fadeTimer);
-    }, 120);
+let curCueIdx = -1;
+function updateClock() {
+  const t = clockNow(), total = song().duration || songLen();
+  $('clockT').textContent = `${fmtT(t)} / ${fmtT(total)}`;
+  $('clockB').textContent = beatLabel(t);
+  let ci = 0; song().cues.forEach((c, i) => { if (c.t <= t + 1e-6) ci = i; });
+  if (ci !== curCueIdx) {
+    curCueIdx = ci;
+    cueEls.forEach((el, i) => el && el.classList.toggle('cur', i === ci));
+    if (play.on && cueEls[ci] && !document.querySelector('.sheet.open')) cueEls[ci].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
-  play.t0 = performance.now();
-  play.dur = cue.adv === 'manual' ? 0 : Math.max(100, cueMs(cue));
-  if (cue.adv === 'manual') play.waiting = true; else play.timer = setTimeout(nextCue, play.dur);
-  renderPlayer(); renderCuesCur(); renderLiveCur();
 }
-function nextCue() { const p = prog(), n = play.idx + 1; if (n >= p.cues.length) { if (opts.loop) enterCue(0); else { stop(); toast('程式播放完畢'); } } else enterCue(n); }
-function prevCue() { const p = prog(); if (!p.cues.length) return; const n = play.on ? (play.idx - 1 + p.cues.length) % p.cues.length : Math.max(0, curCue - 1); if (play.on) enterCue(n); else jumpCue(n); }
-function start(from = 0) {
-  if (!prog().cues.length) return toast('先新增步驟');
-  play.on = true; enterCue(clamp(from, 0, prog().cues.length - 1)); wake(true);
-  if (!link.ready) toast('還沒連線，只在畫面上預覽');
-}
-function stop() { if (!play.on) return; play.on = false; play.waiting = false; clearTimeout(play.timer); clearInterval(play.fadeTimer); renderPlayer(); renderLiveCur(); if (!$('live').classList.contains('open')) wake(false); }
-function jumpCue(i) { curCue = i; curScene = null; if (play.on) enterCue(i); else { if (blackout) setBlackout(false); applyList(stateAt(i)); renderCuesCur(); renderLiveCur(); } }
-const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-const STOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
-function cueLen(c) { return c.adv === 'manual' ? '手動' : c.unit === 'beat' ? `${c.dur} 拍` : `${c.dur} 秒`; }
-function renderPlayer() {
-  const p = prog(), b = $('playBtn');
-  b.innerHTML = play.on ? STOP_SVG : PLAY_SVG; b.classList.toggle('on', play.on); b.setAttribute('aria-label', play.on ? '停止' : '播放');
-  $('pTitle').textContent = play.on ? `第 ${play.idx + 1} / ${p.cues.length} 步` : `共 ${p.cues.length} 步`;
-  $('pSub').textContent = play.on ? (play.waiting ? '等你按「下一步」' : `${cueLen(p.cues[play.idx])}後換下一步`) : (link.ready ? '按播放開始' : '還沒連線，可以先編輯');
-  $('goBtn').classList.toggle('ready', play.on && play.waiting);
-  $('bpmBtn').textContent = `♩ ${p.bpm} BPM`;
-  if (!play.on) $('pBar').style.width = '0';
-  const lp = $('livePlay'); lp.textContent = play.on ? '■ 停止' : '▶ 播放'; lp.classList.toggle('on', play.on);
-  $('liveNext').classList.toggle('ready', play.on && play.waiting);
-  $('liveSub').textContent = play.on ? `第 ${play.idx + 1} / ${p.cues.length} 步・${play.waiting ? '等你按下一步' : cueLen(p.cues[play.idx])}` : (blackout ? '全黑中' : link.ready ? '已連線' : '未連線（只預覽）');
-}
-(function tick() {
-  const w = play.on && play.dur ? Math.min(100, (performance.now() - play.t0) / play.dur * 100) + '%' : play.on && play.waiting ? '100%' : '0';
-  $('pBar').style.width = w; $('liveBar').style.width = w;
-  requestAnimationFrame(tick);
+(function loop() {
+  if (play.on) {
+    const t = clockNow(), ahead = t + opts.lead;
+    const cs = song().cues;
+    for (let i = 1; i < cs.length; i++) if (cs[i].t > play.lastT + opts.lead && cs[i].t <= ahead) fireCue(cs[i]);
+    play.lastT = t;
+    if (!hasAudio() && t > songLen()) { stopPlay(); headT = 0; }
+    updateClock(); drawWave();
+  }
+  requestAnimationFrame(loop);
 })();
-$('playBtn').onclick = () => play.on ? stop() : start(curCue >= 0 ? curCue : 0);
-$('goBtn').onclick = () => { if (!play.on) return start(curCue >= 0 ? curCue : 0); nextCue(); };
-$('loopBtn').onclick = () => { opts.loop = !opts.loop; saveAll(); renderOpts(); };
-$('previewBtn').onclick = () => { opts.preview = !opts.preview; saveAll(); renderOpts(); };
-function renderOpts() { $('loopBtn').setAttribute('aria-pressed', opts.loop); $('previewBtn').setAttribute('aria-pressed', opts.preview); }
+let wakeLock = null;
+async function wake(on) { try { if (on && !wakeLock && navigator.wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => wakeLock = null); } if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && play.on) wake(true); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (document.querySelector('.sheet.open')) return;
+  if (e.key === ' ' && opts.tab === 'song') { e.preventDefault(); $('startBtn').click(); }
+});
 
 // ----- BPM
-$('bpmBtn').onclick = () => {
-  slider($('bpmSl'), { label: 'BPM', min: 40, max: 240, step: 1, get: () => prog().bpm, set: v => { prog().bpm = v; saveAll(); renderPlayer(); renderCues(); } });
-  openSheet('bpmSheet');
-};
+const bpmSlider = () => slider($('bpmSl'), { label: 'BPM', min: 60, max: 200, step: 0.5, get: () => song().bpm, set: v => { song().bpm = v; song().bpmSet = true; saveAll(); renderSong(); } });
+const offSlider = () => slider($('offsetSl'), { label: '第一拍', min: 0, max: Math.min(30, songLen()), step: 0.01, fmt: v => v.toFixed(2) + ' 秒', get: () => song().offset || 0, set: v => { song().offset = v; song().bpmSet = true; saveAll(); renderSong(); } });
+$('bpmBtn').onclick = () => { bpmSlider(); offSlider(); taps = []; $('tapBtn').textContent = 'TAP'; openSheet('bpmSheet'); };
+$('offsetHere').onclick = () => { song().offset = +clockNow().toFixed(3); song().bpmSet = true; saveAll(); offSlider(); renderSong(); toast(`第一拍設在 ${fmtT2(song().offset)}`); };
 let taps = [];
 $('tapBtn').addEventListener('pointerdown', () => {
   const t = performance.now();
   if (taps.length && t - taps[taps.length - 1] > 2000) taps = [];
-  taps.push(t); if (taps.length > 8) taps.shift();
+  taps.push(t); if (taps.length > 12) taps.shift();
   if (taps.length >= 4) {
     const gaps = taps.slice(1).map((x, i) => x - taps[i]);
-    const bpm = Math.round(60000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length));
-    prog().bpm = clamp(bpm, 40, 240); saveAll(); renderPlayer(); renderCues();
-    slider($('bpmSl'), { label: 'BPM', min: 40, max: 240, step: 1, get: () => prog().bpm, set: v => { prog().bpm = v; saveAll(); renderPlayer(); renderCues(); } });
-    $('tapBtn').textContent = `TAP（${prog().bpm}）`;
+    song().bpm = clamp(Math.round(60000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length) * 2) / 2, 60, 200); song().bpmSet = true;
+    saveAll(); renderSong(); bpmSlider(); $('tapBtn').textContent = `TAP（${song().bpm}）`;
   } else $('tapBtn').textContent = `TAP（再點 ${4 - taps.length} 下）`;
 });
 
-// ======================================================================= 程式分頁
-let curCue = -1;
-function renderCues() {
-  const p = prog(), box = $('cues');
-  $('progName').textContent = p.name;
-  const n = Math.max(lights().length, ...p.cues.map(c => c.s.length), 1);
-  box.innerHTML = (p.cues.length ? '' : '<div class="empty">還沒有步驟。可以按「新增步驟」，或從上面的程式名稱選範本。</div>') +
-    p.cues.map((c, i) => `<div class="cue" data-i="${i}" role="button" tabindex="0" aria-label="第 ${i + 1} 步，點一下跳到這一步">
-      <div class="n">${i + 1}</div>
-      <div><div class="meta">${c.adv === 'manual' ? '手動下一步' : cueLen(c)}${c.fade ? `・漸變 ${c.fade} 秒` : ''}</div>
-      <div class="chipsrow">${Array.from({ length: n }, (_, j) => { const st = c.s[j]; return `<span class="lchip${st ? '' : ' same'}"><i style="background:${stateCss(st)}"></i>${LETTERS[j]} ${esc(stateText(st))}</span>`; }).join('')}</div></div>
-      <button class="edit" data-edit="${i}" aria-label="編輯第 ${i + 1} 步">${EDIT_SVG}</button></div>`).join('') +
-    '<button class="addcue" id="addCue">＋ 新增步驟</button>';
-  box.querySelectorAll('.cue').forEach(el => {
-    const i = +el.dataset.i;
-    el.onclick = e => { if (!e.target.closest('.edit')) jumpCue(i); };
-    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpCue(i); } };
-  });
-  box.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openLook('cue', prog().cues[+b.dataset.edit], +b.dataset.edit));
-  $('addCue').onclick = addCue;
-  renderCuesCur(); renderPlayer();
-}
-function renderCuesCur() { const cur = play.on ? play.idx : curCue; document.querySelectorAll('.cue').forEach(el => el.classList.toggle('cur', +el.dataset.i === cur)); }
-function addCue() {
-  const p = prog(), prev = p.cues[p.cues.length - 1];
-  const s = prev ? stateAt(p.cues.length - 1).map(clone) : lights().map(l => clone(shown.get(l.address)) || cct(5600, 70));
-  while (s.length < lights().length) s.push(cct(5600, 70));
-  p.cues.push({ adv: prev ? prev.adv : 'auto', unit: prev ? prev.unit : 'beat', dur: prev ? prev.dur : 4, fade: 0, s });
-  saveAll(); renderCues(); openLook('cue', p.cues[p.cues.length - 1], p.cues.length - 1);
-}
-
-// ----- 程式清單與範本
-const chase = (n, hueOf, on = 85, off = 8) => Array.from({ length: Math.max(n, 2) }, (_, c) => ({ adv: 'auto', unit: 'beat', dur: 1, fade: 0, s: Array.from({ length: n }, (_, j) => hsi(hueOf(c, j), j === c % n ? on : off)) }));
-const PROG_TPL = [
-  { name: '流水燈', desc: '一拍換一盞亮，跟著 BPM 跑', make: n => chase(n, c => (c * 60) % 360) },
-  { name: '紅藍交替', desc: '每拍互換，警示感', make: n => [0, 1].map(c => ({ adv: 'auto', unit: 'beat', dur: 1, fade: 0, s: Array.from({ length: n }, (_, j) => hsi((j + c) % 2 ? 230 : 0, 85)) })) },
-  { name: '彩虹漸變', desc: '每 2 拍慢慢換顏色', make: n => Array.from({ length: 6 }, (_, c) => ({ adv: 'auto', unit: 'beat', dur: 2, fade: 1, s: Array.from({ length: n }, (_, j) => hsi((c * 60 + j * 360 / Math.max(n, 1)) % 360 | 0, 75)) })) },
-  { name: '呼吸', desc: '暖白慢慢亮、慢慢暗', make: n => [80, 10].map(i => ({ adv: 'auto', unit: 's', dur: 2, fade: 1.8, s: Array.from({ length: n }, () => cct(3200, i)) })) },
-  { name: '節拍閃白', desc: '每拍閃一下白光', make: n => [100, 3].map(i => ({ adv: 'auto', unit: 'beat', dur: 0.5, fade: 0, s: Array.from({ length: n }, () => cct(6500, i)) })) },
-  { name: '拍攝分段（手動）', desc: '人像 → 橘青 → 霓虹，按下一步換', make: n => [0, 1, 2].map(i => ({ adv: 'manual', unit: 's', dur: 2, fade: 0.5, s: SCENE_TPL[i].make(n) })) },
+// ----- 自動編排背景燈
+const PALETTES = [
+  { name: '紅藍', hues: [0, 230] }, { name: '霓虹', hues: [310, 190, 275] }, { name: '橘青', hues: [28, 190] },
+  { name: '彩虹', hues: [0, 40, 120, 190, 240, 290] }, { name: '暖色', hues: [0, 20, 40, 330] }, { name: '冷色', hues: [180, 210, 240, 270] },
+  { name: '粉紫', hues: [320, 290, 260] }, { name: '單色藍・只閃亮度', hues: [230], pulse: true },
 ];
-$('progBtn').onclick = () => { renderProgMenu(); openSheet('progSheet'); };
-function renderProgMenu() {
-  $('progMenu').innerHTML = programs.map(p => `<button role="menuitemradio" aria-checked="${p.id === curId}" data-id="${p.id}">${esc(p.name)}<small>${p.cues.length} 步</small></button>`).join('');
-  $('progMenu').querySelectorAll('button').forEach(b => b.onclick = () => { stop(); curId = b.dataset.id; curCue = -1; saveAll(); renderCues(); renderLive(); closeSheet('progSheet'); });
-  $('progRename').value = prog().name;
-  const n = nLights();
-  $('progTpl').innerHTML = PROG_TPL.map((t, i) => `<button class="tplb" data-t="${i}"><b>${t.name}</b><small>${t.desc}</small><div class="strip">${t.make(n).slice(0, 8).map(c => `<i style="background:${stateCss(c.s.find(x => x && x.i > 20) || c.s[0], false)}"></i>`).join('')}</div></button>`).join('');
-  $('progTpl').querySelectorAll('button').forEach(b => b.onclick = () => {
-    const t = PROG_TPL[+b.dataset.t];
-    stop(); const p = { id: uid(), name: t.name, bpm: prog().bpm || 120, cues: t.make(nLights()) };
-    programs.push(p); curId = p.id; curCue = -1; saveAll(); renderCues(); renderLive(); closeSheet('progSheet'); toast(`已建立「${t.name}」`);
-  });
+const arr = { pal: 1, every: 4, style: 'alt', fade: 0, bright: 85, range: 'all' };
+$('arrangeBtn').onclick = () => { if (cfg && !idxOfGroup('back').length) return toast('先到「設備」把燈設成背景燈'); renderArrange(); openSheet('arrangeSheet'); };
+function renderArrange() {
+  $('palList').innerHTML = PALETTES.map((p, i) => `<button class="tplb" data-p="${i}" aria-pressed="${arr.pal === i}"><b>${p.name}</b><div class="strip">${p.hues.map(h => `<i style="background:hsl(${h} 100% 50%)"></i>`).join('')}</div></button>`).join('');
+  $('palList').querySelectorAll('button').forEach(b => b.onclick = () => { arr.pal = +b.dataset.p; renderArrange(); });
+  const seg = (id, key, attr, num) => $(id).querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(arr[key]) === b.dataset[attr]); b.onclick = () => { arr[key] = num ? +b.dataset[attr] : b.dataset[attr]; renderArrange(); }; });
+  seg('everySeg', 'every', 'e', true); seg('styleSeg', 'style', 's'); seg('rangeSeg', 'range', 'r');
+  slider($('arrFadeSl'), { label: '漸變', min: 0, max: 4, step: 0.1, fmt: v => v ? v + ' 秒' : '直接切', get: () => arr.fade, set: v => arr.fade = v });
+  slider($('arrBrightSl'), { label: '出力', min: 10, max: 100, step: 1, unit: '%', get: () => arr.bright, set: v => arr.bright = v });
+  const from = arr.range === 'all' ? 0 : clockNow(), n = Math.max(0, Math.ceil((songLen() - Math.max(from, song().offset || 0)) / (spb() * arr.every)));
+  $('arrangeInfo').textContent = `會產生約 ${n} 個變化（${song().bpm} BPM${song().duration ? '' : '，還沒選音樂檔，先排前 30 秒'}）。這個範圍裡原本只改背景燈的變化會被取代。`;
 }
-$('newProg').onclick = () => { stop(); const p = { id: uid(), name: `燈控程式 ${programs.length + 1}`, bpm: prog().bpm || 120, cues: [] }; programs.push(p); curId = p.id; saveAll(); renderCues(); closeSheet('progSheet'); addCue(); };
-$('renameProg').onclick = () => { const v = $('progRename').value.trim(); if (!v) return; prog().name = v; saveAll(); renderCues(); renderProgMenu(); toast('已改名'); };
-$('dupProg').onclick = () => { const p = clone(prog()); p.id = uid(); delete p.sample; p.name += '（副本）'; programs.push(p); curId = p.id; saveAll(); renderCues(); renderProgMenu(); toast('已複製'); };
-$('delProg').onclick = () => {
-  stop(); const i = programs.findIndex(p => p.id === curId), gone = programs[i];
-  programs.splice(i, 1); if (!programs.length) programs.push(sampleProgram());
-  curId = programs[0].id; saveAll(); renderCues(); closeSheet('progSheet');
-  toast(`已刪除「${gone.name}」`, { label: '復原', run: () => { programs.splice(i, 0, gone); curId = gone.id; saveAll(); renderCues(); } });
+$('arrangeGo').onclick = () => {
+  const sg = song(), back = lights().length ? idxOfGroup('back') : [3, 4].filter(j => j < nLights()), pal = PALETTES[arr.pal];
+  if (!back.length) return toast('沒有背景燈');
+  const from = arr.range === 'all' ? 0 : clockNow(), end = songLen(), step = spb() * arr.every, o = sg.offset || 0;
+  const before = clone(sg.cues);
+  sg.cues = sg.cues.filter((c, i) => i === 0 || c.t < from - 1e-6 || c.s.some((st, j) => st && !back.includes(j)));
+  let k = 0;
+  const start = o >= from ? o - Math.floor((o - from) / step) * step : o + Math.ceil((from - o) / step) * step;
+  for (let t = start; t < end - 0.05; t += step, k++) {
+    const s = Array(nLights()).fill(null);
+    back.forEach((j, b) => {
+      let h, i = arr.bright;
+      if (pal.pulse) { h = pal.hues[0]; i = k % 2 ? Math.round(arr.bright * 0.25) : arr.bright; }
+      else if (arr.style === 'same') h = pal.hues[k % pal.hues.length];
+      else if (arr.style === 'alt') h = pal.hues[(k + b) % pal.hues.length];
+      else { h = pal.hues[Math.floor(k / back.length) % pal.hues.length]; i = (k % back.length) === b ? arr.bright : Math.round(arr.bright * 0.15); }
+      s[j] = hsi(h, i);
+    });
+    const t3 = +t.toFixed(3);
+    if (t3 < 0.001) { back.forEach(j => sg.cues[0].s[j] = s[j]); continue; }
+    const ex = sg.cues.find(c => Math.abs(c.t - t3) < 0.02 && c !== sg.cues[0]);
+    if (ex) back.forEach(j => ex.s[j] = s[j]); else sg.cues.push({ id: uid(), t: t3, fade: arr.fade, s });
+  }
+  sortCues(); saveAll(); closeSheet('arrangeSheet'); renderSong();
+  toast(`已排好 ${k} 個背景燈變化`, { label: '復原', run: () => { sg.cues = before; saveAll(); renderSong(); } });
 };
 
-// ======================================================================= 現場控台
-let wakeLock = null;
-async function wake(on) {
-  try {
-    if (on && !wakeLock && navigator.wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => wakeLock = null); }
-    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
-  } catch {}
+// ----- 歌曲清單
+function renderSongMenu() {
+  $('songMenu').innerHTML = songs.map(s => `<button role="menuitemradio" aria-checked="${s.id === curSongId}" data-id="${s.id}">${esc(s.name)}<small>${s.cues.length - 1} 個變化${s.duration ? '・' + fmtT(s.duration).replace(/\.\d$/, '') : ''}</small></button>`).join('');
+  $('songMenu').querySelectorAll('button').forEach(b => b.onclick = () => selectSong(b.dataset.id));
+  $('songRename').value = song().name;
 }
-const liveOpen = () => $('live').classList.contains('open');
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (play.on || liveOpen())) wake(true); });
-$('liveBtn').onclick = () => { renderLive(); $('live').classList.add('open'); wake(true); };
-$('liveClose').onclick = () => { $('live').classList.remove('open'); setReact('off'); if (!play.on) wake(false); };
-function tileHtml(arr, title, sub, data) { return `<button class="tile" ${data}>${stripHtml(arr.slice(0, nLights()))}<span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`; }
-function renderLive() {
-  const p = prog();
-  $('liveName').textContent = cfg && cfg.title ? cfg.title : '現場控台';
-  $('liveProgName').textContent = p.name;
-  $('pads').innerHTML = scenes.length
-    ? scenes.map((s, i) => `<button class="pad" data-sc="${s.id}">${stripHtml(s.s.slice(0, nLights()))}<span>${i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${esc(s.name)}</span></button>`).join('')
-    : '<div class="empty" style="grid-column:1/-1">還沒有場景。先到「場景」分頁存幾個（或用範本），這裡就會變成一顆顆大按鈕。</div>';
-  $('pads').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => firePad(b.dataset.sc));
-  $('liveCues').innerHTML = p.cues.map((c, i) => tileHtml(stateAt(i), `${i + 1}`, cueLen(c), `data-cu="${i}"`)).join('') || '<div class="empty">這個程式還沒有步驟</div>';
-  $('liveCues').querySelectorAll('[data-cu]').forEach(b => b.onclick = () => jumpCue(+b.dataset.cu));
-  renderReact(); renderLiveCur();
-}
-function renderLiveCur() {
-  const cur = play.on ? play.idx : curCue;
-  document.querySelectorAll('#liveCues .tile').forEach(t => t.classList.toggle('cur', !curScene && +t.dataset.cu === cur));
-  document.querySelectorAll('#pads .pad').forEach(t => t.classList.toggle('cur', t.dataset.sc === curScene));
-  renderPlayer();
-}
-function firePad(id) { applyScene(id); if (react.mode !== 'off') react.base = lights().map(l => shown.get(l.address)); }
-function stepPad(d) {
-  if (!scenes.length) return;
-  let i = scenes.findIndex(s => s.id === curScene);
-  i = i < 0 ? (d > 0 ? 0 : scenes.length - 1) : (i + d + scenes.length) % scenes.length;
-  firePad(scenes[i].id);
-}
-$('padPrev').onclick = () => stepPad(-1);
-$('padNext').onclick = () => stepPad(1);
-$('livePlay').onclick = () => play.on ? stop() : start(curCue >= 0 ? curCue : 0);
-$('liveNext').onclick = () => { if (!play.on) { jumpCue(Math.min(prog().cues.length - 1, curCue + 1)); return; } nextCue(); };
-$('livePrev').onclick = prevCue;
-$('boBtn').onclick = () => { setBlackout(!blackout); renderPlayer(); };
-
-// ----- 按住閃白：放開恢復
-let flashing = false;
-function flashOn() {
-  if (flashing) return; flashing = true; $('flashBtn').classList.add('held');
-  if (blackout) setBlackout(false);
-  lights().forEach(l => sendLook(l.address, { m: 'cct', k: 6500, gm: 0, i: 100 }));
-}
-function flashOff() {
-  if (!flashing) return; flashing = false; $('flashBtn').classList.remove('held');
-  lights().forEach(l => { const st = shown.get(l.address); if (st) sendLook(l.address, st); });
-}
-$('flashBtn').addEventListener('pointerdown', e => { e.preventDefault(); $('flashBtn').setPointerCapture(e.pointerId); flashOn(); });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => $('flashBtn').addEventListener(ev, flashOff));
-$('flashBtn').addEventListener('contextmenu', e => e.preventDefault());
-
-/** 只送到燈、不改「目前的樣子」（閃白、跟音樂用） */
-function sendLook(addr, st) {
-  if (!link.ready || blackout || !st) return;
-  if (st.m === 'off') { sendTo(addr, G.godoxPower(false)); powered.set(addr, false); lastKey.delete(addr); return; }
-  if (powered.get(addr) === false) { sendTo(addr, G.godoxPower(true)); powered.set(addr, true); lastKey.delete(addr); }
-  const f = frameFor(st, lightAt(addr)); if (f) sendFrame(addr, f);
-}
-
-// ----- 跟音樂（麥克風節拍）
-const react = { mode: 'off', ctx: null, stream: null, raf: 0, det: null, base: [], hueShift: 0, pulse: 0 };
-async function setReact(m) {
-  if (m === react.mode) return;
-  if (react.ctx) { cancelAnimationFrame(react.raf); react.stream.getTracks().forEach(t => t.stop()); react.ctx.close(); react.ctx = null; }
-  const prev = react.mode; react.mode = m;
-  if (prev !== 'off') lights().forEach(l => { const st = shown.get(l.address); if (st) sendLook(l.address, st); });   // 回到原本的樣子
-  if (m !== 'off') {
-    try {
-      react.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      react.ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const an = react.ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0;
-      react.ctx.createMediaStreamSource(react.stream).connect(an);
-      react.det = new G.BeatDetector(react.ctx.sampleRate, an.fftSize); react.det.sensitivity = 1.45;
-      react.base = lights().map(l => shown.get(l.address)); react.hueShift = 0; react.pulse = 0;
-      const db = new Float32Array(an.frequencyBinCount), mag = new Float32Array(an.frequencyBinCount);
-      let last = 0;
-      const loop = t => {
-        an.getFloatFrequencyData(db);
-        for (let i = 0; i < db.length; i++) mag[i] = Number.isFinite(db[i]) ? Math.pow(10, db[i] / 20) : 0;
-        const f = react.det.process(mag, react.ctx.currentTime);
-        if (f.beat) { react.pulse = 1; react.hueShift = (react.hueShift + 60) % 360; const d = $('beatDot'); d.classList.add('on'); setTimeout(() => d.classList.remove('on'), 90); }
-        if (t - last > 70 && !flashing) { last = t; reactFrame(); }
-        react.pulse *= 0.82;
-        react.raf = requestAnimationFrame(loop);
-      };
-      react.raf = requestAnimationFrame(loop);
-    } catch (e) { react.mode = 'off'; toast('無法使用麥克風：' + e.message); }
-  }
-  renderReact();
-}
-function reactFrame() {
-  lights().forEach((l, j) => {
-    const b = react.base[j]; if (!b || b.m === 'off' || b.m === 'fx') return;
-    let st = { ...b };
-    if (react.mode === 'pulse') { const lo = Math.round(b.i * 0.35); st.i = Math.round(lo + (Math.max(b.i, 60) - lo) * react.pulse); }
-    if (react.mode === 'hue') { st = b.m === 'hsi' ? { ...b, h: (b.h + react.hueShift + j * 30) % 360 } : { m: 'hsi', h: (react.hueShift + j * 60) % 360, s: 100, i: b.i }; st.i = Math.round(b.i * (0.6 + 0.4 * react.pulse)); }
-    sendLook(l.address, st);
-  });
-}
-function renderReact() {
-  $('reactSeg').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.r === react.mode); b.onclick = () => setReact(b.dataset.r); });
-  $('reactInfo').textContent = react.mode === 'off' ? '用手機麥克風聽現場音樂，疊在目前的場景上；切場景時會跟著換。' : react.mode === 'pulse' ? '每一拍亮一下（光效場景不受影響）' : '每一拍換一次顏色，每盞燈錯開';
-}
-
-// ----- 藍牙翻頁器／踏板／鍵盤
-document.addEventListener('keydown', e => {
-  if (e.target.closest && e.target.closest('input,textarea')) return;
-  if (document.querySelector('.sheet.open')) return;
-  const k = e.key;
-  if (/^[1-9]$/.test(k)) { const s = scenes[+k - 1]; if (s) { e.preventDefault(); firePad(s.id); } return; }
-  if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') { e.preventDefault(); stepPad(1); }
-  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') { e.preventDefault(); stepPad(-1); }
-  else if (k === 'b' || k === 'B' || k === '.') { e.preventDefault(); setBlackout(!blackout); renderPlayer(); }
-  else if ((k === 'w' || k === 'W') && !e.repeat) { e.preventDefault(); flashOn(); }
-});
-document.addEventListener('keyup', e => { if (e.key === 'w' || e.key === 'W') flashOff(); });
+function selectSong(id) { stopPlay(); curSongId = id; headT = 0; saveAll(); closeSheet('songSheet'); loadAudioFor(song()); renderSong(); }
+$('newSong').onclick = () => { const s = newSong(); songs.push(s); selectSong(s.id); };
+$('renameSong').onclick = () => { const v = $('songRename').value.trim(); if (!v) return; song().name = v; saveAll(); renderSong(); renderSongMenu(); toast('已改名'); };
+$('audioFile2').onchange = e => { const f = e.target.files[0]; if (f) { closeSheet('songSheet'); song().bpmSet = false; importAudio(f); } e.target.value = ''; };
+$('dupSong').onclick = async () => {
+  const s = clone(song()); s.id = uid(); s.name += '（副本）'; s.cues.forEach(c => c.id = uid());
+  try { const blob = await idb.get(song().id); if (blob) await idb.put(s.id, blob); } catch {}
+  songs.push(s); selectSong(s.id); toast('已複製');
+};
+$('delSong').onclick = () => {
+  stopPlay(); const i = songs.findIndex(s => s.id === curSongId), gone = songs[i];
+  songs.splice(i, 1); if (!songs.length) songs.push(newSong());
+  selectSong(songs[Math.max(0, i - 1)].id);
+  toast(`已刪除「${gone.name}」`, { label: '復原', run: () => { songs.splice(i, 0, gone); selectSong(gone.id); } });
+  setTimeout(() => { if (!songs.includes(gone)) idb.del(gone.id).catch(() => {}); }, 6000);
+};
 
 // ======================================================================= 匯入金鑰
 function useMesh(text, names = {}, fxv = {}, title = '') {
@@ -1293,11 +1341,11 @@ function useMesh(text, names = {}, fxv = {}, title = '') {
     if (!c) throw new Error('找不到已配對的 Godox 燈');
     if (!G.makeKeys(c.netKey, c.appKey)) throw new Error('金鑰格式不正確');
     for (const l of c.lights) { if (names[l.address]) l.name = names[l.address]; l.fxv = fxv[l.address] != null ? fxv[l.address] : 1; }
-    c.lights.sort((a, b) => a.address - b.address);
-    c.title = title;
+    c.lights.sort((a, b) => a.address - b.address); c.title = title;
     cfg = c; store.set('godox.cfg', cfg); store.set('godox.seq', 0); link.seq = 0;
-    programs = programs.map(p => p.sample ? { ...sampleProgram(), id: p.id } : p); saveAll();
-    showCfg(); renderAll(); toast(`已匯入 ${c.lights.length} 盞燈`);
+    const op = openingStates();
+    for (const s of songs) { const o = s.cues[0].s; for (let j = 0; j < op.length; j++) if (!o[j]) o[j] = op[j]; }
+    saveAll(); showCfg(); renderAll(); toast(`已匯入 ${c.lights.length} 盞燈`);
   } catch (e) { $('keyInfo').textContent = '匯入失敗：' + e.message; $('keyInfo').style.color = 'var(--bad)'; }
 }
 function showCfg() {
@@ -1309,8 +1357,7 @@ function showCfg() {
 let sqlReady = null;
 function loadSql() {
   if (!sqlReady) sqlReady = new Promise((res, rej) => {
-    const s = document.createElement('script');
-    s.src = 'vendor/sql-wasm.js';
+    const s = document.createElement('script'); s.src = 'vendor/sql-wasm.js';
     s.onload = () => initSqlJs({ locateFile: f => 'vendor/' + f }).then(res, rej);
     s.onerror = () => { sqlReady = null; rej(new Error('無法載入 SQLite 讀取器')); };
     document.head.appendChild(s);
@@ -1326,9 +1373,7 @@ $('dbFile').addEventListener('change', async e => {
     const rows = db.exec('SELECT id, meshJson, title FROM Project');
     const projects = rows.length ? rows[0].values.filter(r => r[1]) : [];
     let best = null;
-    for (const [id, t, title] of projects) {
-      try { const c = G.parseMeshJson(t); if (c && (!best || c.lights.length > best.c.lights.length)) best = { id, t, c, title }; } catch {}
-    }
+    for (const [id, t, title] of projects) { try { const c = G.parseMeshJson(t); if (c && (!best || c.lights.length > best.c.lights.length)) best = { id, t, c, title }; } catch {} }
     const names = {}, fxv = {};
     if (best) try {
       const n = db.exec('SELECT n.address, n.name, f.fxVersion FROM Node n LEFT JOIN Fixture f ON upper(f.id) = upper(n.deviceType) WHERE n.projectId = ' + Number(best.id));
@@ -1343,13 +1388,12 @@ $('dbFile').addEventListener('change', async e => {
 $('meshTextBtn').onclick = () => useMesh($('meshText').value);
 
 // ======================================================================= 分享／匯入
-const EXPORT_TAG = 'godox-light-program';
-function exportText() { const p = prog(); return JSON.stringify({ format: EXPORT_TAG, version: 2, name: p.name, bpm: p.bpm, cues: p.cues, scenes }, null, 1); }
+const EXPORT_TAG = 'godox-light-song';
+function exportText() { const s = song(); return JSON.stringify({ format: EXPORT_TAG, version: 3, name: s.name, audioName: s.audioName, bpm: s.bpm, offset: s.offset, duration: s.duration, peaks: s.peaks, cues: s.cues.map(c => ({ t: c.t, fade: c.fade, s: c.s })), scenes }); }
 $('shareBtn').onclick = () => openSheet('shareSheet');
 $('exportFile').onclick = () => {
   const blob = new Blob([exportText()], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = prog().name.replace(/[^\p{L}\p{N} _.-]/gu, '') + '.json';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = song().name.replace(/[^\p{L}\p{N} _.-]/gu, '') + '_燈控.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 $('exportCopy').onclick = async () => {
@@ -1366,36 +1410,35 @@ function validState(s) {
   return null;
 }
 const validList = a => (Array.isArray(a) ? a : []).slice(0, 26).map(validState);
-function importProgram(text) {
+function importData(text) {
   try {
     const d = JSON.parse(text);
-    if (!d || d.format !== EXPORT_TAG || !Array.isArray(d.cues)) throw new Error('這不是燈控程式的檔案');
-    const cues = d.cues.slice(0, 500).map(c => ({
-      adv: c.adv === 'manual' ? 'manual' : 'auto', unit: c.unit === 'beat' ? 'beat' : 's',
-      dur: clamp(+c.dur || 1, 0.1, 32), fade: clamp(+c.fade || 0, 0, 10), s: validList(c.s),
-    }));
-    stop();
-    const p = { id: uid(), name: String(d.name || '匯入的程式').slice(0, 30), bpm: clamp(+d.bpm || 120, 40, 240), cues };
-    programs.push(p); curId = p.id;
-    let ns = 0;
-    if (Array.isArray(d.scenes)) for (const s of d.scenes.slice(0, 100)) { scenes.push({ id: uid(), name: String(s.name || '場景').slice(0, 20), s: validList(s.s) }); ns++; }
-    saveAll(); renderAll(); closeSheet('shareSheet');
-    const need = Math.max(0, ...cues.map(c => c.s.length));
-    toast(need > lights().length && cfg ? `已匯入。這個程式用到 ${need} 盞燈，你目前有 ${lights().length} 盞` : `已匯入「${p.name}」${ns ? `和 ${ns} 個場景` : ''}`);
+    if (!d || !Array.isArray(d.cues) || !['godox-light-song', 'godox-light-program'].includes(d.format)) throw new Error('這不是燈控檔案');
+    let cues = d.cues;
+    if (d.format === 'godox-light-program') { let t = 0; const bpm = +d.bpm || 120; cues = d.cues.map(c => { const x = { t, fade: c.fade, s: c.s }; t += c.unit === 'beat' ? c.dur * 60 / bpm : c.dur; return x; }); }
+    cues = cues.slice(0, 2000).map((c, i) => ({ id: uid(), t: i === 0 ? 0 : clamp(+c.t || 0.001, 0.001, 3600), fade: clamp(+c.fade || 0, 0, 8), s: validList(c.s) }));
+    if (!cues.length) cues = newSong().cues;
+    stopPlay();
+    const s = { id: uid(), name: String(d.name || '匯入的燈控').slice(0, 40), bpm: clamp(+d.bpm || 120, 60, 200), offset: clamp(+d.offset || 0, 0, 60), duration: +d.duration || 0, audioName: String(d.audioName || ''), peaks: Array.isArray(d.peaks) ? d.peaks.slice(0, 2000).map(Number) : null, bpmSet: true, cues };
+    songs.push(s);
+    let ns = 0; if (Array.isArray(d.scenes)) for (const x of d.scenes.slice(0, 100)) { scenes.push({ id: uid(), name: String(x.name || '場景').slice(0, 20), s: validList(x.s) }); ns++; }
+    closeSheet('shareSheet'); selectSong(s.id); sortCues(); saveAll(); renderScenes();
+    toast(`已匯入「${s.name}」${ns ? `和 ${ns} 個場景` : ''}，請選音樂檔`);
   } catch (e) { toast('匯入失敗：' + e.message); }
 }
-$('importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) importProgram(await f.text()); e.target.value = ''; });
-$('importTextBtn').onclick = () => importProgram($('importText').value);
+$('importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) importData(await f.text()); e.target.value = ''; });
+$('importTextBtn').onclick = () => importData($('importText').value);
 
 // ======================================================================= 分頁與啟動
-const TABS = ['dev', 'scene', 'prog'];
+const TABS = ['song', 'dev', 'scene'];
 function selectTab(t) {
   opts.tab = t; store.set('godox.opts', opts);
   for (const x of TABS) { $('tab-' + x).setAttribute('aria-selected', x === t); $('tab-' + x).tabIndex = x === t ? 0 : -1; $('p-' + x).hidden = x !== t; }
+  if (t === 'song') requestAnimationFrame(drawWave);
 }
 TABS.forEach((t, i) => { $('tab-' + t).onclick = () => selectTab(t); $('tab-' + t).onkeydown = e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = TABS[(i + d + 3) % 3]; selectTab(n); $('tab-' + n).focus(); } }; });
-function renderAll() { renderDevices(); renderLink(); renderScenes(); renderCues(); renderLive(); }
-showCfg(); renderOpts(); renderAll(); selectTab(TABS.includes(opts.tab) ? opts.tab : 'dev');
+function renderAll() { renderDevices(); renderLink(); renderScenes(); renderSong(); }
+showCfg(); renderAll(); selectTab(opts.tab); loadAudioFor(song());
 if (!cfg) setTimeout(() => openSheet('setupSheet'), 400);
 }
 </script>
