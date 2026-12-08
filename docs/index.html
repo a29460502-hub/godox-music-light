@@ -212,6 +212,28 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
 .lbar{height:4px;border-radius:2px;background:#333;margin-top:8px;overflow:hidden}
 .lbar i{display:block;height:100%;width:0;background:var(--acc)}
 
+.pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+@media (orientation:landscape){.pads{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+.pad{position:relative;min-height:112px;border-radius:14px;overflow:hidden;background:#1d1d1d;border:3px solid transparent;text-align:left;display:flex;flex-direction:column}
+.pad.cur{border-color:var(--acc);box-shadow:0 0 0 2px #0d0d0d inset}
+.pad .sw5{display:flex;flex:1;min-height:64px}
+.pad .sw5 i{flex:1}
+.pad span{padding:7px 10px;font-size:16px;font-weight:600;color:#eee;background:#1d1d1d;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}
+.pad kbd{font:700 13px -apple-system,sans-serif;min-width:22px;height:22px;border-radius:6px;background:#333;color:#ddd;display:inline-grid;place-items:center;padding:0 5px;flex:none}
+.pad.cur kbd{background:var(--acc);color:#1a1a1a}
+.react{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:#181818;border-radius:12px;padding:8px 10px;margin:10px 0 0}
+.react b{font-size:14px;color:#bbb;font-weight:600}
+.react .seg{margin:0}
+.react .seg button{min-height:40px}
+.react small{grid-column:1/3;color:#777;font-size:12px}
+.beat{display:inline-block;width:10px;height:10px;border-radius:50%;background:#333;margin-left:6px;vertical-align:middle;transition:background .08s}
+.beat.on{background:var(--acc)}
+.live-ctl2{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;padding-top:10px}
+.live-ctl2 button{min-height:76px;border-radius:14px;background:#262626;font-size:18px;font-weight:700;color:#eee;user-select:none;-webkit-user-select:none;touch-action:none}
+.live-ctl2 .flash{background:#f2f2f2;color:#111}
+.live-ctl2 .flash.held{background:#fff;box-shadow:0 0 24px #fff}
+.keyhint{color:#666;font-size:12px;text-align:center;margin-top:8px}
+details.lprog summary{color:#888;font-size:13px;min-height:36px;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:92vw;display:flex;align-items:center;gap:12px}
 .toast.show{opacity:1}
 .toast.act{pointer-events:auto}
@@ -224,7 +246,7 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
   <header class="top">
     <button class="title" id="setupBtn" aria-label="連線與匯入"><span id="projName">神牛燈控</span>
       <svg viewBox="0 0 12 8" width="12" height="8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button>
-    <button class="livebtn" id="liveBtn">現場</button>
+    <button class="livebtn" id="liveBtn">現場控台</button>
     <button class="icon-btn" id="shareBtn" aria-label="匯入或分享">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5V19h16.5l2-8.5H7.2L5 19"/><path d="M3 6.5h6l2 2h7.5v2"/></svg>
     </button>
@@ -371,25 +393,32 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
 </div>
 <div class="sheet-bg" data-close="bpmSheet"></div>
 
-<!-- 現場模式 -->
-<div class="live" id="live" role="dialog" aria-label="現場模式">
+<!-- 現場模式（控台） -->
+<div class="live" id="live" role="dialog" aria-label="現場控台">
   <div class="live-top">
-    <button class="icon-btn" id="liveClose" aria-label="離開現場模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="icon-btn" id="liveClose" aria-label="離開現場控台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div><b id="liveName"></b><small id="liveSub"></small></div>
-    <button class="bo" id="boBtn" aria-pressed="false">全黑</button>
+    <button class="bo" id="boBtn" aria-pressed="false">全黑 <kbd style="font-size:11px;opacity:.7">B</kbd></button>
   </div>
   <div class="lscroll">
-    <div class="lsec" id="liveSceneHead">場景（點一下立刻套用）</div>
-    <div class="tiles" id="liveScenes"></div>
-    <div class="lsec">燈控程式・<span id="liveProgName"></span></div>
-    <div class="tiles" id="liveCues"></div>
+    <div class="pads" id="pads"></div>
+    <div class="react">
+      <b>跟音樂<i class="beat" id="beatDot"></i></b>
+      <div class="seg" id="reactSeg" role="group" aria-label="跟音樂的方式"><button data-r="off">關</button><button data-r="pulse">亮度脈衝</button><button data-r="hue">每拍換色</button></div>
+      <small id="reactInfo">用手機麥克風聽現場音樂，疊在目前的場景上。</small>
+    </div>
+    <details class="lprog"><summary>燈控程式・<span id="liveProgName"></span>（事先排好的才需要）</summary>
+      <div class="tiles" id="liveCues"></div>
+      <div class="live-ctl" style="padding-top:10px"><button id="livePrev">◀ 上一步</button><button class="lp" id="livePlay">▶ 播放</button><button class="ln" id="liveNext">下一步 ▶</button></div>
+      <div class="lbar"><i id="liveBar"></i></div>
+    </details>
   </div>
-  <div class="lbar"><i id="liveBar"></i></div>
-  <div class="live-ctl">
-    <button id="livePrev">◀ 上一步</button>
-    <button class="lp" id="livePlay">▶ 播放</button>
-    <button class="ln" id="liveNext">下一步 ▶</button>
+  <div class="live-ctl2">
+    <button id="padPrev">◀ 上一個</button>
+    <button class="flash" id="flashBtn">按住閃白 <kbd style="font-size:11px;opacity:.6">W</kbd></button>
+    <button id="padNext">下一個 ▶</button>
   </div>
+  <div class="keyhint">可接藍牙翻頁器／踏板：數字 1–9 直接切場景、← → 上一個／下一個、B 全黑、按住 W 閃白</div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -943,7 +972,7 @@ let curScene = null;
 function renderScenes() {
   const box = $('sceneList');
   box.innerHTML = scenes.map(s => `<div class="scard${curScene === s.id ? ' cur' : ''}" data-id="${s.id}" role="button" tabindex="0" aria-label="套用場景 ${esc(s.name)}">
-      ${stripHtml(s.s.slice(0, nLights()))}<div class="lbl"><b>${esc(s.name)}</b><button class="ed" data-ed="${s.id}" aria-label="編輯 ${esc(s.name)}">${EDIT_SVG}</button></div></div>`).join('') +
+      ${stripHtml(s.s.slice(0, nLights()))}<div class="lbl"><b>${scenes.indexOf(s) < 9 ? `<span style="color:var(--dim);font-weight:700;margin-right:6px">${scenes.indexOf(s) + 1}</span>` : ''}${esc(s.name)}</b><button class="ed" data-ed="${s.id}" aria-label="編輯 ${esc(s.name)}">${EDIT_SVG}</button></div></div>`).join('') +
     `<button class="addcard" id="addScene"><span>${PLUS_BIG}</span>${scenes.length ? '把目前的燈存成場景' : '去添加：把目前的燈存成場景'}</button>`;
   box.querySelectorAll('.scard').forEach(el => {
     const fire = () => applyScene(el.dataset.id);
@@ -966,6 +995,7 @@ function applyScene(id) {
   const s = scenes.find(x => x.id === id); if (!s) return;
   stop(); if (blackout) setBlackout(false);
   curScene = id; applyList(s.s);
+  if (react.mode !== 'off') react.base = lights().map(l => shown.get(l.address));
   document.querySelectorAll('.scard').forEach(el => el.classList.toggle('cur', el.dataset.id === id));
   renderLiveCur();
 }
@@ -1130,7 +1160,7 @@ $('delProg').onclick = () => {
   toast(`已刪除「${gone.name}」`, { label: '復原', run: () => { programs.splice(i, 0, gone); curId = gone.id; saveAll(); renderCues(); } });
 };
 
-// ======================================================================= 現場模式
+// ======================================================================= 現場控台
 let wakeLock = null;
 async function wake(on) {
   try {
@@ -1138,31 +1168,123 @@ async function wake(on) {
     if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
   } catch {}
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (play.on || $('live').classList.contains('open'))) wake(true); });
+const liveOpen = () => $('live').classList.contains('open');
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (play.on || liveOpen())) wake(true); });
 $('liveBtn').onclick = () => { renderLive(); $('live').classList.add('open'); wake(true); };
-$('liveClose').onclick = () => { $('live').classList.remove('open'); if (!play.on) wake(false); };
+$('liveClose').onclick = () => { $('live').classList.remove('open'); setReact('off'); if (!play.on) wake(false); };
 function tileHtml(arr, title, sub, data) { return `<button class="tile" ${data}>${stripHtml(arr.slice(0, nLights()))}<span><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`; }
 function renderLive() {
   const p = prog();
-  $('liveName').textContent = cfg && cfg.title ? cfg.title : '現場模式';
+  $('liveName').textContent = cfg && cfg.title ? cfg.title : '現場控台';
   $('liveProgName').textContent = p.name;
-  $('liveSceneHead').hidden = !scenes.length;
-  $('liveScenes').innerHTML = scenes.map(s => tileHtml(s.s, s.name, '', `data-sc="${s.id}"`)).join('');
+  $('pads').innerHTML = scenes.length
+    ? scenes.map((s, i) => `<button class="pad" data-sc="${s.id}">${stripHtml(s.s.slice(0, nLights()))}<span>${i < 9 ? `<kbd>${i + 1}</kbd>` : ''}${esc(s.name)}</span></button>`).join('')
+    : '<div class="empty" style="grid-column:1/-1">還沒有場景。先到「場景」分頁存幾個（或用範本），這裡就會變成一顆顆大按鈕。</div>';
+  $('pads').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => firePad(b.dataset.sc));
   $('liveCues').innerHTML = p.cues.map((c, i) => tileHtml(stateAt(i), `${i + 1}`, cueLen(c), `data-cu="${i}"`)).join('') || '<div class="empty">這個程式還沒有步驟</div>';
-  $('liveScenes').querySelectorAll('[data-sc]').forEach(b => b.onclick = () => applyScene(b.dataset.sc));
   $('liveCues').querySelectorAll('[data-cu]').forEach(b => b.onclick = () => jumpCue(+b.dataset.cu));
-  renderLiveCur(); renderPlayer();
+  renderReact(); renderLiveCur();
 }
 function renderLiveCur() {
   const cur = play.on ? play.idx : curCue;
   document.querySelectorAll('#liveCues .tile').forEach(t => t.classList.toggle('cur', !curScene && +t.dataset.cu === cur));
-  document.querySelectorAll('#liveScenes .tile').forEach(t => t.classList.toggle('cur', t.dataset.sc === curScene));
+  document.querySelectorAll('#pads .pad').forEach(t => t.classList.toggle('cur', t.dataset.sc === curScene));
   renderPlayer();
 }
+function firePad(id) { applyScene(id); if (react.mode !== 'off') react.base = lights().map(l => shown.get(l.address)); }
+function stepPad(d) {
+  if (!scenes.length) return;
+  let i = scenes.findIndex(s => s.id === curScene);
+  i = i < 0 ? (d > 0 ? 0 : scenes.length - 1) : (i + d + scenes.length) % scenes.length;
+  firePad(scenes[i].id);
+}
+$('padPrev').onclick = () => stepPad(-1);
+$('padNext').onclick = () => stepPad(1);
 $('livePlay').onclick = () => play.on ? stop() : start(curCue >= 0 ? curCue : 0);
 $('liveNext').onclick = () => { if (!play.on) { jumpCue(Math.min(prog().cues.length - 1, curCue + 1)); return; } nextCue(); };
 $('livePrev').onclick = prevCue;
 $('boBtn').onclick = () => { setBlackout(!blackout); renderPlayer(); };
+
+// ----- 按住閃白：放開恢復
+let flashing = false;
+function flashOn() {
+  if (flashing) return; flashing = true; $('flashBtn').classList.add('held');
+  if (blackout) setBlackout(false);
+  lights().forEach(l => sendLook(l.address, { m: 'cct', k: 6500, gm: 0, i: 100 }));
+}
+function flashOff() {
+  if (!flashing) return; flashing = false; $('flashBtn').classList.remove('held');
+  lights().forEach(l => { const st = shown.get(l.address); if (st) sendLook(l.address, st); });
+}
+$('flashBtn').addEventListener('pointerdown', e => { e.preventDefault(); $('flashBtn').setPointerCapture(e.pointerId); flashOn(); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => $('flashBtn').addEventListener(ev, flashOff));
+$('flashBtn').addEventListener('contextmenu', e => e.preventDefault());
+
+/** 只送到燈、不改「目前的樣子」（閃白、跟音樂用） */
+function sendLook(addr, st) {
+  if (!link.ready || blackout || !st) return;
+  if (st.m === 'off') { sendTo(addr, G.godoxPower(false)); powered.set(addr, false); lastKey.delete(addr); return; }
+  if (powered.get(addr) === false) { sendTo(addr, G.godoxPower(true)); powered.set(addr, true); lastKey.delete(addr); }
+  const f = frameFor(st, lightAt(addr)); if (f) sendFrame(addr, f);
+}
+
+// ----- 跟音樂（麥克風節拍）
+const react = { mode: 'off', ctx: null, stream: null, raf: 0, det: null, base: [], hueShift: 0, pulse: 0 };
+async function setReact(m) {
+  if (m === react.mode) return;
+  if (react.ctx) { cancelAnimationFrame(react.raf); react.stream.getTracks().forEach(t => t.stop()); react.ctx.close(); react.ctx = null; }
+  const prev = react.mode; react.mode = m;
+  if (prev !== 'off') lights().forEach(l => { const st = shown.get(l.address); if (st) sendLook(l.address, st); });   // 回到原本的樣子
+  if (m !== 'off') {
+    try {
+      react.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      react.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const an = react.ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0;
+      react.ctx.createMediaStreamSource(react.stream).connect(an);
+      react.det = new G.BeatDetector(react.ctx.sampleRate, an.fftSize); react.det.sensitivity = 1.45;
+      react.base = lights().map(l => shown.get(l.address)); react.hueShift = 0; react.pulse = 0;
+      const db = new Float32Array(an.frequencyBinCount), mag = new Float32Array(an.frequencyBinCount);
+      let last = 0;
+      const loop = t => {
+        an.getFloatFrequencyData(db);
+        for (let i = 0; i < db.length; i++) mag[i] = Number.isFinite(db[i]) ? Math.pow(10, db[i] / 20) : 0;
+        const f = react.det.process(mag, react.ctx.currentTime);
+        if (f.beat) { react.pulse = 1; react.hueShift = (react.hueShift + 60) % 360; const d = $('beatDot'); d.classList.add('on'); setTimeout(() => d.classList.remove('on'), 90); }
+        if (t - last > 70 && !flashing) { last = t; reactFrame(); }
+        react.pulse *= 0.82;
+        react.raf = requestAnimationFrame(loop);
+      };
+      react.raf = requestAnimationFrame(loop);
+    } catch (e) { react.mode = 'off'; toast('無法使用麥克風：' + e.message); }
+  }
+  renderReact();
+}
+function reactFrame() {
+  lights().forEach((l, j) => {
+    const b = react.base[j]; if (!b || b.m === 'off' || b.m === 'fx') return;
+    let st = { ...b };
+    if (react.mode === 'pulse') { const lo = Math.round(b.i * 0.35); st.i = Math.round(lo + (Math.max(b.i, 60) - lo) * react.pulse); }
+    if (react.mode === 'hue') { st = b.m === 'hsi' ? { ...b, h: (b.h + react.hueShift + j * 30) % 360 } : { m: 'hsi', h: (react.hueShift + j * 60) % 360, s: 100, i: b.i }; st.i = Math.round(b.i * (0.6 + 0.4 * react.pulse)); }
+    sendLook(l.address, st);
+  });
+}
+function renderReact() {
+  $('reactSeg').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.r === react.mode); b.onclick = () => setReact(b.dataset.r); });
+  $('reactInfo').textContent = react.mode === 'off' ? '用手機麥克風聽現場音樂，疊在目前的場景上；切場景時會跟著換。' : react.mode === 'pulse' ? '每一拍亮一下（光效場景不受影響）' : '每一拍換一次顏色，每盞燈錯開';
+}
+
+// ----- 藍牙翻頁器／踏板／鍵盤
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (document.querySelector('.sheet.open')) return;
+  const k = e.key;
+  if (/^[1-9]$/.test(k)) { const s = scenes[+k - 1]; if (s) { e.preventDefault(); firePad(s.id); } return; }
+  if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') { e.preventDefault(); stepPad(1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') { e.preventDefault(); stepPad(-1); }
+  else if (k === 'b' || k === 'B' || k === '.') { e.preventDefault(); setBlackout(!blackout); renderPlayer(); }
+  else if ((k === 'w' || k === 'W') && !e.repeat) { e.preventDefault(); flashOn(); }
+});
+document.addEventListener('keyup', e => { if (e.key === 'w' || e.key === 'W') flashOff(); });
 
 // ======================================================================= 匯入金鑰
 function useMesh(text, names = {}, fxv = {}, title = '') {
