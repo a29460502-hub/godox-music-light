@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="data:,">
-<title>神牛音樂燈</title>
+<title>神牛燈控程式</title>
 <style>
-:root{color-scheme:dark;--bg:#1a1a1a;--bar:#2a2a2a;--tabs:#353535;--card:#2b2b2b;--btn:#333;--line:#3c3c3c;--ink:#f2f2f2;--dim:#8d8d8d;--acc:#eea43c;--acc-ink:#1a1a1a;--bad:#ff6b5e;--ok:#6fdc8c}
+:root{color-scheme:dark;--bg:#1a1a1a;--tabs:#353535;--card:#2b2b2b;--btn:#333;--line:#3c3c3c;--ink:#f2f2f2;--dim:#8d8d8d;--acc:#eea43c;--acc2:#d8963a;--acc-ink:#1a1a1a;--bad:#ff6b5e;--ok:#6fdc8c}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
 body{overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-button:focus-visible,input:focus-visible,label.file:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+button:focus-visible,input:focus-visible,label.btn:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 .app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
 
 /* 頂列 */
-.top{display:grid;grid-template-columns:48px 1fr 48px 52px;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px}
+.top{display:grid;grid-template-columns:48px 1fr 48px 52px;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
 .icon-btn svg{width:28px;height:28px}
-.title{justify-self:center;display:flex;align-items:center;gap:6px;font-size:22px;font-weight:500;min-height:44px;padding:0 6px;max-width:100%}
+.title{justify-self:center;display:flex;align-items:center;gap:6px;font-size:21px;font-weight:500;min-height:44px;padding:0 6px;max-width:100%}
 .title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .title svg{width:14px;height:14px;flex:none}
 .power{width:44px;height:44px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center}
@@ -27,101 +27,117 @@ button:focus-visible,input:focus-visible,label.file:focus-within{outline:2px sol
 .power[aria-pressed=false]{background:var(--btn);color:var(--dim)}
 
 /* 燈卡 */
-.devices{display:flex;gap:10px;padding:4px 14px 14px;overflow-x:auto}
-.dev{flex:none;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 18px 10px 12px;min-width:210px;max-width:320px;border-bottom:4px solid var(--acc);text-align:left}
-.dev[aria-pressed=false]{border-bottom-color:transparent;opacity:.75}
-.lamp{width:48px;height:48px;flex:none}
-.dev b{display:block;font-weight:500;color:var(--acc);font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dev small{display:flex;align-items:center;gap:5px;color:var(--dim);font-size:13px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--dim)}
-.dot.on{background:var(--ok)}.dot.busy{background:var(--acc)}.dot.bad{background:var(--bad)}
+.devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;padding:4px 14px 10px}
+.devices.one{grid-template-columns:minmax(0,220px)}
+.dev{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card);border-radius:12px;padding:8px 4px 6px;border-bottom:4px solid transparent;text-align:center}
+.dev.on{border-bottom-color:var(--acc)}
+.lamp{width:40px;height:40px;flex:none}
+.dev>div{width:100%}
+.dev b{display:block;font-weight:500;color:var(--acc);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dev small{display:block;color:var(--dim);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:5px;background:#444;color:#fff;font-size:12px;font-weight:700;margin-right:5px;padding:0 4px}
+.linkbar{display:flex;align-items:center;gap:8px;padding:0 16px 10px;color:var(--dim);font-size:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+.dot.on{background:var(--ok)}.dot.busy{background:var(--acc)}
+.linkbar button{color:var(--acc);min-height:32px}
 
-/* 分頁 */
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--tabs)}
-.tab{min-height:56px;font-size:17px;color:#a9a9a9;position:relative}
-.tab[aria-selected=true]{color:var(--acc)}
-.tab[aria-selected=true]::after{content:"";position:absolute;left:28%;right:28%;bottom:0;height:3px;border-radius:2px;background:var(--acc)}
-.panel{flex:1;padding:26px 20px 12px}
-.panel[hidden]{display:none}
+/* 播放列 */
+.player{background:var(--tabs);padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.play{width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.play svg{width:26px;height:26px}
+.play.on{background:#4a4a4a}
+.pinfo b{display:block;font-size:17px;font-weight:600}
+.pinfo small{color:#bbb;font-size:13px}
+.prog{height:4px;border-radius:2px;background:#4a4a4a;margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.go{min-height:48px;padding:0 18px;border-radius:8px;background:var(--btn);font-size:17px;font-weight:600}
+.go.ready{background:var(--acc2);color:#fff}
+.opts{display:flex;gap:8px;padding:10px 16px 0;flex-wrap:wrap}
+.pill{min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid #4a4a4a;color:#bbb;font-size:14px}
+.pill[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+
+/* 步驟清單 */
+.cues{flex:1;padding:12px 14px 10px;display:flex;flex-direction:column;gap:10px}
+.cue{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 10px 10px 12px;border:2px solid transparent;text-align:left;width:100%}
+.cue.cur{border-color:var(--acc)}
+.cue .n{font-size:20px;font-weight:700;color:#9a9a9a;text-align:center}
+.cue.cur .n{color:var(--acc)}
+.cue .meta{font-size:13px;color:#aaa;margin-bottom:6px}
+.chipsrow{display:flex;flex-wrap:wrap;gap:6px}
+.lchip{display:flex;align-items:center;gap:4px;font-size:12px;color:#ddd;background:#222;border-radius:6px;padding:2px 6px 2px 3px}
+.lchip i{width:16px;height:16px;border-radius:4px;flex:none}
+.lchip.same{color:#666}
+.cue .edit{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--btn)}
+.cue .edit svg{width:20px;height:20px}
+.addcue{min-height:52px;border:1.5px dashed #555;border-radius:12px;color:#bbb;font-size:16px}
+.empty{color:var(--dim);text-align:center;padding:30px 10px;font-size:15px}
+
+/* 總亮度 */
+.bottom{position:sticky;bottom:0;background:var(--bg);box-shadow:0 -14px 14px var(--bg);padding:10px 20px calc(env(safe-area-inset-bottom) + 12px)}
 
 /* 滑桿 */
-.slider{margin:0 0 30px}
-.slider .head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:baseline;margin-bottom:10px}
-.slider .head span{justify-self:end;font-size:21px;font-weight:600;color:#ddd}
-.slider .head output{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
-.slider .row{display:grid;grid-template-columns:40px 1fr 40px;gap:12px;align-items:center}
-.step{width:40px;height:40px;border-radius:50%;background:var(--btn);display:grid;place-items:center}
-.step svg{width:18px;height:18px}
+.slider{margin:0 0 22px}
+.slider .head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:baseline;margin-bottom:6px}
+.slider .head span{justify-self:end;font-size:18px;font-weight:600;color:#ddd}
+.slider .head output{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.slider .row{display:grid;grid-template-columns:38px 1fr 38px;gap:10px;align-items:center}
+.step{width:38px;height:38px;border-radius:50%;background:var(--btn);display:grid;place-items:center}
+.step svg{width:16px;height:16px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--track,#3a3a3a)}
-input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--track,#3a3a3a)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--knob,#111);border:6px solid #fff;box-shadow:0 0 0 2px #111}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--knob,#111);border:6px solid #fff;box-shadow:0 0 0 2px #111}
-.fill{--track:linear-gradient(90deg,#ddd var(--p,50%),#3a3a3a var(--p,50%))}
-
-/* 色溫預設 */
-.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:-6px 0 34px}
-.chip{min-height:44px;padding:0 2px;border:1.5px solid #555;border-radius:6px;font-size:clamp(13px,3.9vw,17px);color:#cfcfcf;font-variant-numeric:tabular-nums}
-.chip[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-
-/* HSI */
-.hsi-top{display:grid;grid-template-columns:1fr 116px;gap:18px;align-items:center;margin-bottom:26px}
-.wheel{position:relative;aspect-ratio:1;width:100%;max-width:260px;touch-action:none}
-.wheel canvas{width:100%;height:100%;border-radius:50%;display:block}
-.wheel i{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
-.swatches{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.swatches .cur{grid-column:1/3;height:48px;border-radius:6px;display:grid;place-items:center}
-.swatches .cur svg{width:26px;height:26px;color:#111}
-.sw{aspect-ratio:1;border-radius:5px}
-.sw.add{border:1.5px dashed #777;display:grid;place-items:center;color:#999}
-.sw.add svg{width:22px;height:22px}
-
-/* 系統光效 */
-.seg{display:flex;justify-content:center;margin:0 0 28px}
-.seg button{min-height:46px;min-width:100px;padding:0 18px;border:1.5px solid #444;font-size:18px;color:#bbb}
-.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
-.seg button[aria-pressed=true]{background:#d8963a;border-color:#d8963a;color:#fff}
-.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;margin-top:6px}
-.fx button{display:flex;flex-direction:column;align-items:center;gap:8px;color:#bbb;font-size:15px}
-.fx button span.ic{width:100%;max-width:82px;aspect-ratio:1;border-radius:10px;background:var(--card);display:grid;place-items:center;border:2px solid transparent}
-.fx button span.ic svg{width:52%;height:52%}
-.fx button[aria-pressed=true]{color:#fff}
-.fx button[aria-pressed=true] span.ic{border-color:var(--acc);color:var(--acc)}
-.play{display:flex;justify-content:center;gap:16px;margin:0 0 26px}
-.play button{min-height:48px;min-width:120px;border-radius:6px;background:var(--btn);font-size:18px;color:#bbb}
-.play button.on{background:#d8963a;color:#fff}
-.hint{color:var(--dim);font-size:13px;text-align:center;margin:-10px 0 22px}
-
-/* 音樂 */
-.stage{position:relative;height:170px;border-radius:14px;background:#000;overflow:hidden;margin-bottom:22px}
-#glow{position:absolute;inset:0;transition:background .08s linear}
-#beatDot{position:absolute;right:14px;top:14px;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}
-#lampInfo{position:absolute;left:14px;bottom:10px;font:13px ui-monospace,Menlo,monospace;text-shadow:0 1px 3px #000}
-.big{display:block;width:100%;min-height:54px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:19px;font-weight:600;margin-bottom:22px}
-.big.stop{background:var(--btn);color:var(--ink)}
-.status{font-size:14px;color:var(--dim);text-align:center;margin:-8px 0 20px;min-height:20px}
-.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}
-
-/* 底部亮度 */
-.bottom{position:sticky;bottom:0;background:var(--bg);box-shadow:0 -14px 14px var(--bg);padding:14px 20px calc(env(safe-area-inset-bottom) + 14px)}
-.bottom .slider{margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--track)}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--knob,#111);border:6px solid #fff;box-shadow:0 0 0 2px #111}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--knob,#111);border:6px solid #fff;box-shadow:0 0 0 2px #111}
 
 /* 抽屜 */
 .sheet-bg{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:10}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:88dvh;overflow:auto;background:#1e1e1e;border-radius:16px 16px 0 0;padding:12px 20px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;z-index:11}
-.sheet.open{transform:none;visibility:visible;transition:transform .25s}.sheet.open+.sheet-bg,.sheet-bg.open{opacity:1;pointer-events:auto}
-.grab{width:56px;height:6px;border-radius:3px;background:#555;margin:0 auto 18px}
-.sheet h2{font-size:18px;margin:4px 0 10px}
-.sheet p{color:var(--dim);font-size:14px;margin:6px 0 14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-weight:600;margin:4px 8px 8px 0}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:#1e1e1e;border-radius:16px 16px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 22px);transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;z-index:11}
+.sheet.open{transform:none;visibility:visible;transition:transform .25s}
+.grab{width:56px;height:6px;border-radius:3px;background:#555;margin:0 auto 14px}
+.sheet h2{font-size:18px;margin:6px 0 10px}
+.sheet p{color:var(--dim);font-size:14px;margin:6px 0 12px}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.sheethead h2{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-weight:600;margin:4px 6px 6px 0}
 .btn.ghost{background:var(--btn);color:var(--ink);font-weight:500}
+.btn.danger{background:#3a2222;color:#ff8a80;font-weight:500}
 .btn:disabled{opacity:.4}
-label.file input{display:none}
-textarea{width:100%;min-height:90px;border-radius:9px;border:1px solid var(--line);background:#111;color:var(--ink);font:13px ui-monospace,Menlo,monospace;padding:8px}
+label.btn input{display:none}
+textarea,input[type=text]{width:100%;border-radius:9px;border:1px solid var(--line);background:#111;color:var(--ink);font:15px inherit;padding:10px}
+textarea{min-height:90px;font:13px ui-monospace,Menlo,monospace}
 details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
 .menu button{display:flex;width:100%;min-height:52px;align-items:center;gap:10px;border-bottom:1px solid #2c2c2c;font-size:17px;text-align:left}
 .menu button[aria-checked=true]{color:var(--acc)}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 120px);transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw}
+.menu button small{margin-left:auto;color:var(--dim);font-size:13px}
+
+/* 步驟編輯 */
+.ltabs{display:flex;background:var(--tabs);border-radius:10px;overflow-x:auto;margin:6px 0 14px;scrollbar-width:none}
+.ltab{flex:1 0 auto;min-height:50px;padding:0 12px;color:#aaa;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
+.ltab i{width:12px;height:12px;border-radius:3px}
+.ltab[aria-selected=true]{color:var(--acc)}
+.ltab[aria-selected=true]::after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:2px;background:var(--acc)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 18px;border:1.5px solid #444;border-radius:7px;overflow:hidden}
+.seg button{min-height:44px;font-size:15px;color:#bbb;border-left:1.5px solid #444}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--acc2);color:#fff}
+.timing{margin-bottom:4px}
+.timing .slider{margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:-8px 0 20px}
+.chip{min-height:40px;border:1.5px solid #555;border-radius:6px;font-size:clamp(12px,3.6vw,15px);color:#cfcfcf}
+.chip[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.sws{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:-8px 0 20px}
+.sw{aspect-ratio:1;border-radius:5px}
+.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin-bottom:20px}
+.fx button{display:flex;flex-direction:column;align-items:center;gap:5px;color:#bbb;font-size:13px}
+.fx button span{width:100%;max-width:70px;aspect-ratio:1;border-radius:10px;background:var(--card);display:grid;place-items:center;border:2px solid transparent}
+.fx button span svg{width:50%;height:50%}
+.fx button[aria-pressed=true]{color:#fff}
+.fx button[aria-pressed=true] span{border-color:var(--acc);color:var(--acc)}
+.note{color:var(--dim);font-size:13px;text-align:center;margin:-8px 0 16px}
+.offmsg{color:var(--dim);text-align:center;padding:26px 0 30px}
+.row-actions{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid #2c2c2c;padding-top:12px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -132,113 +148,122 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
     <button class="icon-btn" id="setupBtn" aria-label="連線與設定">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <button class="title" id="titleBtn" aria-haspopup="dialog"><span id="titleText">尚未匯入燈</span>
+    <button class="title" id="progBtn" aria-haspopup="dialog"><span id="progName">燈控程式</span>
       <svg viewBox="0 0 12 8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button>
-    <button class="icon-btn" id="folderBtn" aria-label="匯入 GodoxLight.db">
+    <button class="icon-btn" id="shareBtn" aria-label="匯入或分享燈控程式">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5V19h16.5l2-8.5H7.2L5 19"/><path d="M3 6.5h6l2 2h7.5v2"/></svg>
     </button>
-    <button class="power" id="powerBtn" aria-label="電源" aria-pressed="true">
+    <button class="power" id="powerBtn" aria-label="全部燈電源" aria-pressed="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>
     </button>
   </header>
 
   <div class="devices" id="devices"></div>
+  <div class="linkbar"><i class="dot" id="linkDot"></i><span id="linkText">未連線</span><button id="linkBtn">連線</button></div>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-cct" aria-controls="p-cct">CCT</button>
-    <button class="tab" role="tab" id="tab-hsi" aria-controls="p-hsi">HSI</button>
-    <button class="tab" role="tab" id="tab-rgb" aria-controls="p-rgb">RGB</button>
-    <button class="tab" role="tab" id="tab-fx" aria-controls="p-fx">光效</button>
-    <button class="tab" role="tab" id="tab-music" aria-controls="p-music">音樂</button>
-  </nav>
-
-  <!-- CCT -->
-  <section class="panel" id="p-cct" role="tabpanel" aria-labelledby="tab-cct">
-    <div class="slider" data-key="kelvin" data-label="色溫" data-min="1800" data-max="10000" data-step="100" data-unit="K"
-         style="--track:linear-gradient(90deg,#f5c48f,#fbe2c5 25%,#fff 45%,#e9eefc 65%,#a9b9fb)"></div>
-    <div class="chips" id="kChips"></div>
-    <div class="slider" data-key="gm" data-label="GM" data-min="-100" data-max="100" data-step="1"
-         style="--track:linear-gradient(90deg,#df97da,#fbeaf8 50%,#eaf8ea 52%,#9be08e)"></div>
-  </section>
-
-  <!-- HSI -->
-  <section class="panel" id="p-hsi" role="tabpanel" aria-labelledby="tab-hsi" hidden>
-    <div class="hsi-top">
-      <div class="wheel" id="wheel" role="img" aria-label="色輪：拖曳選擇色相和飽和度"><canvas width="520" height="520"></canvas><i id="wheelDot"></i></div>
-      <div class="swatches" id="swatches"></div>
-    </div>
-    <div class="slider" data-key="hue" data-label="色相" data-min="0" data-max="360" data-step="1" data-unit="°"></div>
-    <div class="slider" data-key="sat" data-label="飽和度" data-min="0" data-max="100" data-step="1" data-unit="%"></div>
-  </section>
-
-  <!-- RGB -->
-  <section class="panel" id="p-rgb" role="tabpanel" aria-labelledby="tab-rgb" hidden>
-    <div class="slider" data-key="r" data-label="紅色" data-min="0" data-max="100" data-step="1" data-unit="%" data-color="#e8372a"></div>
-    <div class="slider" data-key="g" data-label="綠色" data-min="0" data-max="100" data-step="1" data-unit="%" data-color="#78f24e"></div>
-    <div class="slider" data-key="b" data-label="藍色" data-min="0" data-max="100" data-step="1" data-unit="%" data-color="#1010f0"></div>
-    <div class="slider" data-key="w" data-label="白色" data-min="0" data-max="100" data-step="1" data-unit="%" data-color="#ffffff"></div>
-    <p class="hint">換算成 HSI 指令送出</p>
-  </section>
-
-  <!-- 系統光效 -->
-  <section class="panel" id="p-fx" role="tabpanel" aria-labelledby="tab-fx" hidden>
-    <div class="slider" data-key="speed" data-label="速度" data-min="0" data-max="100" data-step="1"></div>
-    <div class="play"><button id="fxPlay" aria-pressed="false">▶ 播放</button></div>
-    <p class="hint">光效指令照社群資料推算，ML100R 還沒實測</p>
-    <div class="fx" id="fxGrid"></div>
-  </section>
-
-  <!-- 音樂 -->
-  <section class="panel" id="p-music" role="tabpanel" aria-labelledby="tab-music" hidden>
-    <div class="stage" aria-label="目前燈光顏色預覽"><div id="glow"></div><div id="beatDot"></div><div id="lampInfo">尚未開始</div></div>
-    <button class="big" id="micBtn">開始聽音樂</button>
-    <div id="micStatus" class="status"></div>
-    <div class="seg" role="group" aria-label="模式">
-      <button id="modeBeat" aria-pressed="true">節拍換色</button>
-      <button id="modeSpec" aria-pressed="false">音色漸變</button>
-    </div>
-    <div class="slider" data-key="sens" data-label="靈敏度" data-min="1" data-max="100" data-step="1"></div>
-    <div class="slider" data-key="rate" data-label="更新頻率" data-min="4" data-max="20" data-step="1" data-unit="次/秒"></div>
-  </section>
-
-  <div class="bottom">
-    <div class="slider" data-key="bright" data-label="亮度" data-min="0" data-max="100" data-step="1" data-unit="%"></div>
+  <div class="player">
+    <button class="play" id="playBtn" aria-label="播放"></button>
+    <div class="pinfo"><b id="pTitle">停止</b><small id="pSub"></small><div class="prog"><i id="pBar"></i></div></div>
+    <button class="go" id="goBtn">下一步</button>
   </div>
+  <div class="opts">
+    <button class="pill" id="loopBtn" aria-pressed="true">重複播放</button>
+    <button class="pill" id="previewBtn" aria-pressed="true">編輯時燈同步</button>
+  </div>
+
+  <main class="cues" id="cues"></main>
+
+  <div class="bottom" id="masterBox"></div>
 </div>
 
-<!-- 燈的清單 -->
-<div class="sheet" id="lightSheet" role="dialog" aria-label="選擇燈">
-  <div class="grab"></div>
-  <div class="menu" id="lightMenu"></div>
-</div>
-<div class="sheet-bg" data-close="lightSheet"></div>
-
-<!-- 匯入／連線 -->
+<!-- 連線／金鑰 -->
 <div class="sheet" id="setupSheet" role="dialog" aria-label="匯入與連線">
   <div class="grab"></div>
   <h2>燈的金鑰</h2>
-  <p id="keyInfo">還沒匯入。從 Godox App 取出 GodoxLight.db 後在這裡選擇。</p>
-  <label class="btn file">選擇 GodoxLight.db<input id="dbFile" type="file"></label>
+  <p id="keyInfo">還沒匯入。從 Godox App 取出 GodoxLight.db 後在這裡選擇。同一個 Godox 專案裡的燈（最多幾盞都可以）會一起匯入。</p>
+  <label class="btn">選擇 GodoxLight.db<input id="dbFile" type="file"></label>
   <details>
     <summary>或貼上 meshJson 文字</summary>
     <textarea id="meshText" placeholder='{"netKeys":[...],"appKeys":[...],"nodes":[...]}'></textarea>
     <button class="btn ghost" id="meshTextBtn">使用這段文字</button>
   </details>
-  <p>金鑰只存在這支手機的瀏覽器裡，不會上傳到任何地方。</p>
+  <p>金鑰只存在這支手機的瀏覽器裡，不會上傳。</p>
   <h2>連線</h2>
-  <p id="linkStatus">先把 Godox App 從背景完全關掉，燈一次只接受一個連線。</p>
+  <p id="linkStatus">先把 Godox App 從背景完全關掉，燈一次只接受一個連線。連上其中一盞，指令會透過 Mesh 傳給同專案的所有燈。</p>
   <button class="btn" id="connectBtn">連線</button>
-  <button class="btn ghost" id="testBtn" disabled>測試：變紅色</button>
-  <p>需要支援藍牙的瀏覽器，iPhone 請用 Bluefy。</p>
+  <p>需要支援藍牙的瀏覽器，iPhone 請用 Bluefy。<a href="manual.html" style="color:var(--acc)">單燈手動控制</a></p>
 </div>
 <div class="sheet-bg" data-close="setupSheet"></div>
 
-<!-- 全部光效 -->
-<div class="sheet" id="fxSheet" role="dialog" aria-label="全部光效">
+<!-- 單盞燈 -->
+<div class="sheet" id="lightSheet" role="dialog" aria-label="燈的設定">
   <div class="grab"></div>
-  <div class="fx" id="fxAll"></div>
+  <h2 id="lsTitle">燈</h2>
+  <p id="lsSub"></p>
+  <label for="lsName" style="font-size:14px;color:var(--dim)">自訂名稱（例如：主燈、輪廓燈）</label>
+  <input type="text" id="lsName" maxlength="20" style="margin:6px 0 12px">
+  <button class="btn" id="lsSave">儲存名稱</button>
+  <button class="btn ghost" id="lsBlink">閃一下找燈</button>
 </div>
-<div class="sheet-bg" data-close="fxSheet"></div>
+<div class="sheet-bg" data-close="lightSheet"></div>
+
+<!-- 程式清單 -->
+<div class="sheet" id="progSheet" role="dialog" aria-label="燈控程式">
+  <div class="grab"></div>
+  <div class="sheethead"><h2>燈控程式</h2><button class="btn" id="newProg">＋ 新程式</button></div>
+  <div class="menu" id="progMenu"></div>
+  <h2 style="margin-top:18px">目前的程式</h2>
+  <input type="text" id="progRename" maxlength="30" aria-label="程式名稱">
+  <div class="row-actions">
+    <button class="btn ghost" id="renameProg">改名</button>
+    <button class="btn ghost" id="dupProg">複製一份</button>
+    <button class="btn danger" id="delProg">刪除</button>
+  </div>
+</div>
+<div class="sheet-bg" data-close="progSheet"></div>
+
+<!-- 匯入／分享 -->
+<div class="sheet" id="shareSheet" role="dialog" aria-label="匯入或分享">
+  <div class="grab"></div>
+  <h2>分享這個程式</h2>
+  <p>把程式存成檔案或文字傳給別的攝影師。燈是照順序對應的：A 燈、B 燈…，對方匯入後會套用到他自己的燈。</p>
+  <button class="btn" id="exportFile">存成檔案</button>
+  <button class="btn ghost" id="exportCopy">複製文字</button>
+  <h2 style="margin-top:14px">匯入程式</h2>
+  <label class="btn ghost">選擇 .json 檔<input id="importFile" type="file" accept=".json,application/json,text/plain"></label>
+  <details>
+    <summary>或貼上文字</summary>
+    <textarea id="importText"></textarea>
+    <button class="btn ghost" id="importTextBtn">匯入這段文字</button>
+  </details>
+</div>
+<div class="sheet-bg" data-close="shareSheet"></div>
+
+<!-- 步驟編輯 -->
+<div class="sheet" id="cueSheet" role="dialog" aria-label="編輯步驟">
+  <div class="grab"></div>
+  <div class="sheethead"><h2 id="cueTitle">步驟</h2><button class="btn" id="cueDone">完成</button></div>
+  <div class="seg" id="advSeg" style="grid-template-columns:1fr 1fr" role="group" aria-label="怎麼進到下一步">
+    <button data-v="auto">時間到自動下一步</button><button data-v="manual">按「下一步」才換</button>
+  </div>
+  <div class="timing">
+    <div class="slider" id="durSl"></div>
+    <div class="slider" id="fadeSl"></div>
+  </div>
+  <div class="ltabs" id="ltabs" role="tablist"></div>
+  <div class="seg" id="modeSeg" role="group" aria-label="這盞燈的模式">
+    <button data-m="keep">不變</button><button data-m="cct">CCT</button><button data-m="hsi">HSI</button><button data-m="fx">光效</button><button data-m="off">關</button>
+  </div>
+  <div id="lightEditor"></div>
+  <div class="row-actions">
+    <button class="btn ghost" id="copyAll">這盞的設定套用到全部燈</button>
+    <button class="btn ghost" id="cueUp">上移</button>
+    <button class="btn ghost" id="cueDown">下移</button>
+    <button class="btn ghost" id="cueDup">複製這步</button>
+    <button class="btn danger" id="cueDel">刪除這步</button>
+  </div>
+</div>
+<div class="sheet-bg" data-close="cueSheet"></div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -251,70 +276,117 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
 };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 let toastT = 0;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); };
-const setText = (el, text, cls = '') => { el.textContent = text; el.className = (el.classList.contains('status') ? 'status ' : '') + cls; };
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-// ---------------------------------------------------------------- 狀態
-const S = Object.assign({
-  tab: 'music', kelvin: 3700, gm: 0, hue: 331, sat: 20, r: 51, g: 50, b: 50, w: 50,
-  speed: 50, bright: 61, sens: 50, rate: 12, fx: 6, mode: 'beat', target: 'all', custom: [null, null],
-}, store.get('godox.ui', {}));
-const save = () => store.set('godox.ui', S);
-let power = true, fxOn = false;
+// ======================================================================= 資料
+let cfg = store.get('godox.cfg', null);              // { netKey, appKey, lights:[{name,address}] }
+let nicks = store.get('godox.nicks', {});            // address -> 自訂名稱
+let programs = store.get('godox.programs', null);
+let curId = store.get('godox.curProg', null);
+let opts = Object.assign({ loop: true, preview: true, master: 100 }, store.get('godox.opts', {}));
+const saveAll = () => { store.set('godox.programs', programs); store.set('godox.curProg', curId); store.set('godox.opts', opts); };
+const lights = () => cfg ? cfg.lights : [];
+const lightLabel = (l, i) => nicks[l.address] || l.name;
+const uid = () => Math.random().toString(36).slice(2, 9);
 
-// ---------------------------------------------------------------- 抽屜
+/* 程式格式：
+   { id, name, cues:[ { adv:'auto'|'manual', dur:秒, fade:秒, s:[ 每盞燈一個狀態，依 A、B、C… 順序 ] } ] }
+   狀態：null = 不變；{m:'off'}；{m:'cct',k,gm,i}；{m:'hsi',h,s,i}；{m:'fx',fx,sp,i}
+   用「順序」而不是燈的位址存，分享給別人時才能套到對方的燈 */
+function sampleProgram() {
+  const n = lights().length || 2;
+  const mk = f => Array.from({ length: n }, (_, j) => f(j));
+  return { id: uid(), name: '範例：紅藍交替', sample: true, cues: [
+    { adv: 'auto', dur: 1, fade: 0, s: mk(j => ({ m: 'hsi', h: j % 2 ? 230 : 0, s: 100, i: 80 })) },
+    { adv: 'auto', dur: 1, fade: 0, s: mk(j => ({ m: 'hsi', h: j % 2 ? 0 : 230, s: 100, i: 80 })) },
+    { adv: 'auto', dur: 3, fade: 2, s: mk(() => ({ m: 'cct', k: 5600, gm: 0, i: 70 })) },
+  ] };
+}
+if (!programs || !programs.length) { programs = [sampleProgram()]; curId = programs[0].id; }
+if (!programs.find(p => p.id === curId)) curId = programs[0].id;
+const prog = () => programs.find(p => p.id === curId);
+saveAll();
+
+// ======================================================================= 抽屜
 function openSheet(id) { $(id).classList.add('open'); document.querySelector(`[data-close="${id}"]`).classList.add('open'); }
-function closeSheet(id) { $(id).classList.remove('open'); document.querySelector(`[data-close="${id}"]`).classList.remove('open'); }
+function closeSheet(id) { $(id).classList.remove('open'); document.querySelector(`[data-close="${id}"]`).classList.remove('open'); if (id === 'cueSheet') onCueSheetClosed(); }
 document.querySelectorAll('.sheet-bg').forEach(bg => bg.addEventListener('click', () => closeSheet(bg.dataset.close)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.open').forEach(s => closeSheet(s.id)); });
-$('setupBtn').onclick = () => openSheet('setupSheet');
-$('folderBtn').onclick = () => openSheet('setupSheet');
 
-// ---------------------------------------------------------------- 滑桿元件
-const sliders = {};
+// ======================================================================= 滑桿元件
 const ICON_MINUS = '<svg viewBox="0 0 20 20"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const ICON_PLUS = '<svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
-function makeSlider(el, onChange) {
-  const k = el.dataset.key, min = +el.dataset.min, max = +el.dataset.max, step = +el.dataset.step, unit = el.dataset.unit || '';
-  const id = 's-' + k;
-  el.innerHTML = `<div class="head"><span id="${id}-l">${el.dataset.label}</span><output for="${id}"></output></div>
-    <div class="row"><button class="step" aria-label="${el.dataset.label}減少">${ICON_MINUS}</button>
-    <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" aria-labelledby="${id}-l">
-    <button class="step" aria-label="${el.dataset.label}增加">${ICON_PLUS}</button></div>`;
+let sid = 0;
+/** o: {label,min,max,step,unit,track,color,get,set,fmt} */
+function slider(el, o) {
+  const id = 'sl' + (++sid);
+  el.classList.add('slider');
+  el.innerHTML = `<div class="head"><span id="${id}l">${o.label}</span><output></output></div>
+    <div class="row"><button class="step" aria-label="${o.label}減少">${ICON_MINUS}</button>
+    <input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step}" aria-labelledby="${id}l">
+    <button class="step" aria-label="${o.label}增加">${ICON_PLUS}</button></div>`;
   const input = el.querySelector('input'), out = el.querySelector('output');
-  const color = el.dataset.color;
   const show = v => {
-    out.textContent = v + unit;
-    const p = ((v - min) / (max - min) * 100).toFixed(1) + '%';
-    if (color) el.style.setProperty('--track', `linear-gradient(90deg,${color} ${p},#3a3a3a ${p})`), el.style.setProperty('--knob', color);
-    else if (!el.style.getPropertyValue('--track') || el.classList.contains('fill')) { el.classList.add('fill'); el.style.setProperty('--p', p); }
+    out.textContent = o.fmt ? o.fmt(v) : v + (o.unit || '');
+    const p = ((v - o.min) / (o.max - o.min) * 100).toFixed(1) + '%';
+    const c = o.color || '#ddd';
+    el.style.setProperty('--track', o.track || `linear-gradient(90deg,${c} ${p},#3a3a3a ${p})`);
+    if (o.color) el.style.setProperty('--knob', o.color);
   };
-  const set = (v, user) => {
-    v = Math.min(max, Math.max(min, Math.round(v / step) * step));
-    input.value = v; S[k] = v; show(v);
-    if (user) { save(); onChange && onChange(v); }
+  const set = v => {
+    v = clamp(Math.round(v / o.step) * o.step, o.min, o.max);
+    v = +v.toFixed(2);
+    input.value = v; show(v); o.set(v);
   };
-  input.addEventListener('input', () => set(+input.value, true));
-  const [minus, plus] = el.querySelectorAll('.step');
-  const hold = (btn, d) => {
-    let t = 0, r = 0;
-    const tick = () => set(+input.value + d * step, true);
-    btn.addEventListener('pointerdown', e => { e.preventDefault(); tick(); t = setTimeout(() => { r = setInterval(tick, 60); }, 400); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, () => { clearTimeout(t); clearInterval(r); }));
-    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tick(); } });
-  };
-  hold(minus, -1); hold(plus, 1);
-  set(S[k], false);
-  sliders[k] = { set, el };
-  return sliders[k];
+  input.addEventListener('input', () => set(+input.value));
+  el.querySelectorAll('.step').forEach((b, i) => {
+    const d = i ? 1 : -1; let t = 0, r = 0;
+    const tick = () => set(+input.value + d * o.step);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); tick(); t = setTimeout(() => r = setInterval(tick, 60), 400); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { clearTimeout(t); clearInterval(r); }));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tick(); } });
+  });
+  const v0 = o.get(); input.value = v0; show(v0);
+  return { refresh() { const v = o.get(); input.value = v; show(v); } };
 }
 
-// ---------------------------------------------------------------- 藍牙 Mesh
-let cfg = store.get('godox.cfg', null);
-const SRC = 0x0700;  // 本網頁在 mesh 裡的位址，和 iOS App（0x0600）、Godox App（0x0001）分開
+// ======================================================================= 顏色預覽
+function kelvinRgb(k) {
+  const t = k / 100;
+  const r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332);
+  const g = t <= 66 ? 99.47 * Math.log(t) - 161.1 : 288.1 * Math.pow(t - 60, -0.0755);
+  const b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5 * Math.log(t - 10) - 305;
+  return [r, g, b].map(v => clamp(Math.round(v), 0, 255));
+}
+function hsv(h, s, v) {
+  const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
+  return [f(5), f(3), f(1)].map(x => Math.round(x * 255));
+}
+function stateCss(st) {
+  if (!st) return '#3a3a3a';
+  if (st.m === 'off') return '#111';
+  if (st.m === 'fx') return 'conic-gradient(#f44,#fd4,#4f6,#4cf,#a4f,#f44)';
+  const dim = 0.35 + 0.65 * (st.i / 100);
+  const [r, g, b] = st.m === 'cct' ? kelvinRgb(st.k) : hsv(st.h, st.s / 100, 1);
+  return `rgb(${Math.round(r * dim)},${Math.round(g * dim)},${Math.round(b * dim)})`;
+}
+function stateText(st) {
+  if (!st) return '不變';
+  if (st.m === 'off') return '關';
+  if (st.m === 'cct') return `${st.k}K ${st.i}%`;
+  if (st.m === 'hsi') return `${st.h}° ${st.i}%`;
+  return `${(FX.find(f => f[0] === st.fx) || [0, '光效'])[1]} ${st.i}%`;
+}
+
+// ======================================================================= 藍牙 Mesh
+const SRC = 0x0700;
 const PROBE = [0x10, 0x40000, 0x50000, 0x60000, 0x80000, 0xA0000, 0xC0000, 0x100000, 0x180000, 0x200000, 0x300000, 0x500000];
 const link = { keys: null, ch: null, iv: store.get('godox.iv', 0), seq: store.get('godox.seq', 0), ready: false, busy: false, rx: [], filterOk: false, mtu: 20 };
+if (/[?&]debug\b/.test(location.search)) window.__link = link;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const nextSeq = () => { link.seq += 1; if (link.seq % 32 === 0) store.set('godox.seq', link.seq); return link.seq; };
 let writeChain = Promise.resolve();
@@ -327,14 +399,11 @@ function write(type, pdu) {
   return writeChain;
 }
 const proxyConfig = payload => write(2, G.networkPdu(link.keys, link.iv, true, 0, nextSeq(), SRC, 0, payload, true));
-const targets = () => !cfg ? [] : S.target === 'all' ? cfg.lights : cfg.lights.filter(l => l.address === S.target);
-function sendFrame(frame) {
+function sendTo(addr, frame) {
   if (!link.ready) return;
-  for (const l of targets()) {
-    const s = nextSeq();
-    const up = G.upperTransport(link.keys, link.iv, s, SRC, l.address, [...G.VENDOR_OPCODE, ...frame]);
-    write(0, G.networkPdu(link.keys, link.iv, false, 4, s, SRC, l.address, up));
-  }
+  const s = nextSeq();
+  const up = G.upperTransport(link.keys, link.iv, s, SRC, addr, [...G.VENDOR_OPCODE, ...frame]);
+  write(0, G.networkPdu(link.keys, link.iv, false, 4, s, SRC, addr, up));
 }
 function onNotify(e) {
   const b = Array.from(new Uint8Array(e.target.value.buffer));
@@ -353,18 +422,18 @@ async function setupFilter() {
   for (let i = 0; i < 30; i++) { if (link.filterOk) return true; await sleep(100); }
   return false;
 }
+const setStatus = (t, cls) => { $('linkStatus').textContent = t; $('linkStatus').style.color = cls === 'bad' ? 'var(--bad)' : cls === 'ok' ? 'var(--ok)' : ''; };
 async function connect() {
-  const st = $('linkStatus');
-  if (!cfg) { openSheet('setupSheet'); return setText(st, '請先匯入金鑰', 'bad'); }
-  if (!navigator.bluetooth) { openSheet('setupSheet'); return setText(st, '這個瀏覽器不支援藍牙。iPhone 請用 Bluefy 開這個網頁。', 'bad'); }
+  if (!cfg) { openSheet('setupSheet'); return setStatus('請先匯入金鑰', 'bad'); }
+  if (!navigator.bluetooth) { openSheet('setupSheet'); return setStatus('這個瀏覽器不支援藍牙。iPhone 請用 Bluefy 開這個網頁。', 'bad'); }
   if (link.busy) return;
-  link.busy = true; renderDevices();
+  link.busy = true; renderLink();
   try {
     link.keys = G.makeKeys(cfg.netKey, cfg.appKey);
-    setText(st, '請在跳出的清單中選你的燈…');
+    setStatus('請在跳出的清單中選任何一盞燈…');
     const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x1828] }] });
-    dev.addEventListener('gattserverdisconnected', () => { link.ready = false; $('testBtn').disabled = true; setText(st, '連線中斷，點燈卡重新連線', 'bad'); renderDevices(); toast('連線中斷'); });
-    setText(st, '連線中…');
+    dev.addEventListener('gattserverdisconnected', () => { link.ready = false; renderLink(); toast('連線中斷'); });
+    setStatus('連線中…');
     const server = await dev.gatt.connect();
     const svc = await server.getPrimaryService(0x1828);
     link.ch = await svc.getCharacteristic(0x2add);
@@ -372,7 +441,7 @@ async function connect() {
     out.addEventListener('characteristicvaluechanged', onNotify);
     await out.startNotifications();
     await sleep(1000);
-    setText(st, '確認序號中…（第一次可能要 30 秒）');
+    setStatus('確認序號中…（第一次可能要 30 秒）');
     let ok = false;
     if (link.seq > 0) { link.seq += 1000; ok = await setupFilter(); }
     if (!ok) {
@@ -384,122 +453,103 @@ async function connect() {
       if (ok) link.seq += 500000;
     }
     store.set('godox.seq', link.seq);
-    if (!ok) { setText(st, '燈沒有回應：請確認金鑰正確、Godox App 已關閉', 'bad'); return; }
-    link.ready = true; power = true; renderPower();
-    sendFrame(G.godoxPower(true));
-    $('testBtn').disabled = false;
-    setText(st, `已連線：${dev.name || '燈'}`, 'ok'); toast('已連線');
+    if (!ok) return setStatus('燈沒有回應：請確認金鑰正確、Godox App 已關閉', 'bad');
+    link.ready = true; lastKey.clear(); powered.clear();
+    setStatus(`已連線：${dev.name || '燈'}`, 'ok'); toast('已連線');
     closeSheet('setupSheet');
-    applyTab();
-  } catch (e) {
-    setText(st, '連線失敗：' + e.message, 'bad');
-  } finally { link.busy = false; renderDevices(); }
+  } catch (e) { setStatus('連線失敗：' + e.message, 'bad'); }
+  finally { link.busy = false; renderLink(); }
 }
 $('connectBtn').onclick = connect;
-$('testBtn').onclick = () => sendFrame(G.godoxHsi(80, 0, 100));
-
-// ---------------------------------------------------------------- 送出節流：只送最新的一筆
-let wantFrame = null, lastKey = '';
-function want(frame) { wantFrame = frame; }
-setInterval(() => {
-  if (!wantFrame || !link.ready) return;
-  const k = wantFrame.join(',');
-  if (k !== lastKey) { lastKey = k; sendFrame(wantFrame); }
-  wantFrame = null;
-}, 70);
-
-// ---------------------------------------------------------------- 預覽顏色（燈卡上的燈）
-function kelvinRgb(k) {
-  const t = k / 100; let r, g, b;
-  r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332);
-  g = t <= 66 ? 99.47 * Math.log(t) - 161.1 : 288.1 * Math.pow(t - 60, -0.0755);
-  b = t >= 66 ? 255 : t <= 19 ? 0 : 138.5 * Math.log(t - 10) - 305;
-  const c = v => Math.max(0, Math.min(255, Math.round(v)));
-  return `rgb(${c(r)},${c(g)},${c(b)})`;
+$('linkBtn').onclick = () => link.ready ? openSheet('setupSheet') : connect();
+$('setupBtn').onclick = () => openSheet('setupSheet');
+function renderLink() {
+  $('linkDot').className = 'dot ' + (link.ready ? 'on' : link.busy ? 'busy' : '');
+  $('linkText').textContent = !cfg ? '還沒匯入燈' : link.ready ? `已連線・${lights().length} 盞燈` : link.busy ? '連線中…' : `未連線・${lights().length} 盞燈`;
+  $('linkBtn').textContent = !cfg ? '匯入' : link.ready ? '設定' : '連線';
 }
-let preview = '#ffd9a8';
-function setPreview(css) { preview = css; document.querySelectorAll('.lamp .face').forEach(f => f.setAttribute('fill', css)); }
 
-// ---------------------------------------------------------------- 各模式送出
-function applyCct() { setPreview(kelvinRgb(S.kelvin)); want(G.godoxCct(S.bright, S.kelvin, S.gm)); }
-function applyHsi() { setPreview(`hsl(${S.hue} ${S.sat}% ${100 - S.sat / 2}%)`); drawWheelDot(); renderSwatches(); want(G.godoxHsi(S.bright, S.hue, S.sat)); }
-function applyRgb() {
-  const c = G.rgbwToHsi(S.r, S.g, S.b, S.w);
-  setPreview(`hsl(${c.hue} ${c.sat}% ${100 - c.sat / 2}%)`);
-  want(G.godoxHsi(S.bright * c.level, c.hue, c.sat));
+// ======================================================================= 送出：每盞燈各自節流，只送最新狀態
+const pendingFrames = new Map();   // addr -> frame
+const lastKey = new Map();         // addr -> 上次送出的內容
+const powered = new Map();         // addr -> 燈目前是開(true)/關(false)
+const shown = new Map();           // addr -> 畫面上目前的狀態（燈卡預覽用）
+function frameFor(st) {
+  const k = opts.master / 100;
+  if (st.m === 'cct') return G.godoxCct(st.i * k, st.k, st.gm || 0);
+  if (st.m === 'hsi') return G.godoxHsi(st.i * k, st.h, st.s);
+  if (st.m === 'fx') return G.godoxEffect(st.fx, st.i * k, st.sp);
+  return null;
 }
-function applyFx() { if (fxOn) want(G.godoxEffect(S.fx, S.bright, S.speed)); }
-const APPLY = { cct: applyCct, hsi: applyHsi, rgb: applyRgb, fx: applyFx, music: () => {} };
-function manual(fn) { return () => { stopMusic(); if (!power) { power = true; renderPower(); sendFrame(G.godoxPower(true)); } fn(); }; }
-function applyTab() { if (power && S.tab !== 'music') APPLY[S.tab](); }
-
-// ---------------------------------------------------------------- 分頁
-const TABS = ['cct', 'hsi', 'rgb', 'fx', 'music'];
-function selectTab(t) {
-  S.tab = t; save();
-  for (const x of TABS) {
-    $('tab-' + x).setAttribute('aria-selected', x === t);
-    $('tab-' + x).tabIndex = x === t ? 0 : -1;
-    $('p-' + x).hidden = x !== t;
-  }
-  if (t !== 'music') stopMusic();
-  if (t !== 'fx') { fxOn = false; renderFx(); }
-  applyTab();
+function applyState(addr, st, immediate) {
+  if (!st) return;
+  shown.set(addr, st); paintLamp(addr);
+  if (!link.ready) return;
+  if (st.m === 'off') { pendingFrames.delete(addr); if (powered.get(addr) !== false) { sendTo(addr, G.godoxPower(false)); powered.set(addr, false); lastKey.delete(addr); } return; }
+  if (powered.get(addr) === false) { sendTo(addr, G.godoxPower(true)); powered.set(addr, true); lastKey.delete(addr); }
+  const f = frameFor(st);
+  if (immediate) { pendingFrames.delete(addr); sendFrame(addr, f); } else pendingFrames.set(addr, f);
 }
-TABS.forEach((t, i) => {
-  const b = $('tab-' + t);
-  b.onclick = () => selectTab(t);
-  b.onkeydown = e => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (d) { const n = TABS[(i + d + TABS.length) % TABS.length]; selectTab(n); $('tab-' + n).focus(); }
-  };
-});
+function sendFrame(addr, f) { const k = f.join(','); if (lastKey.get(addr) === k) return; lastKey.set(addr, k); sendTo(addr, f); }
+setInterval(() => { for (const [a, f] of pendingFrames) sendFrame(a, f); pendingFrames.clear(); }, 80);
 
-// ---------------------------------------------------------------- 燈卡、燈清單、電源
-const LAMP = `<svg class="lamp" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="31" rx="7" fill="#d9d9d9"/><rect x="9" y="12" width="30" height="25" rx="5" fill="#bdbdbd"/>
-  <circle class="face" cx="24" cy="24.5" r="10.5" fill="#ffd9a8"/><circle cx="24" cy="24.5" r="10.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><rect x="37" y="13" width="4" height="4" rx="1" fill="#e23b3b"/></svg>`;
+// ======================================================================= 燈卡
+const LAMP = '<svg class="lamp" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="31" rx="7" fill="#d9d9d9"/><rect x="9" y="12" width="30" height="25" rx="5" fill="#bdbdbd"/><foreignObject x="13.5" y="14" width="21" height="21"><div xmlns="http://www.w3.org/1999/xhtml" class="face" style="width:21px;height:21px;border-radius:50%;background:#3a3a3a;box-shadow:0 0 0 1.5px #fff8 inset"></div></foreignObject><rect x="37" y="13" width="4" height="4" rx="1" fill="#e23b3b"/></svg>';
 function renderDevices() {
   const box = $('devices');
-  const st = link.ready ? ['on', '已連線'] : link.busy ? ['busy', '連線中…'] : ['', cfg ? '未連線，點我連線' : '點我匯入'];
-  const list = cfg ? cfg.lights : [{ name: '尚未匯入燈', address: null }];
-  box.innerHTML = list.map(l => `<button class="dev" data-a="${l.address}" aria-pressed="${S.target === 'all' || S.target === l.address}">
-    ${LAMP}<div><b>${esc(l.name)}</b><small><i class="dot ${st[0]}"></i>${st[1]}</small></div></button>`).join('');
-  box.querySelectorAll('.dev').forEach(b => b.onclick = () => link.ready ? null : cfg ? connect() : openSheet('setupSheet'));
-  setPreview(preview);
-  const sel = cfg && S.target !== 'all' && cfg.lights.find(l => l.address === S.target);
-  $('titleText').textContent = !cfg ? '尚未匯入燈' : sel ? sel.name : cfg.lights.length === 1 ? cfg.lights[0].name : `全部 ${cfg.lights.length} 盞燈`;
+  if (!cfg) { box.innerHTML = `<button class="dev" id="devImport">${LAMP}<div><b>尚未匯入燈</b><small>點我匯入 GodoxLight.db</small></div></button>`; $('devImport').onclick = () => openSheet('setupSheet'); return; }
+  box.classList.toggle('one', lights().length === 1);
+  box.innerHTML = lights().map((l, i) => `<button class="dev" data-a="${l.address}">${LAMP}<div><b><span class="tag">${LETTERS[i]}</span>${esc(nicks[l.address] || (lights().length > 2 ? l.name.split(/[-_ ]/).pop() : l.name))}</b><small data-st>${esc(stateText(shown.get(l.address)))}</small></div></button>`).join('');
+  box.querySelectorAll('.dev').forEach(b => b.onclick = () => openLight(+b.dataset.a));
+  lights().forEach(l => paintLamp(l.address));
 }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-$('titleBtn').onclick = () => {
-  if (!cfg) return openSheet('setupSheet');
-  const opts = [{ v: 'all', n: `全部（${cfg.lights.length} 盞）` }, ...cfg.lights.map(l => ({ v: l.address, n: l.name }))];
-  $('lightMenu').innerHTML = opts.map(o => `<button role="menuitemradio" aria-checked="${S.target === o.v}" data-v="${o.v}">${esc(o.n)}</button>`).join('');
-  $('lightMenu').querySelectorAll('button').forEach(b => b.onclick = () => {
-    S.target = b.dataset.v === 'all' ? 'all' : +b.dataset.v; save(); renderDevices(); closeSheet('lightSheet');
-  });
+function paintLamp(addr) {
+  const b = document.querySelector(`.dev[data-a="${addr}"]`); if (!b) return;
+  const st = shown.get(addr);
+  b.querySelector('.face').style.background = stateCss(st);
+  b.querySelector('[data-st]').textContent = stateText(st);
+  b.classList.toggle('on', !!st && st.m !== 'off');
+}
+let lsAddr = null;
+function openLight(addr) {
+  lsAddr = addr;
+  const i = lights().findIndex(l => l.address === addr), l = lights()[i];
+  $('lsTitle').textContent = `${LETTERS[i]} 燈・${lightLabel(l)}`;
+  $('lsSub').textContent = `Godox 名稱：${l.name}　Mesh 位址：0x${addr.toString(16).padStart(4, '0')}`;
+  $('lsName').value = nicks[addr] || '';
   openSheet('lightSheet');
+}
+$('lsSave').onclick = () => { const v = $('lsName').value.trim(); if (v) nicks[lsAddr] = v; else delete nicks[lsAddr]; store.set('godox.nicks', nicks); renderAll(); closeSheet('lightSheet'); };
+$('lsBlink').onclick = async () => {
+  if (!link.ready) return toast('先連線才能找燈');
+  const back = shown.get(lsAddr);
+  for (let n = 0; n < 3; n++) { applyState(lsAddr, { m: 'hsi', h: 0, s: 0, i: 100 }, true); await sleep(250); applyState(lsAddr, { m: 'hsi', h: 0, s: 0, i: 5 }, true); await sleep(250); }
+  if (back) applyState(lsAddr, back, true);
 };
-function renderPower() { $('powerBtn').setAttribute('aria-pressed', power); }
 $('powerBtn').onclick = () => {
   if (!link.ready) return connect();
-  power = !power; renderPower();
-  if (!power) stopMusic();
-  sendFrame(G.godoxPower(power));
-  if (power) setTimeout(applyTab, 150);
+  const on = $('powerBtn').getAttribute('aria-pressed') !== 'true';
+  $('powerBtn').setAttribute('aria-pressed', on);
+  if (!on) stop();
+  for (const l of lights()) { sendTo(l.address, G.godoxPower(on)); powered.set(l.address, on); lastKey.delete(l.address); }
+  if (on) setTimeout(() => lights().forEach(l => { const st = shown.get(l.address); if (st && st.m !== 'off') applyState(l.address, st, true); }), 200);
 };
 
-// ---------------------------------------------------------------- 匯入金鑰
+// ======================================================================= 匯入金鑰
 function useMesh(text, names = {}) {
   try {
     const c = G.parseMeshJson(text);
     if (!c) throw new Error('找不到已配對的 Godox 燈');
-    for (const l of c.lights) if (names[l.address]) l.name = names[l.address];
     if (!G.makeKeys(c.netKey, c.appKey)) throw new Error('金鑰格式不正確');
-    cfg = c; store.set('godox.cfg', cfg); store.set('godox.seq', 0); link.seq = 0; S.target = 'all'; save();
-    showCfg(); renderDevices(); toast(`已匯入 ${c.lights.length} 盞燈`);
-  } catch (e) { setText($('keyInfo'), '匯入失敗：' + e.message, 'bad'); }
+    for (const l of c.lights) if (names[l.address]) l.name = names[l.address];
+    c.lights.sort((a, b) => a.address - b.address);
+    cfg = c; store.set('godox.cfg', cfg); store.set('godox.seq', 0); link.seq = 0;
+    // 還沒動過的範例程式，依實際燈數重建
+    programs = programs.map(p => p.sample ? { ...sampleProgram(), id: p.id } : p); saveAll();
+    showCfg(); renderAll(); toast(`已匯入 ${c.lights.length} 盞燈`);
+  } catch (e) { $('keyInfo').textContent = '匯入失敗：' + e.message; $('keyInfo').style.color = 'var(--bad)'; }
 }
-function showCfg() { if (cfg) setText($('keyInfo'), `已匯入 ${cfg.lights.length} 盞燈：${cfg.lights.map(l => l.name).join('、')}`, 'ok'); }
+function showCfg() { if (cfg) { $('keyInfo').textContent = `已匯入 ${cfg.lights.length} 盞燈：` + cfg.lights.map((l, i) => `${LETTERS[i]} ${l.name}`).join('、'); $('keyInfo').style.color = 'var(--ok)'; } }
 let sqlReady = null;
 function loadSql() {
   if (!sqlReady) sqlReady = new Promise((res, rej) => {
@@ -512,9 +562,8 @@ function loadSql() {
   return sqlReady;
 }
 $('dbFile').addEventListener('change', async e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  setText($('keyInfo'), '讀取中…');
+  const f = e.target.files[0]; if (!f) return;
+  $('keyInfo').textContent = '讀取中…';
   try {
     const SQL = await loadSql();
     const db = new SQL.Database(new Uint8Array(await f.arrayBuffer()));
@@ -524,7 +573,6 @@ $('dbFile').addEventListener('change', async e => {
     for (const [id, t] of projects) {
       try { const c = G.parseMeshJson(t); if (c && (!best || c.lights.length > best.c.lights.length)) best = { id, t, c }; } catch {}
     }
-    // Godox App 顯示的燈名（例如 ML100R-793D）存在 Node 表
     const names = {};
     if (best) try {
       const n = db.exec('SELECT address, name FROM Node WHERE projectId = ' + Number(best.id));
@@ -533,205 +581,296 @@ $('dbFile').addEventListener('change', async e => {
     db.close();
     if (!best) throw new Error('檔案裡找不到已配對的 Godox 燈');
     useMesh(best.t, names);
-  } catch (err) { setText($('keyInfo'), '匯入失敗：' + err.message, 'bad'); }
+  } catch (err) { $('keyInfo').textContent = '匯入失敗：' + err.message; $('keyInfo').style.color = 'var(--bad)'; }
   e.target.value = '';
 });
 $('meshTextBtn').onclick = () => useMesh($('meshText').value);
 
-// ---------------------------------------------------------------- CCT
-makeSlider(document.querySelector('[data-key=kelvin]'), manual(() => { renderChips(); applyCct(); }));
-makeSlider(document.querySelector('[data-key=gm]'), manual(applyCct));
-const KPRE = [3200, 4300, 5600, 6500, 10000];
-function renderChips() {
-  $('kChips').innerHTML = KPRE.map(k => `<button class="chip" aria-pressed="${S.kelvin === k}" data-k="${k}">${k}K</button>`).join('');
-  $('kChips').querySelectorAll('.chip').forEach(b => b.onclick = manual(() => { sliders.kelvin.set(+b.dataset.k, false); save(); renderChips(); applyCct(); }));
+// ======================================================================= 播放
+const play = { on: false, idx: -1, timer: 0, fadeTimer: 0, t0: 0, dur: 0, waiting: false };
+/** 從第 0 步累積到第 n 步，得到每盞燈在第 n 步結束時的狀態（「不變」會沿用前面的） */
+function stateAt(n) {
+  const out = [];
+  const cues = prog().cues;
+  for (let c = 0; c <= n && c < cues.length; c++) cues[c].s.forEach((st, j) => { if (st) out[j] = st; });
+  return out;
 }
-renderChips();
-
-// ---------------------------------------------------------------- HSI：色輪
-const canvas = document.querySelector('#wheel canvas');
-(function drawWheel() {
-  const ctx = canvas.getContext('2d'), n = canvas.width, c = n / 2, img = ctx.createImageData(n, n);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const dx = x - c, dy = y - c, r = Math.hypot(dx, dy) / c;
-    if (r > 1) continue;
-    // 和 Godox App 一樣：紅色在正上方，順時針是黃、綠
-    const h = (Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360;
-    const [R, Gc, B] = hsv(h, r, 1), i = (y * n + x) * 4;
-    img.data[i] = R; img.data[i + 1] = Gc; img.data[i + 2] = B; img.data[i + 3] = 255;
+function lerpState(a, b, t) {
+  if (!a || !b || a.m !== b.m || (a.m !== 'cct' && a.m !== 'hsi')) return b;
+  const L = (x, y) => Math.round(x + (y - x) * t);
+  if (b.m === 'cct') return { m: 'cct', k: L(a.k, b.k), gm: L(a.gm || 0, b.gm || 0), i: L(a.i, b.i) };
+  let dh = ((b.h - a.h + 540) % 360) - 180;   // 色相走最短的那一圈
+  return { m: 'hsi', h: Math.round((a.h + dh * t + 360) % 360), s: L(a.s, b.s), i: L(a.i, b.i) };
+}
+function enterCue(n) {
+  const p = prog(); if (!p.cues.length) return stop();
+  clearTimeout(play.timer); clearInterval(play.fadeTimer);
+  play.idx = n; play.waiting = false;
+  const cue = p.cues[n], from = n > 0 ? stateAt(n - 1) : lights().map(l => shown.get(l.address));
+  const fade = cue.fade || 0;
+  lights().forEach((l, j) => { const st = cue.s[j]; if (st && !(fade > 0 && lerpState(from[j], st, 0) !== st)) applyState(l.address, st, true); });
+  if (fade > 0) {
+    const t0 = performance.now();
+    play.fadeTimer = setInterval(() => {
+      const t = Math.min(1, (performance.now() - t0) / (fade * 1000));
+      lights().forEach((l, j) => { const st = cue.s[j]; if (st && lerpState(from[j], st, 0) !== st) applyState(l.address, t >= 1 ? st : lerpState(from[j], st, t), t >= 1); });
+      if (t >= 1) clearInterval(play.fadeTimer);
+    }, 120);
   }
-  ctx.putImageData(img, 0, 0);
+  play.t0 = performance.now();
+  play.dur = cue.adv === 'manual' ? 0 : Math.max(0.1, cue.dur) * 1000;
+  if (cue.adv === 'manual') play.waiting = true;
+  else play.timer = setTimeout(nextCue, play.dur);
+  renderPlayer(); renderCuesCur();
+}
+function nextCue() {
+  const p = prog(), n = play.idx + 1;
+  if (n >= p.cues.length) { if (opts.loop) enterCue(0); else { stop(); toast('程式播放完畢'); } }
+  else enterCue(n);
+}
+function start(from = 0) {
+  if (!prog().cues.length) return toast('先新增步驟');
+  play.on = true; enterCue(from);
+  if (!link.ready) toast('還沒連線，只在畫面上預覽');
+}
+function stop() {
+  play.on = false; play.waiting = false;
+  clearTimeout(play.timer); clearInterval(play.fadeTimer);
+  renderPlayer();
+}
+const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const STOP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+function renderPlayer() {
+  const p = prog(), b = $('playBtn');
+  b.innerHTML = play.on ? STOP_SVG : PLAY_SVG; b.classList.toggle('on', play.on); b.setAttribute('aria-label', play.on ? '停止' : '播放');
+  $('pTitle').textContent = play.on ? `第 ${play.idx + 1} / ${p.cues.length} 步` : `共 ${p.cues.length} 步`;
+  $('pSub').textContent = play.on ? (play.waiting ? '等你按「下一步」' : `${p.cues[play.idx].dur} 秒後換下一步`) : (link.ready ? '按播放開始' : '還沒連線，可以先編輯');
+  $('goBtn').classList.toggle('ready', play.on && play.waiting);
+  if (!play.on) $('pBar').style.width = '0';
+}
+(function tick() {
+  if (play.on && play.dur) $('pBar').style.width = Math.min(100, (performance.now() - play.t0) / play.dur * 100) + '%';
+  else if (play.on && play.waiting) $('pBar').style.width = '100%';
+  requestAnimationFrame(tick);
 })();
-function hsv(h, s, v) {
-  const f = n => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)); };
-  return [f(5), f(3), f(1)].map(x => Math.round(x * 255));
-}
-function drawWheelDot() {
-  const a = S.hue * Math.PI / 180, r = S.sat / 100 * 50;
-  const d = $('wheelDot');
-  d.style.left = (50 + Math.sin(a) * r) + '%'; d.style.top = (50 - Math.cos(a) * r) + '%';
-  const [R, Gc, B] = hsv(S.hue, S.sat / 100, 1); d.style.background = `rgb(${R},${Gc},${B})`;
-}
-function wheelPick(e) {
-  const rc = canvas.getBoundingClientRect();
-  const dx = e.clientX - rc.left - rc.width / 2, dy = e.clientY - rc.top - rc.height / 2;
-  const hue = Math.round((Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360);
-  const sat = Math.round(Math.min(1, Math.hypot(dx, dy) / (rc.width / 2)) * 100);
-  sliders.hue.set(hue, false); sliders.sat.set(sat, false); save();
-}
-const wheel = $('wheel');
-wheel.addEventListener('pointerdown', e => { wheel.setPointerCapture(e.pointerId); manual(() => { wheelPick(e); applyHsi(); })(); });
-wheel.addEventListener('pointermove', e => { if (wheel.hasPointerCapture(e.pointerId)) { wheelPick(e); applyHsi(); } });
-makeSlider(document.querySelector('[data-key=hue]'), manual(applyHsi));
-makeSlider(document.querySelector('[data-key=sat]'), manual(applyHsi));
-sliders.hue.el.style.setProperty('--track', 'linear-gradient(90deg,#e33,#ee3,#3e3,#3ee,#33e,#e3e,#e33)');
-sliders.hue.el.classList.remove('fill');
+$('playBtn').onclick = () => play.on ? stop() : start(curCue >= 0 && curCue < prog().cues.length ? curCue : 0);
+$('goBtn').onclick = () => { if (!play.on) return start(curCue >= 0 ? curCue : 0); nextCue(); };
+$('loopBtn').onclick = () => { opts.loop = !opts.loop; saveAll(); renderOpts(); };
+$('previewBtn').onclick = () => { opts.preview = !opts.preview; saveAll(); renderOpts(); };
+function renderOpts() { $('loopBtn').setAttribute('aria-pressed', opts.loop); $('previewBtn').setAttribute('aria-pressed', opts.preview); }
 
-const PRESETS = [[0, 100], [110, 100], [240, 100], [28, 100]];
-const EYEDROP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.5 5.5l4 4M4 20l2-5 8-8 3 3-8 8z"/><path d="M15 4.5l1.5-1.5a2.1 2.1 0 013 3L18 7.5"/></svg>';
-function swatchCss(h, s) { const [R, Gc, B] = hsv(h, s / 100, 1); return `rgb(${R},${Gc},${B})`; }
-function renderSwatches() {
-  const box = $('swatches');
-  let html = `<label class="cur" style="background:${swatchCss(S.hue, S.sat)}" aria-label="用顏色選擇器挑色">${EYEDROP}<input type="color" id="pickColor" hidden></label>`;
-  html += PRESETS.map(([h, s]) => `<button class="sw" data-h="${h}" data-s="${s}" style="background:${swatchCss(h, s)}" aria-label="套用色相 ${h}°"></button>`).join('');
-  html += S.custom.map((c, i) => c
-    ? `<button class="sw" data-h="${c[0]}" data-s="${c[1]}" data-i="${i}" style="background:${swatchCss(c[0], c[1])}" aria-label="自訂顏色 ${i + 1}（長按刪除）"></button>`
-    : `<button class="sw add" data-i="${i}" aria-label="儲存目前顏色">${ICON_PLUS}</button>`).join('');
-  box.innerHTML = html;
-  box.querySelectorAll('.sw').forEach(b => {
-    let held = false, t = 0;
-    b.addEventListener('pointerdown', () => { held = false; if (b.dataset.h != null && b.dataset.i != null) t = setTimeout(() => { held = true; S.custom[+b.dataset.i] = null; save(); renderSwatches(); toast('已刪除自訂顏色'); }, 600); });
-    ['pointerup', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => clearTimeout(t)));
-    b.onclick = manual(() => {
-      if (held) return;
-      if (b.classList.contains('add')) { S.custom[+b.dataset.i] = [S.hue, S.sat]; save(); renderSwatches(); toast('已儲存目前顏色'); return; }
-      sliders.hue.set(+b.dataset.h, false); sliders.sat.set(+b.dataset.s, false); save(); applyHsi();
-    });
+// ======================================================================= 步驟清單
+let curCue = -1;   // 最後點選／編輯的步驟
+const EDIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+function renderCues() {
+  const p = prog(), box = $('cues');
+  $('progName').textContent = p.name;
+  const n = Math.max(lights().length, ...p.cues.map(c => c.s.length), 1);
+  box.innerHTML = (p.cues.length ? '' : '<div class="empty">還沒有步驟。按下面的「新增步驟」開始寫你的燈控程式。</div>') +
+    p.cues.map((c, i) => `<div class="cue" data-i="${i}" role="button" tabindex="0" aria-label="第 ${i + 1} 步，點一下跳到這一步">
+      <div class="n">${i + 1}</div>
+      <div><div class="meta">${c.adv === 'manual' ? '手動下一步' : c.dur + ' 秒'}${c.fade ? `・漸變 ${c.fade} 秒` : ''}</div>
+      <div class="chipsrow">${Array.from({ length: n }, (_, j) => { const st = c.s[j]; return `<span class="lchip${st ? '' : ' same'}"><i style="background:${stateCss(st)}"></i>${LETTERS[j]} ${esc(stateText(st))}</span>`; }).join('')}</div></div>
+      <button class="edit" data-edit="${i}" aria-label="編輯第 ${i + 1} 步">${EDIT_SVG}</button></div>`).join('') +
+    '<button class="addcue" id="addCue">＋ 新增步驟</button>';
+  box.querySelectorAll('.cue').forEach(el => {
+    const i = +el.dataset.i;
+    const jump = () => { curCue = i; if (play.on) enterCue(i); else { const s = stateAt(i); lights().forEach((l, j) => s[j] && applyState(l.address, s[j], true)); renderCuesCur(); } };
+    el.onclick = e => { if (e.target.closest('.edit')) return; jump(); };
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(); } };
   });
-  const pick = $('pickColor');
-  box.querySelector('.cur').onclick = () => pick.click();
-  pick.oninput = manual(() => {
-    const v = pick.value, R = parseInt(v.slice(1, 3), 16), Gc = parseInt(v.slice(3, 5), 16), B = parseInt(v.slice(5, 7), 16);
-    const c = G.rgbwToHsi(R / 2.55, Gc / 2.55, B / 2.55, 0);
-    sliders.hue.set(c.hue, false); sliders.sat.set(c.sat, false); save(); applyHsi();
-  });
+  box.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openCue(+b.dataset.edit));
+  $('addCue').onclick = addCue;
+  renderCuesCur(); renderPlayer();
+}
+function renderCuesCur() {
+  const cur = play.on ? play.idx : curCue;
+  document.querySelectorAll('.cue').forEach(el => el.classList.toggle('cur', +el.dataset.i === cur));
+}
+function addCue() {
+  const p = prog();
+  const prev = p.cues[p.cues.length - 1];
+  const s = prev ? stateAt(p.cues.length - 1).map(x => x ? { ...x } : null) : lights().map(() => ({ m: 'cct', k: 5600, gm: 0, i: 70 }));
+  while (s.length < lights().length) s.push({ m: 'cct', k: 5600, gm: 0, i: 70 });
+  p.cues.push({ adv: prev ? prev.adv : 'auto', dur: prev ? prev.dur : 2, fade: 0, s });
+  saveAll(); renderCues(); openCue(p.cues.length - 1);
 }
 
-// ---------------------------------------------------------------- RGB
-['r', 'g', 'b', 'w'].forEach(k => makeSlider(document.querySelector(`[data-key=${k}]`), manual(applyRgb)));
-
-// ---------------------------------------------------------------- 系統光效
-// ML100R 在 GodoxLight.db 的 Fixture 表（008F）登記的光效代碼，順序和 App 一樣
+// ======================================================================= 步驟編輯
 const FX = [
-  [6, '閃光燈', '<path d="M5 9h3l1.5-2h5L16 9h3v10H5z"/><circle cx="12" cy="14" r="3"/><path d="M12 3v2M7 4l1 1.5M17 4l-1 1.5"/>'],
+  [6, '閃光燈', '<path d="M5 9h3l1.5-2h5L16 9h3v10H5z"/><circle cx="12" cy="14" r="3"/>'],
   [7, '雷閃電', '<path d="M7 16a4 4 0 010-8 5 5 0 019.6 1.5A3.3 3.3 0 0117 16"/><path d="M12.5 11l-2 4h3l-2 4"/>'],
-  [8, '多雲', '<path d="M6.5 18a4 4 0 010-8 5.5 5.5 0 0110.5 1.6A3.2 3.2 0 0117 18z"/><path d="M15 6.5a3 3 0 014.5 3.5M18 3.5v1M21.5 6.5h-1"/>'],
-  [9, '壞燈泡', '<path d="M9 17h6M10 20h4M12 3a6 6 0 00-3.5 10.9V17h7v-3.1A6 6 0 0012 3z"/><path d="M12 7v4M12 13v.5"/>'],
-  [10, '電視機', '<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M8 4l4 4 4-4M17 12v.5M17 15v.5"/>'],
+  [8, '多雲', '<path d="M6.5 18a4 4 0 010-8 5.5 5.5 0 0110.5 1.6A3.2 3.2 0 0117 18z"/>'],
+  [9, '壞燈泡', '<path d="M9 17h6M10 20h4M12 3a6 6 0 00-3.5 10.9V17h7v-3.1A6 6 0 0012 3z"/><path d="M12 7v4"/>'],
+  [10, '電視機', '<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M8 4l4 4 4-4"/>'],
   [11, '蠟燭', '<rect x="9" y="11" width="6" height="10" rx="1"/><path d="M12 3c-2 2.5-2 4.5 0 6 2-1.5 2-3.5 0-6z"/>'],
-  [12, '火', '<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2.5 1.5-3.5 2-5 1 1.5 1.5 2 2 2 .5-2-1-4 1-7z"/><path d="M6 21l3-3M18 21l-3-3M12 21v-2"/>'],
+  [12, '火', '<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2.5 1.5-3.5 2-5 1 1.5 1.5 2 2 2 .5-2-1-4 1-7z"/>'],
   [13, '煙花', '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M5.6 18.4l3.5-3.5M14.9 9.1l3.5-3.5"/>'],
   [14, '爆炸', '<path d="M12 3l1.8 4.5L18.5 5l-1.7 4.7L21 12l-4.2 2.3 1.7 4.7-4.7-2.5L12 21l-1.8-4.5L5.5 19l1.7-4.7L3 12l4.2-2.3L5.5 5l4.7 2.5z"/>'],
   [15, '焊接', '<path d="M11 13l9-9M6 13h3M12 18v3M7 17l-2 2M7 9L5 7M12 10V7"/>'],
-  [16, '警車', '<path d="M4 17v-4l2-4h12l2 4v4zM10 6h4"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M4 17v2h3v-2M17 17v2h3v-2M8 3.5l1 1.5M16 3.5l-1 1.5"/>'],
+  [16, '警車', '<path d="M4 17v-4l2-4h12l2 4v4zM10 6h4"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/>'],
   [17, 'SOS', '<text x="12" y="16.5" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">SOS</text>'],
   [4, '彩光循環', '<path d="M19 12a7 7 0 01-12 5M5 12a7 7 0 0112-5"/><path d="M17 3v4h-4M7 21v-4h4"/>'],
-  [5, '派對', '<circle cx="12" cy="13" r="5.5"/><path d="M12 3v4.5M3 13h3M18 13h3M5.5 6.5l2 2M18.5 6.5l-2 2M12 18.5V21"/><path d="M7 11h10M7 15h10M10 7.8v10.4M14 7.8v10.4" stroke-width=".9"/>'],
+  [5, '派對', '<circle cx="12" cy="13" r="5.5"/><path d="M12 3v4.5M3 13h3M18 13h3M12 18.5V21"/>'],
 ];
-const fxBtn = ([s, n, ic]) => `<button data-s="${s}" aria-pressed="${S.fx === s}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${ic}</svg></span>${n}</button>`;
-function renderFx() {
-  // 第一排 3 個（目前選的放第一個）＋「更多」
-  const cur = FX.find(f => f[0] === S.fx) || FX[0];
-  const row = [cur, ...FX.filter(f => f !== cur)].slice(0, 3);
-  $('fxGrid').innerHTML = row.map(fxBtn).join('') +
-    `<button id="fxMore"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg></span>全部</button>`;
-  $('fxAll').innerHTML = FX.map(fxBtn).join('');
-  document.querySelectorAll('#fxGrid [data-s], #fxAll [data-s]').forEach(b => b.onclick = manual(() => {
-    S.fx = +b.dataset.s; save(); fxOn = true; closeSheet('fxSheet'); renderFx(); applyFx();
-  }));
-  $('fxMore').onclick = () => openSheet('fxSheet');
-  const p = $('fxPlay'); p.className = fxOn ? 'on' : ''; p.setAttribute('aria-pressed', fxOn); p.textContent = fxOn ? '■ 停止' : '▶ 播放';
+const DEF = { cct: { m: 'cct', k: 5600, gm: 0, i: 70 }, hsi: { m: 'hsi', h: 0, s: 100, i: 70 }, fx: { m: 'fx', fx: 6, sp: 50, i: 70 }, off: { m: 'off' } };
+const SWATCH = [[0, 100], [28, 100], [55, 100], [110, 100], [180, 100], [230, 100], [280, 100], [320, 100]];
+let ec = -1, el = 0;   // 編輯中的步驟、燈
+function openCue(i) {
+  stop(); delete prog().sample; ec = i; curCue = i; el = Math.min(el, Math.max(0, lights().length - 1));
+  const cue = prog().cues[i];
+  while (cue.s.length < lights().length) cue.s.push(null);
+  $('cueTitle').textContent = `第 ${i + 1} 步`;
+  renderTiming(); renderLtabs(); renderLightEditor();
+  openSheet('cueSheet');
+  if (opts.preview) { const s = stateAt(i); lights().forEach((l, j) => s[j] && applyState(l.address, s[j], true)); }
 }
-$('fxPlay').onclick = manual(() => {
-  fxOn = !fxOn; renderFx();
-  if (fxOn) applyFx(); else applyHsiOrCct();
-});
-function applyHsiOrCct() { want(G.godoxCct(S.bright, S.kelvin, S.gm)); }   // 停止光效 → 回到一般色溫
-makeSlider(document.querySelector('[data-key=speed]'), manual(applyFx));
-
-// ---------------------------------------------------------------- 亮度（所有模式共用）
-makeSlider(document.querySelector('[data-key=bright]'), () => {
-  if (!power && S.tab !== 'music') { power = true; renderPower(); sendFrame(G.godoxPower(true)); }
-  mapper.maxBright = S.bright / 100;
-  if (S.tab !== 'music') APPLY[S.tab]();
-});
-
-// ---------------------------------------------------------------- 音樂
-const mapper = new G.ColorMapper();
-mapper.maxBright = S.bright / 100;
-let detector = null, audioCtx = null, rafId = 0, stream = null, pending = null, musicTimer = 0;
-const sensValue = () => 2.5 - (S.sens - 1) / 99 * 1.4;   // 1~100 → 2.5~1.1（越大越敏感）
-function setMode(m) {
-  mapper.mode = m; S.mode = m; save();
-  $('modeBeat').setAttribute('aria-pressed', m === 'beat');
-  $('modeSpec').setAttribute('aria-pressed', m === 'spectrum');
+function onCueSheetClosed() { if (ec >= 0) { ec = -1; saveAll(); renderCues(); } }
+$('cueDone').onclick = () => closeSheet('cueSheet');
+const cue = () => prog().cues[ec];
+let durS, fadeS;
+function renderTiming() {
+  document.querySelectorAll('#advSeg button').forEach(b => { b.setAttribute('aria-pressed', cue().adv === b.dataset.v); b.onclick = () => { cue().adv = b.dataset.v; renderTiming(); }; });
+  const auto = cue().adv !== 'manual';
+  $('durSl').style.display = auto ? '' : 'none';
+  durS = slider($('durSl'), { label: '停留', min: 0.1, max: 30, step: 0.1, fmt: v => v + ' 秒', get: () => cue().dur, set: v => cue().dur = v });
+  fadeS = slider($('fadeSl'), { label: '漸變', min: 0, max: 10, step: 0.1, fmt: v => v ? v + ' 秒' : '直接切', get: () => cue().fade || 0, set: v => cue().fade = v });
 }
-$('modeBeat').onclick = () => setMode('beat');
-$('modeSpec').onclick = () => setMode('spectrum');
-setMode(S.mode);
-makeSlider(document.querySelector('[data-key=sens]'), () => { if (detector) detector.sensitivity = sensValue(); });
-makeSlider(document.querySelector('[data-key=rate]'), () => restartMusicTimer());
-function restartMusicTimer() { clearInterval(musicTimer); if (audioCtx) musicTimer = setInterval(musicFlush, 1000 / S.rate); }
-function musicFlush() {
-  if (!pending || !power) return;
-  want(G.godoxHsi(Math.round(pending.bright * 100), Math.round(pending.hue / 3) * 3 % 360, Math.round(pending.sat * 100)));
+function renderLtabs() {
+  const ls = lights().length ? lights() : [{ name: 'A 燈', address: -1 }];
+  $('ltabs').innerHTML = ls.map((l, j) => `<button class="ltab" role="tab" aria-selected="${j === el}" data-j="${j}"><i style="background:${stateCss(cue().s[j])}"></i>${LETTERS[j]} ${esc(l.address >= 0 ? lightLabel(l) : '')}</button>`).join('');
+  $('ltabs').querySelectorAll('.ltab').forEach(b => b.onclick = () => { el = +b.dataset.j; renderLtabs(); renderLightEditor(); });
 }
-function paint(c, beat) {
-  const l = 8 + c.bright * 45;
-  $('glow').style.background = `radial-gradient(circle at 50% 60%, hsl(${c.hue} 100% ${l}%), hsl(${c.hue} 100% ${l * 0.35}%) 70%, #000)`;
-  $('lampInfo').textContent = `H ${Math.round(c.hue)}°  I ${Math.round(c.bright * 100)}%`;
-  setPreview(`hsl(${c.hue} 100% ${Math.max(20, l)}%)`);
-  if (beat) { const d = $('beatDot'); d.style.opacity = 1; setTimeout(() => d.style.opacity = 0, 90); }
+function cur() { return cue().s[el]; }
+function changed(immediate) {
+  const j = el, st = cur();
+  const tab = $('ltabs').querySelector(`[data-j="${j}"] i`); if (tab) tab.style.background = stateCss(st);
+  if (opts.preview && lights()[j]) applyState(lights()[j].address, st || stateAt(ec)[j], immediate);
 }
-function stopMusic() {
-  if (!audioCtx) return;
-  cancelAnimationFrame(rafId); clearInterval(musicTimer); stream.getTracks().forEach(t => t.stop()); audioCtx.close();
-  audioCtx = null; pending = null;
-  $('micBtn').textContent = '開始聽音樂'; $('micBtn').classList.remove('stop'); setText($('micStatus'), '');
-}
-$('micBtn').onclick = async () => {
-  const st = $('micStatus');
-  if (audioCtx) return stopMusic();
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const an = audioCtx.createAnalyser();
-    an.fftSize = 1024; an.smoothingTimeConstant = 0;
-    audioCtx.createMediaStreamSource(stream).connect(an);
-    detector = new G.BeatDetector(audioCtx.sampleRate, an.fftSize);
-    detector.sensitivity = sensValue();
-    const db = new Float32Array(an.frequencyBinCount), mag = new Float32Array(an.frequencyBinCount);
-    const loop = () => {
-      an.getFloatFrequencyData(db);
-      for (let i = 0; i < db.length; i++) mag[i] = Number.isFinite(db[i]) ? Math.pow(10, db[i] / 20) : 0;
-      const f = detector.process(mag, audioCtx.currentTime);
-      const c = mapper.update(f);
-      pending = c; paint(c, f.beat);
-      rafId = requestAnimationFrame(loop);
+function renderLightEditor() {
+  const st = cur(), m = st ? st.m : 'keep';
+  document.querySelectorAll('#modeSeg button').forEach(b => {
+    b.setAttribute('aria-pressed', b.dataset.m === m);
+    b.onclick = () => {
+      const nm = b.dataset.m;
+      if (nm === 'keep') cue().s[el] = null;
+      else if (!st || st.m !== nm) { const i = st && st.i != null ? st.i : 70; cue().s[el] = { ...DEF[nm], ...(nm !== 'off' ? { i } : {}) }; }
+      renderLightEditor(); changed(true);
     };
-    loop(); restartMusicTimer();
-    if (link.ready && !power) { power = true; renderPower(); sendFrame(G.godoxPower(true)); }
-    $('micBtn').textContent = '停止'; $('micBtn').classList.add('stop');
-    setText(st, link.ready ? '正在聽，燈會跟著變色' : '正在聽（還沒連線燈，只顯示預覽）', 'ok');
-  } catch (e) {
-    audioCtx = null;
-    setText(st, '無法使用麥克風：' + e.message, 'bad');
+  });
+  const box = $('lightEditor'); box.innerHTML = '';
+  const add = () => { const d = document.createElement('div'); box.appendChild(d); return d; };
+  if (m === 'keep') { box.innerHTML = `<div class="offmsg">這盞燈在這一步維持上一步的樣子。</div>`; return; }
+  if (m === 'off') { box.innerHTML = `<div class="offmsg">這盞燈在這一步關掉。</div>`; return; }
+  if (m === 'cct') {
+    slider(add(), { label: '色溫', min: 1800, max: 10000, step: 100, unit: 'K', track: 'linear-gradient(90deg,#f5c48f,#fbe2c5 25%,#fff 45%,#e9eefc 65%,#a9b9fb)', get: () => st.k, set: v => { st.k = v; chips(); changed(); } });
+    const c = add(); c.className = 'chips';
+    const chips = () => { c.innerHTML = [3200, 4300, 5600, 6500, 10000].map(k => `<button class="chip" aria-pressed="${st.k === k}" data-k="${k}">${k}K</button>`).join(''); c.querySelectorAll('.chip').forEach(b => b.onclick = () => { st.k = +b.dataset.k; renderLightEditor(); changed(true); }); };
+    chips();
+    slider(add(), { label: 'GM', min: -100, max: 100, step: 1, track: 'linear-gradient(90deg,#df97da,#fbeaf8 50%,#eaf8ea 52%,#9be08e)', get: () => st.gm || 0, set: v => { st.gm = v; changed(); } });
   }
+  if (m === 'hsi') {
+    const hs = slider(add(), { label: '色相', min: 0, max: 360, step: 1, unit: '°', track: 'linear-gradient(90deg,#e33,#ee3,#3e3,#3ee,#33e,#e3e,#e33)', get: () => st.h, set: v => { st.h = v; changed(); } });
+    const sw = add(); sw.className = 'sws';
+    sw.innerHTML = SWATCH.map(([h, s]) => { const [r, g, b] = hsv(h, s / 100, 1); return `<button class="sw" data-h="${h}" style="background:rgb(${r},${g},${b})" aria-label="色相 ${h}°"></button>`; }).join('');
+    const ss = slider(add(), { label: '飽和度', min: 0, max: 100, step: 1, unit: '%', get: () => st.s, set: v => { st.s = v; changed(); } });
+    sw.querySelectorAll('.sw').forEach(b => b.onclick = () => { st.h = +b.dataset.h; st.s = 100; hs.refresh(); ss.refresh(); changed(true); });
+  }
+  if (m === 'fx') {
+    const g = add(); g.className = 'fx';
+    g.innerHTML = FX.map(([s, n, ic]) => `<button data-s="${s}" aria-pressed="${st.fx === s}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${ic}</svg></span>${n}</button>`).join('');
+    g.querySelectorAll('button').forEach(b => b.onclick = () => { st.fx = +b.dataset.s; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); changed(true); });
+    slider(add(), { label: '速度', min: 0, max: 100, step: 1, get: () => st.sp, set: v => { st.sp = v; changed(); } });
+    const n = add(); n.className = 'note'; n.textContent = '光效指令照社群資料推算，ML100R 還沒實測';
+  }
+  slider(add(), { label: '亮度', min: 0, max: 100, step: 1, unit: '%', get: () => st.i, set: v => { st.i = v; changed(); } });
+}
+$('copyAll').onclick = () => {
+  const st = cur();
+  cue().s = cue().s.map(() => st ? { ...st } : null);
+  while (cue().s.length < lights().length) cue().s.push(st ? { ...st } : null);
+  renderLtabs(); toast('已套用到這一步的全部燈');
+  if (opts.preview) { const s = stateAt(ec); lights().forEach((l, j) => s[j] && applyState(l.address, s[j], true)); }
+};
+function moveCue(d) {
+  const c = prog().cues, j = ec + d; if (j < 0 || j >= c.length) return;
+  [c[ec], c[j]] = [c[j], c[ec]]; ec = j; curCue = j; $('cueTitle').textContent = `第 ${j + 1} 步`; saveAll(); renderCues(); toast(`移到第 ${j + 1} 步`);
+}
+$('cueUp').onclick = () => moveCue(-1);
+$('cueDown').onclick = () => moveCue(1);
+$('cueDup').onclick = () => { const c = prog().cues; c.splice(ec + 1, 0, JSON.parse(JSON.stringify(c[ec]))); saveAll(); renderCues(); openCue(ec + 1); toast('已複製成下一步'); };
+$('cueDel').onclick = () => {
+  if (!confirm(`刪除第 ${ec + 1} 步？`)) return;
+  prog().cues.splice(ec, 1); ec = -1; curCue = -1; saveAll(); closeSheet('cueSheet'); renderCues();
 };
 
-// ---------------------------------------------------------------- 啟動
-showCfg(); renderDevices(); renderPower(); renderSwatches(); drawWheelDot(); renderFx();
-selectTab(TABS.includes(S.tab) ? S.tab : 'music');
+// ======================================================================= 程式管理
+$('progBtn').onclick = () => { renderProgMenu(); openSheet('progSheet'); };
+function renderProgMenu() {
+  $('progMenu').innerHTML = programs.map(p => `<button role="menuitemradio" aria-checked="${p.id === curId}" data-id="${p.id}">${esc(p.name)}<small>${p.cues.length} 步</small></button>`).join('');
+  $('progMenu').querySelectorAll('button').forEach(b => b.onclick = () => { stop(); curId = b.dataset.id; curCue = -1; saveAll(); renderCues(); closeSheet('progSheet'); });
+  $('progRename').value = prog().name;
+}
+$('newProg').onclick = () => { stop(); const p = { id: uid(), name: `燈控程式 ${programs.length + 1}`, cues: [] }; programs.push(p); curId = p.id; saveAll(); renderCues(); closeSheet('progSheet'); addCue(); };
+$('renameProg').onclick = () => { const v = $('progRename').value.trim(); if (!v) return; prog().name = v; saveAll(); renderCues(); renderProgMenu(); toast('已改名'); };
+$('dupProg').onclick = () => { const p = JSON.parse(JSON.stringify(prog())); p.id = uid(); delete p.sample; p.name += '（副本）'; programs.push(p); curId = p.id; saveAll(); renderCues(); renderProgMenu(); toast('已複製'); };
+$('delProg').onclick = () => {
+  if (!confirm(`刪除「${prog().name}」？`)) return;
+  stop(); programs = programs.filter(p => p.id !== curId);
+  if (!programs.length) programs.push(sampleProgram());
+  curId = programs[0].id; saveAll(); renderCues(); renderProgMenu();
+};
+
+// ======================================================================= 分享／匯入程式
+const EXPORT_TAG = 'godox-light-program';
+function exportText() { const p = prog(); return JSON.stringify({ format: EXPORT_TAG, version: 1, name: p.name, cues: p.cues }, null, 1); }
+$('shareBtn').onclick = () => openSheet('shareSheet');
+$('exportFile').onclick = () => {
+  const blob = new Blob([exportText()], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = prog().name.replace(/[^\p{L}\p{N} _.-]/gu, '') + '.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('exportCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(exportText()); toast('已複製，貼到 LINE 之類的地方傳給對方'); }
+  catch { $('importText').value = exportText(); document.querySelector('#shareSheet details').open = true; toast('無法自動複製，請手動全選下面的文字'); }
+};
+function validState(s) {
+  if (s == null) return null;
+  const n = (v, a, b, d) => Number.isFinite(+v) ? clamp(+v, a, b) : d;
+  if (s.m === 'off') return { m: 'off' };
+  if (s.m === 'cct') return { m: 'cct', k: Math.round(n(s.k, 1800, 10000, 5600) / 100) * 100, gm: n(s.gm, -100, 100, 0), i: n(s.i, 0, 100, 70) };
+  if (s.m === 'hsi') return { m: 'hsi', h: n(s.h, 0, 360, 0), s: n(s.s, 0, 100, 100), i: n(s.i, 0, 100, 70) };
+  if (s.m === 'fx') return { m: 'fx', fx: n(s.fx, 0, 255, 6), sp: n(s.sp, 0, 100, 50), i: n(s.i, 0, 100, 70) };
+  return null;
+}
+function importProgram(text) {
+  try {
+    const d = JSON.parse(text);
+    if (!d || d.format !== EXPORT_TAG || !Array.isArray(d.cues)) throw new Error('這不是燈控程式的檔案');
+    const cues = d.cues.slice(0, 500).map(c => ({
+      adv: c.adv === 'manual' ? 'manual' : 'auto', dur: clamp(+c.dur || 1, 0.1, 30), fade: clamp(+c.fade || 0, 0, 10),
+      s: (Array.isArray(c.s) ? c.s : []).slice(0, 26).map(validState),
+    }));
+    stop();
+    const p = { id: uid(), name: String(d.name || '匯入的程式').slice(0, 30), cues };
+    programs.push(p); curId = p.id; saveAll(); renderCues(); closeSheet('shareSheet');
+    const need = Math.max(0, ...cues.map(c => c.s.length));
+    toast(need > lights().length && cfg ? `已匯入。這個程式用到 ${need} 盞燈，你目前有 ${lights().length} 盞` : '已匯入「' + p.name + '」');
+  } catch (e) { toast('匯入失敗：' + e.message); }
+}
+$('importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) importProgram(await f.text()); e.target.value = ''; });
+$('importTextBtn').onclick = () => importProgram($('importText').value);
+
+// ======================================================================= 總亮度
+slider($('masterBox'), { label: '總亮度', min: 0, max: 100, step: 1, unit: '%', get: () => opts.master, set: v => {
+  opts.master = v; store.set('godox.opts', opts);
+  lights().forEach(l => { const st = shown.get(l.address); if (st && st.m !== 'off') applyState(l.address, st); });
+} });
+
+// ======================================================================= 啟動
+function renderAll() { renderDevices(); renderLink(); renderCues(); }
+showCfg(); renderOpts(); renderAll();
 if (!cfg) setTimeout(() => openSheet('setupSheet'), 400);
 }
 </script>
