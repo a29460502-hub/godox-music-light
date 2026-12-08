@@ -11,6 +11,11 @@ eq('k2 nid', k2.nid, 0x7f); eq('k2 enc', x(k2.enc), '9f589181a0f50de73c8070c7a6d
 eq('k3', x(G.k3(h('f7a2a44f8e8a8029064f173ddc1e2b00'))), 'ff046958233db014');
 eq('k4', G.k4(h('3216d1509884b533248541792b877f98')), 0x38);
 eq('power off', x(G.godoxPower(false)), 'fe01ffffffffff48');
+eq('cct 80% 3700K（對照原專案）', x(G.godoxCct(80, 3700)).slice(0, 12), 'f05025320000');
+eq('cct 10000K', x(G.godoxCct(61, 10000)).slice(0, 12), 'f03d64320000');
+eq('effect（對照原專案）', x(G.godoxEffect(6, 61, 50)), 'f33d0632ffffff11');
+eq('rgb 紅', JSON.stringify(G.rgbwToHsi(100, 0, 0, 0)), '{"hue":0,"sat":100,"level":1}');
+eq('rgb 藍+白', JSON.stringify(G.rgbwToHsi(0, 0, 50, 50)), '{"hue":240,"sat":50,"level":0.5}');
 eq('hsi', x(G.godoxHsi(100, 240, 100)), 'f164f000640000fb');
 const K = G.makeKeys('7dd7364cd842ad18c17c2b820c84c3d6', '63964771734fbd76e3b40519d1d94a48');
 const acc = [...G.VENDOR_OPCODE, ...G.godoxHsi(80, 200, 100)];

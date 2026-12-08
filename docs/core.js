@@ -164,6 +164,29 @@
     const h = clamp(hue, 0, 360);
     return godoxFrame(0xf1, [clamp(bright, 0, 100), h & 0xff, h >> 8, clamp(sat, 0, 100), 0], 0);
   }
+  /** 色溫（0xF0）：kelvin 以 100K 為單位；gm 為 -100~100，送出時換成 0~100（50 = 不偏色） */
+  function godoxCct(bright, kelvin, gm = 0) {
+    return godoxFrame(0xf0, [clamp(bright, 0, 100), clamp(kelvin / 100, 0, 255), clamp(50 + gm / 2, 0, 100), 0, 0], 0);
+  }
+  /** 燈內建光效（0xF3）：亮度、光效代碼、速度 */
+  const godoxEffect = (symbol, bright, speed = 0) =>
+    godoxFrame(0xf3, [clamp(bright, 0, 100), clamp(symbol, 0, 255), clamp(speed, 0, 255)]);
+  /** RGBW（各 0~100）換成 HSI：色相、飽和度、亮度倍率（0~1）。白色越多飽和度越低 */
+  function rgbwToHsi(r, g, b, w = 0) {
+    const R = r / 100, Gc = g / 100, B = b / 100, W = w / 100;
+    const max = Math.max(R, Gc, B), min = Math.min(R, Gc, B), d = max - min;
+    let h = 0;
+    if (d > 1e-6) {
+      if (max === R) h = ((Gc - B) / d) % 6;
+      else if (max === Gc) h = (B - R) / d + 2;
+      else h = (R - Gc) / d + 4;
+      h = (h * 60 + 360) % 360;
+    }
+    const chroma = d, white = min + W;
+    const sat = chroma + white > 0 ? chroma / (chroma + white) : 0;
+    const level = Math.min(1, Math.max(max, W));
+    return { hue: Math.round(h), sat: Math.round(sat * 100), level };
+  }
 
   // ---------------------------------------------------------------- Mesh 封包
   const pecb = (k, iv, rnd) => aesEncrypt(k.priv, [0, 0, 0, 0, 0, ...be(iv, 4), ...rnd.slice(0, 7)]);
@@ -274,7 +297,7 @@
 
   root.GodoxCore = {
     aesEncrypt, cmac, ccmEncrypt, ccmDecrypt, k2, k3, k4, makeKeys, hex, fromHex, be,
-    VENDOR_OPCODE, godoxPower, godoxHsi, networkPdu, upperTransport, proxySegments,
+    VENDOR_OPCODE, godoxPower, godoxHsi, godoxCct, godoxEffect, rgbwToHsi, networkPdu, upperTransport, proxySegments,
     parseBeacon, isFilterStatus, parseMeshJson, BeatDetector, ColorMapper,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
