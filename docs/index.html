@@ -435,6 +435,7 @@ input[type=range]:disabled{opacity:.3}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="core.js"></script>
+<script src="ble-native.js"></script>
 <script>
 {
 const G = window.GodoxCore;
@@ -1202,6 +1203,8 @@ async function startAt(t, countdown, isTake, keepTake) {
   headT = t; applyList(stateAtT(t));
   if (hasAudio()) try { audio.currentTime = t; } catch {}
   if (countdown) {
+    // iPhone 瀏覽器只允許「按下的當下」開始播放；倒數前先靜音解鎖一次，3 秒後才放得出聲音
+    if (hasAudio()) { try { audio.muted = true; await audio.play(); audio.pause(); audio.currentTime = t; } catch {} audio.muted = false; }
     play.counting = true; renderTransport();
     const c = $('count'); c.classList.add('on');
     for (const n of ['3', '2', '1']) { c.textContent = n; beep(n === '1' ? 880 : 660); await sleep(1000); if (!play.counting) { c.classList.remove('on'); renderTransport(); return; } }
@@ -1341,7 +1344,12 @@ $('meshTextBtn').onclick = () => useMesh($('meshText').value);
 const TAG = 'godox-light-song';
 function exportText() { const s = song(); return JSON.stringify({ format: TAG, version: 4, name: s.name, audioName: s.audioName, bpm: s.bpm, offset: s.offset, duration: s.duration, peaks: s.peaks, cues: s.cues.map(c => ({ t: c.t, fade: c.fade, label: c.label, s: c.s })), scenes: looks, plot: lights().map(l => pos[l.address] || null) }); }
 $('shareBtn').onclick = () => openSheet('shareSheet');
-$('exportFile').onclick = () => { const blob = new Blob([exportText()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = song().name.replace(/[^\p{L}\p{N} _.-]/gu, '') + '_燈控.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+$('exportFile').onclick = async () => {
+  const fname = song().name.replace(/[^\p{L}\p{N} _.-]/gu, '') + '_燈控.json';
+  // App 裡（或支援分享檔案的瀏覽器）用系統分享，可以存到「檔案」或傳 LINE
+  try { const f = new File([exportText()], fname, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: song().name }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (window.__nativeApp) { $('exportCopy').click(); return; }
+  const blob = new Blob([exportText()], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = song().name.replace(/[^\p{L}\p{N} _.-]/gu, '') + '_燈控.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 $('exportCopy').onclick = async () => { try { await navigator.clipboard.writeText(exportText()); toast('已複製，可以貼到 LINE 傳給對方'); } catch { $('importText').value = exportText(); document.querySelector('#shareSheet details').open = true; toast('無法自動複製，請手動全選下面的文字'); } };
 function vs(s) {
   if (s == null) return null;

@@ -1,0 +1,18 @@
+{
+  "appId": "io.github.a29460502hub.lightcue",
+  "appName": "燈控 Cue",
+  "webDir": "www",
+  "backgroundColor": "#0e0e10",
+  "android": { "backgroundColor": "#0e0e10" },
+  "ios": { "backgroundColor": "#0e0e10", "contentInset": "never" },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "搜尋燈具中…",
+        "cancel": "取消",
+        "availableDevices": "附近的燈（選任何一盞）",
+        "noDeviceFound": "找不到燈，請確認燈有開、Godox App 已關閉"
+      }
+    }
+  }
+}
