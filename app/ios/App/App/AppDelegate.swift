@@ -11,6 +11,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
 
+    // iPhone（最短邊 < 600pt）只能直向；iPad 和之後的摺疊 iPhone 打開時可以直向、橫向
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        let b = window?.windowScene?.screen.bounds ?? UIScreen.main.bounds
+        return min(b.width, b.height) >= 600 ? .all : .portrait
+    }
+
     func applicationWillResignActive(_ application: UIApplication) {
         // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
         // Use this method to pause ongoing tasks, disable timers, and invalidate graphics rendering callbacks. Games should use this method to pause the game.

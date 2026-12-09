@@ -263,11 +263,12 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
 .toast.show{opacity:1}.toast.act{pointer-events:auto}
 .toast button{color:var(--acc);font-weight:800;min-height:32px}
 
-/* ===================== 版面：手機直／橫、平板直／橫 =====================
-   窄直式（手機直拿）：底部分頁、單欄、抽屜從下方出來（上面的預設樣式）
-   側邊分頁（平板任何方向、手機橫拿）：分頁移到左側，抽屜從右側滑出 */
+/* ===================== 版面：手機只用直向；平板、摺疊機打開可直可橫 =====================
+   手機直拿（寬 < 600）：底部分頁、單欄、抽屜從下方出來（上面的預設樣式）
+   平板、摺疊機打開（寬 ≥ 600，任何方向）：分頁移到左側，抽屜從右側滑出
+   手機橫拿：App 版鎖直向；網頁版蓋上「請轉成直的」提示 */
 .app{max-width:640px}
-@media (min-width:768px), (orientation:landscape) and (max-height:540px){
+@media (min-width:600px) and (min-height:541px){
   :root{--railw:calc(env(safe-area-inset-left) + 88px)}
   body{padding-left:var(--railw)}
   .app,body.rec .app{max-width:1180px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
@@ -297,8 +298,8 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
   .wave{height:150px}
   .noaudio{height:150px}
 }
-/* 寬螢幕橫放（平板橫拿、手機橫拿）：歌曲頁兩欄、燈位圖和燈卡片並排、拍攝模式兩欄 */
-@media (orientation:landscape) and (min-width:900px), (orientation:landscape) and (max-height:540px){
+/* 寬螢幕橫放（平板、摺疊機打開後橫拿，寬 ≥ 800）：歌曲頁兩欄、燈位圖和燈卡片並排、拍攝模式兩欄 */
+@media (orientation:landscape) and (min-width:800px) and (min-height:541px){
   #p-song:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
   .songL{position:sticky;top:calc(env(safe-area-inset-top) + 58px);max-height:calc(100dvh - 72px);overflow:auto;scrollbar-width:none}
   .songR{min-height:200px}
@@ -313,40 +314,18 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
   .shR .big{min-height:170px;font-size:30px}
   .shR .showbtns button{min-height:72px}
 }
-/* 手機橫拿：高度很矮，壓縮垂直空間 */
+/* 手機橫拿（網頁版才會遇到）：請轉回直向 */
+.rotate{display:none}
 @media (orientation:landscape) and (max-height:540px){
-  :root{--railw:calc(env(safe-area-inset-left) + 76px)}
-  .top{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px}
-  .top h1{font-size:19px}
-  .nav{padding-top:calc(env(safe-area-inset-top) + 50px)}
-  .nav button{height:62px;margin:0 6px;font-size:11px}
-  .banner{padding:8px 12px;margin-bottom:8px}
-  .banner small{display:none}
-  .wave,.noaudio{height:84px}
-  .card{padding:10px 12px}
-  .trans{margin-top:6px}
-  .tb,.pv,.recb{height:46px}
-  .tc b{font-size:20px}
-  .showbtn{min-height:46px;font-size:15px}
-  .lstrip{height:64px}
-  .shoot{padding-top:calc(env(safe-area-inset-top) + 6px)}
-  .now{padding:10px 14px}
-  .now .lab{font-size:28px}
-  .next{padding:8px 14px}
-  .next .cd{font-size:28px}
-  .shR .big{min-height:120px}
-  .shR .showbtns button{min-height:54px}
-  .recs button .lstrip{height:30px}
-  .recbar{padding-top:6px}
-  .recbar .cap{padding-bottom:4px}
-  .count{font-size:120px}
-  .songL{top:calc(env(safe-area-inset-top) + 46px);max-height:calc(100dvh - 54px)}
-  body.rec .songL{max-height:calc(100dvh - 160px)}
-  body.rec .showbtn,body.rec #songBtn svg{display:none}
-  body.rec .wave{height:64px}
+  .rotate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+  .rotate svg{width:56px;height:56px;color:var(--acc);animation:turn 2.4s ease-in-out infinite}
+  .rotate b{font-size:20px}
+  .rotate span{color:var(--dim);font-size:14px;max-width:380px}
+  body{overflow:hidden}
 }
+@keyframes turn{0%,30%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
 /* 平板直拿：單欄但更寬，換燈點和波形加大 */
-@media (min-width:768px) and (orientation:portrait){
+@media (min-width:600px) and (orientation:portrait) and (min-height:541px){
   .wave,.noaudio{height:180px}
   .now .lab{font-size:44px}
   .big{min-height:110px;font-size:30px}
@@ -591,6 +570,7 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
 </div>
 <div class="sheet-bg" data-close="nameSheet"></div>
 
+<div class="rotate" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>請把手機轉成直的</b><span>手機只支援直向畫面；平板和摺疊機打開時可以橫放。</span></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="core.js"></script>
