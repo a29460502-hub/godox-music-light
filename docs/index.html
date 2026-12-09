@@ -244,8 +244,7 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
         <button class="pill danger" id="boBtn" aria-pressed="false">全黑</button>
       </div>
     </div>
-    <div class="actions2">
-      <button id="arrangeBtn">🎨 自動編排燈光變化</button>
+    <div class="actions2" style="grid-template-columns:1fr">
       <button id="openingBtn">💡 開場燈光設定</button>
     </div>
     <div class="cues" id="cues"></div>
@@ -330,27 +329,6 @@ details summary{color:var(--dim);font-size:14px;min-height:36px;cursor:pointer}
   <div class="row-actions" id="lookActions"></div>
 </div>
 <div class="sheet-bg" data-close="lookSheet"></div>
-
-<!-- 自動編排 -->
-<div class="sheet" id="arrangeSheet" role="dialog" aria-label="自動編排燈光變化">
-  <div class="grab"></div>
-  <div class="sheethead"><h2>自動編排燈光變化</h2><button class="btn" id="arrangeGo">產生</button></div>
-  <p>選要跟著音樂變化的燈，依 BPM 自動排好整首，之後再手動調整副歌、killing part。沒選到的燈不會被改。</p>
-  <h2>哪些燈</h2>
-  <div class="roles" id="arrTargets"></div>
-  <h2>配色</h2>
-  <div class="tplrow" id="palList"></div>
-  <h2 style="margin-top:16px">多久換一次</h2>
-  <div class="seg" id="everySeg"><button data-e="1">每拍</button><button data-e="2">2 拍</button><button data-e="4">1 小節</button><button data-e="8">2 小節</button><button data-e="16">4 小節</button></div>
-  <h2>變化方式</h2>
-  <div class="seg" id="styleSeg"><button data-s="same">同色一起換</button><button data-s="alt">兩邊錯開</button><button data-s="chase">輪流亮</button></div>
-  <div id="arrFadeSl"></div>
-  <div id="arrBrightSl"></div>
-  <h2>範圍</h2>
-  <div class="seg" id="rangeSeg"><button data-r="all">整首歌</button><button data-r="from">從目前位置到結尾</button></div>
-  <p id="arrangeInfo"></p>
-</div>
-<div class="sheet-bg" data-close="arrangeSheet"></div>
 
 <!-- 歌曲清單 -->
 <div class="sheet" id="songSheet" role="dialog" aria-label="歌曲">
@@ -1100,7 +1078,7 @@ function renderSong() {
       <div><div class="chipsrow">${c.s.slice(0, nLights()).map((st, j) => `<span class="lchip${st ? '' : ' same'}"><i style="background:${stateCss(st)}"></i>${LETTERS[j]} ${esc(stateText(st))}</span>`).join('')}${c.s.some(Boolean) ? '' : '<span class="lchip">（沒有變化）</span>'}</div>
       ${c.fade ? `<div class="fade">漸變 ${c.fade} 秒</div>` : ''}</div>
       <button class="edit" data-edit="${i}" aria-label="編輯">${EDIT_SVG}</button></div>`;
-  }).join('') + (sg.cues.length <= 1 ? '<div class="empty">播放時在想換燈的地方按「＋加在這裡」，或用「自動編排燈光變化」一次排好整首。</div>' : '');
+  }).join('') + (sg.cues.length <= 1 ? '<div class="empty">播放時在想換燈的地方按「＋加在這裡」，再設定那一刻每盞燈要變成什麼。</div>' : '');
   box.querySelectorAll('.cue').forEach(el => {
     const i = +el.dataset.i; cueEls[i] = el;
     el.onclick = e => { if (!e.target.closest('.edit')) seekTo(song().cues[i].t + 0.001); };
@@ -1272,60 +1250,6 @@ $('tapBtn').addEventListener('pointerdown', () => {
     saveAll(); renderSong(); bpmSlider(); $('tapBtn').textContent = `TAP（${song().bpm}）`;
   } else $('tapBtn').textContent = `TAP（再點 ${4 - taps.length} 下）`;
 });
-
-// ----- 自動編排背景燈
-const PALETTES = [
-  { name: '紅藍', hues: [0, 230] }, { name: '霓虹', hues: [310, 190, 275] }, { name: '橘青', hues: [28, 190] },
-  { name: '彩虹', hues: [0, 40, 120, 190, 240, 290] }, { name: '暖色', hues: [0, 20, 40, 330] }, { name: '冷色', hues: [180, 210, 240, 270] },
-  { name: '粉紫', hues: [320, 290, 260] }, { name: '單色藍・只閃亮度', hues: [230], pulse: true },
-];
-const arr = { pal: 1, every: 4, style: 'alt', fade: 0, bright: 85, range: 'all' };
-let arrTargets = new Set(store.get('godox.arrTargets', []));
-$('arrangeBtn').onclick = () => { arrTargets = new Set([...arrTargets].filter(j => j < nLights())); if (!arrTargets.size) for (let j = 0; j < nLights(); j++) arrTargets.add(j); renderArrange(); openSheet('arrangeSheet'); };
-function renderArrange() {
-  const ls = lights().length ? lights() : Array.from({ length: nLights() }, () => ({ name: '燈', address: -1 }));
-  $('arrTargets').innerHTML = ls.map((l, j) => `<button data-j="${j}" aria-pressed="${arrTargets.has(j)}" style="${arrTargets.has(j) ? 'border-color:var(--acc);color:var(--acc)' : ''}">${LETTERS[j]} ${esc(l.address >= 0 ? label(l) : '')}</button>`).join('') +
-    groupNames().map(g => `<button data-g="${esc(g)}" style="border-style:dashed">只選「${esc(g)}」</button>`).join('');
-  $('arrTargets').querySelectorAll('[data-j]').forEach(b => b.onclick = () => { const j = +b.dataset.j; if (arrTargets.has(j)) arrTargets.delete(j); else arrTargets.add(j); renderArrange(); });
-  $('arrTargets').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { arrTargets = new Set(idxOfGroup(b.dataset.g)); renderArrange(); });
-  $('palList').innerHTML = PALETTES.map((p, i) => `<button class="tplb" data-p="${i}" aria-pressed="${arr.pal === i}"><b>${p.name}</b><div class="strip">${p.hues.map(h => `<i style="background:hsl(${h} 100% 50%)"></i>`).join('')}</div></button>`).join('');
-  $('palList').querySelectorAll('button').forEach(b => b.onclick = () => { arr.pal = +b.dataset.p; renderArrange(); });
-  const seg = (id, key, attr, num) => $(id).querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(arr[key]) === b.dataset[attr]); b.onclick = () => { arr[key] = num ? +b.dataset[attr] : b.dataset[attr]; renderArrange(); }; });
-  seg('everySeg', 'every', 'e', true); seg('styleSeg', 'style', 's'); seg('rangeSeg', 'range', 'r');
-  slider($('arrFadeSl'), { label: '漸變', min: 0, max: 4, step: 0.1, fmt: v => v ? v + ' 秒' : '直接切', get: () => arr.fade, set: v => arr.fade = v });
-  slider($('arrBrightSl'), { label: '出力', min: 10, max: 100, step: 1, unit: '%', get: () => arr.bright, set: v => arr.bright = v });
-  const from = arr.range === 'all' ? 0 : clockNow(), n = Math.max(0, Math.ceil((songLen() - Math.max(from, song().offset || 0)) / (spb() * arr.every)));
-  $('arrangeInfo').textContent = `會產生約 ${n} 個變化（${song().bpm} BPM${song().duration ? '' : '，還沒選音樂檔，先排前 30 秒'}）。選到的燈在這個範圍裡原本的變化會被取代。`;
-}
-$('arrangeGo').onclick = () => {
-  const sg = song(), back = [...arrTargets].sort((a, b) => a - b), pal = PALETTES[arr.pal];
-  if (!back.length) return toast('先選要變化的燈');
-  store.set('godox.arrTargets', back);
-  const from = arr.range === 'all' ? 0 : clockNow(), end = songLen(), step = spb() * arr.every, o = sg.offset || 0;
-  const before = clone(sg.cues);
-  // 範圍內：選到的燈原本的設定拿掉；拿掉後沒有任何燈要變的，整個刪除
-  for (const c of sg.cues.slice(1)) if (c.t >= from - 1e-6) back.forEach(j => { c.s[j] = null; });
-  sg.cues = sg.cues.filter((c, i) => i === 0 || c.s.some(Boolean));
-  let k = 0;
-  const start = o >= from ? o - Math.floor((o - from) / step) * step : o + Math.ceil((from - o) / step) * step;
-  for (let t = start; t < end - 0.05; t += step, k++) {
-    const s = Array(nLights()).fill(null);
-    back.forEach((j, b) => {
-      let h, i = arr.bright;
-      if (pal.pulse) { h = pal.hues[0]; i = k % 2 ? Math.round(arr.bright * 0.25) : arr.bright; }
-      else if (arr.style === 'same') h = pal.hues[k % pal.hues.length];
-      else if (arr.style === 'alt') h = pal.hues[(k + b) % pal.hues.length];
-      else { h = pal.hues[Math.floor(k / back.length) % pal.hues.length]; i = (k % back.length) === b ? arr.bright : Math.round(arr.bright * 0.15); }
-      s[j] = hsi(h, i);
-    });
-    const t3 = +t.toFixed(3);
-    if (t3 < 0.001) { back.forEach(j => sg.cues[0].s[j] = s[j]); continue; }
-    const ex = sg.cues.find(c => Math.abs(c.t - t3) < 0.02 && c !== sg.cues[0]);
-    if (ex) back.forEach(j => ex.s[j] = s[j]); else sg.cues.push({ id: uid(), t: t3, fade: arr.fade, s });
-  }
-  sortCues(); saveAll(); closeSheet('arrangeSheet'); renderSong();
-  toast(`已排好 ${k} 個變化（${back.map(j => LETTERS[j]).join('、')} 燈）`, { label: '復原', run: () => { sg.cues = before; saveAll(); renderSong(); } });
-};
 
 // ----- 歌曲清單
 function renderSongMenu() {
