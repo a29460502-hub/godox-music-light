@@ -227,6 +227,61 @@ input[type=range]:disabled{opacity:.3}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 86px);transform:translateX(-50%);background:#2a2a2f;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:92vw;display:flex;align-items:center;gap:12px}
 .toast.show{opacity:1}.toast.act{pointer-events:auto}
 .toast button{color:var(--acc);font-weight:800;min-height:32px}
+/* 模式切換 */
+.top{grid-template-columns:1fr auto auto}
+.modeb{min-height:36px;padding:0 12px;border-radius:18px;background:var(--s2);color:var(--ink2);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.modeb svg{width:15px;height:15px}
+.modes{display:grid;gap:10px;margin:6px 0 4px}
+.modes button{text-align:left;padding:14px 16px;border-radius:14px;background:var(--s2);border:1.5px solid transparent;display:flex;flex-direction:column;gap:4px}
+.modes button b{font-size:17px}
+.modes button span{font-size:13px;color:var(--dim)}
+.modes button[aria-pressed=true]{border-color:var(--acc)}
+.modes button[aria-pressed=true] b{color:var(--acc)}
+body.simple section.page:not(.spage),body.simple .nav{display:none!important}
+body:not(.simple) .spage,body:not(.simple) .stabs{display:none!important}
+body.simple .app{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+
+/* 新手：上方分頁（像 Godox App） */
+.stabs{position:sticky;top:calc(env(safe-area-inset-top) + 52px);z-index:4;background:var(--bg);display:flex;gap:26px;padding:4px 18px 10px}
+.stabs button{font-size:18px;font-weight:700;color:var(--dim);min-height:40px;position:relative}
+.stabs button[aria-selected=true]{color:var(--acc)}
+.stabs button[aria-selected=true]::after{content:"";position:absolute;left:20%;right:20%;bottom:2px;height:3px;border-radius:2px;background:var(--acc)}
+.dcard{background:var(--s1);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}
+.dtop{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center}
+.dico{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#111;background:var(--s3)}
+.dico.all{background:var(--s3);color:var(--ink2);font-size:15px}
+.dname{text-align:left;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.dname b{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dname small{font-size:13px;color:var(--dim)}
+.dpow{width:52px;height:52px;border-radius:12px;background:var(--s3);color:var(--dim);display:grid;place-items:center}
+.dpow svg{width:24px;height:24px}
+.dpow[aria-pressed=true]{background:var(--acc2);color:#1a1205}
+.dbri{display:grid;grid-template-columns:24px 1fr 46px;gap:10px;align-items:center;margin-top:6px;color:var(--dim)}
+.dbri svg{width:20px;height:20px}
+.dbri output{font:600 14px var(--mono);color:var(--ink2);text-align:right}
+.stip{background:var(--s1);border-radius:14px;padding:12px 14px;color:var(--ink2);font-size:14px;margin-bottom:12px}
+.stip b{color:var(--acc)}
+.sscenes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sscene{background:var(--s1);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column;border:1.5px solid transparent;position:relative}
+.sscene.cur{border-color:var(--acc)}
+.sscene .lstrip{height:76px}
+.sscene .ll{padding:10px 4px 10px 12px;display:flex;align-items:center;gap:4px;min-height:48px}
+.sscene .ll b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sscene.rec{min-height:74px}
+.sscene.rec .lstrip{height:34px}
+.splay{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 8px}
+.pbig{width:132px;height:132px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;box-shadow:0 8px 30px #ffb34033}
+.pbig svg{width:52px;height:52px}
+.pbig.live{background:var(--live);color:#fff;box-shadow:0 8px 30px #ff4d4d44}
+.splay .tm{font:600 15px var(--mono);color:var(--ink2)}
+.snow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;background:var(--s1);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.snow b{display:block;font-size:26px;font-weight:800;line-height:1.15}
+.snow .nx{text-align:right;color:var(--dim);font-size:13px}
+.snow .nx b{font-size:16px;color:var(--ink2)}
+.recrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:10px}
+.recrow b{font-size:16px}
+.recrow small{display:block;color:var(--dim);font-size:12px}
+.recon{color:var(--live)!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -234,8 +289,14 @@ input[type=range]:disabled{opacity:.3}
 <div class="app">
   <header class="top">
     <h1 id="pageTitle">燈具</h1>
+    <button class="modeb" id="modeBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg><span id="modeTxt">新手</span></button>
     <button class="link" id="linkBtn"><i class="dot" id="linkDot"></i><span id="linkText">未連線</span></button>
   </header>
+  <div class="stabs" role="tablist" aria-label="新手模式分頁">
+    <button role="tab" id="st-dev" aria-controls="s-dev">設備</button>
+    <button role="tab" id="st-scene" aria-controls="s-scene">場景</button>
+    <button role="tab" id="st-play" aria-controls="s-play">音樂</button>
+  </div>
 
   <!-- ① 燈具 -->
   <section class="page" id="p-fix">
@@ -310,6 +371,30 @@ input[type=range]:disabled{opacity:.3}
       <button id="lockBtn">鎖定畫面</button>
     </div>
     <div class="pills" style="margin-top:12px"><button class="pill" id="cntBtn" aria-pressed="true">倒數 3 秒</button><button class="pill" id="leadBtn">延遲補償 80ms</button></div>
+  </section>
+
+  <!-- ===== 新手模式 ===== -->
+  <section class="page spage" id="s-dev">
+    <div id="sDevEmpty"></div>
+    <div id="sDevList"></div>
+  </section>
+  <section class="page spage" id="s-scene" hidden>
+    <div class="stip">點一下場景，所有燈一起換。先在「設備」把燈調好，再按「＋ 存成場景」。</div>
+    <div class="sscenes" id="sSceneList"></div>
+    <div class="cap" style="margin:18px 2px 8px">快速加入</div>
+    <div class="chips" id="sTpl"></div>
+  </section>
+  <section class="page spage" id="s-play" hidden>
+    <div class="row between"><button class="song" id="sSongBtn"><span id="sSongName">歌曲</span><svg viewBox="0 0 12 8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button></div>
+    <div id="sAudio"></div>
+    <div class="splay"><button class="pbig" id="sPlay" aria-label="播放"></button><span class="tm" id="sTm">0:00 / 0:00</span></div>
+    <div class="bar" id="sBar"></div>
+    <div class="snow"><div><span class="cap">現在</span><b id="sNow">—</b></div><div class="nx">下一個<br><b id="sNext">—</b></div></div>
+    <div class="card">
+      <div class="recrow"><div><b id="sRecT">錄燈光</b><small id="sRecH">打開後播放音樂，在想換燈的時候點下面的場景，就會記住。</small></div><button class="pw" id="sRec" aria-label="錄燈光" aria-pressed="false"></button></div>
+      <div class="sscenes" id="sRecScenes"></div>
+      <div class="actions"><button class="btn ghost sm" id="sClear">清除這首的燈光，重錄</button></div>
+    </div>
   </section>
 </div>
 
@@ -433,6 +518,30 @@ input[type=range]:disabled{opacity:.3}
 </div>
 <div class="sheet-bg" data-close="nameSheet"></div>
 
+<!-- 模式 -->
+<div class="sheet" id="modeSheet" role="dialog" aria-label="介面模式">
+  <div class="grab"></div>
+  <h2>介面模式</h2>
+  <p>兩種模式用的是同一份資料，隨時可以切換。</p>
+  <div class="modes">
+    <button data-ui="simple"><b>新手</b><span>像 Godox App：開關燈、調亮度和顏色、點場景。音樂頁按播放，邊聽邊點場景就能錄下燈光。</span></button>
+    <button data-ui="pro"><b>高手</b><span>完整功能：燈位圖、Looks、波形上逐拍編排 Cue、漸變、段落、拍攝用的 Take 和倒數。</span></button>
+  </div>
+</div>
+<div class="sheet-bg" data-close="modeSheet"></div>
+
+<!-- 場景（新手） -->
+<div class="sheet" id="sceneSheet" role="dialog" aria-label="場景">
+  <div class="grab"></div>
+  <h2 id="scTitle">場景</h2>
+  <div class="menu">
+    <button id="scUpdate">用現在的燈更新這個場景</button>
+    <button id="scRename">改名</button>
+    <button id="scDel" style="color:#ff8f8f">刪除</button>
+  </div>
+</div>
+<div class="sheet-bg" data-close="sceneSheet"></div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="core.js"></script>
@@ -479,6 +588,9 @@ let songs = store.get('godox.songs', null);          // [{ id, name, bpm, offset
 let curSongId = store.get('godox.curSong', null);
 let opts = Object.assign({ preview: true, master: 100, page: 'fix', countdown: true, snap: true, lead: 0.08 }, store.get('godox.opts', {}));
 if (!['fix', 'look', 'prog', 'show'].includes(opts.page)) opts.page = 'fix';
+if (!['simple', 'pro'].includes(opts.ui)) opts.ui = songs && songs.some(s => s.cues.length > 1) ? 'pro' : 'simple';
+if (!['dev', 'scene', 'play'].includes(opts.spage)) opts.spage = 'dev';
+const simple = () => opts.ui === 'simple';
 const saveAll = () => { store.set('godox.songs', songs); store.set('godox.curSong', curSongId); store.set('godox.opts', opts); store.set('godox.scenes', looks); store.set('godox.pos', pos); };
 const lights = () => cfg ? cfg.lights : [];
 const N = () => Math.max(lights().length, 1);
@@ -771,6 +883,7 @@ function paint(a) {
   }
   $('allPw').setAttribute('aria-pressed', lights().some(l => (shown.get(l.address) || {}).m !== 'off'));
   $('masterVal').textContent = '';
+  if (simple()) paintS(a);
 }
 
 // ----- 單燈控制
@@ -784,7 +897,7 @@ function renderCtl() {
   const st = shown.get(ctlA), on = !!st && st.m !== 'off';
   $('ctlPw').setAttribute('aria-pressed', on);
   let work = on ? clone(st) : clone(lastOn.get(ctlA) || cct(5600, 50));
-  editor({ seg: $('ctlSeg'), box: $('ctlBox'), modes: ['cct', 'hsi', 'fx'], get: () => work, set: s => { work = s; },
+  editor({ seg: $('ctlSeg'), box: $('ctlBox'), modes: ['cct', 'hsi', 'fx'], simple: simple(), labels: simple() ? { cct: '白光', hsi: '彩色', fx: '光效' } : null, get: () => work, set: s => { work = s; },
     change: now => { apply(ctlA, clone(work), now); $('ctlPw').setAttribute('aria-pressed', true); } });
 }
 $('ctlPw').onclick = () => { togglePower(ctlA); renderCtl(); };
@@ -849,13 +962,13 @@ function editor(o) {
     const c = add(); c.className = 'presets';
     const pre = () => { c.innerHTML = [2700, 3200, 4300, 5600, 6500].map(k => `<button data-k="${k}" aria-pressed="${st.k === k}">${k}</button>`).join(''); c.querySelectorAll('button').forEach(b => b.onclick = () => { st.k = +b.dataset.k; editor(o); ch(true); }); };
     pre();
-    param(add(), { label: '±G 綠／洋紅', min: -100, max: 100, step: 1, track: GM_TRACK, fmt: v => [v > 0 ? `+${v}` : v, v < 0 ? '綠' : v > 0 ? '洋紅' : ''], get: () => st.gm || 0, set: v => { st.gm = v; ch(); } });
+    if (!o.simple) param(add(), { label: '±G 綠／洋紅', min: -100, max: 100, step: 1, track: GM_TRACK, fmt: v => [v > 0 ? `+${v}` : v, v < 0 ? '綠' : v > 0 ? '洋紅' : ''], get: () => st.gm || 0, set: v => { st.gm = v; ch(); } });
   }
   if (m === 'hsi') {
     const hs = param(add(), { label: 'HUE 色相', min: 0, max: 360, step: 1, unit: '°', track: HUE_TRACK, get: () => st.h, set: v => { st.h = v; ch(); } });
     const sw = add(); sw.className = 'hues';
     sw.innerHTML = [0, 28, 55, 120, 180, 225, 275, 320].map(h => { const [r, g, b] = hsv(h, 1, 1); return `<button data-h="${h}" style="background:rgb(${r},${g},${b})" aria-label="色相 ${h} 度"></button>`; }).join('');
-    const ss = param(add(), { label: 'SAT 飽和度', min: 0, max: 100, step: 1, unit: '%', get: () => st.s, set: v => { st.s = v; ch(); } });
+    const ss = o.simple ? { refresh() {} } : param(add(), { label: 'SAT 飽和度', min: 0, max: 100, step: 1, unit: '%', get: () => st.s, set: v => { st.s = v; ch(); } });
     sw.querySelectorAll('button').forEach(b => b.onclick = () => { st.h = +b.dataset.h; st.s = 100; hs.refresh(); ss.refresh(); ch(true); });
   }
   if (m === 'fx') {
@@ -1000,7 +1113,7 @@ function renderLooks() {
   $('lookTpl').innerHTML = TPL.map(([n], i) => `<button class="chip" data-t="${i}">＋ ${n}</button>`).join('');
   $('lookTpl').querySelectorAll('button').forEach(b => b.onclick = () => { const [n, f] = TPL[+b.dataset.t]; const s = { id: uid(), name: n, s: f() }; looks.push(s); saveAll(); renderLooks(); fireLook(s.id); toast(`已新增並套用「${n}」`); });
 }
-function fireLook(id) { const s = looks.find(x => x.id === id); if (!s) return; if (blackout) setBlackout(false); curLook = id; applyList(s.s); document.querySelectorAll('.look').forEach(el => el.classList.toggle('cur', el.dataset.id === id)); }
+function fireLook(id) { const s = looks.find(x => x.id === id); if (!s) return; if (blackout) setBlackout(false); curLook = id; applyList(s.s); document.querySelectorAll('.look,.sscene').forEach(el => el.classList.toggle('cur', el.dataset.id === id)); }
 
 // ======================================================================= 音樂檔
 const idb = (() => {
@@ -1018,7 +1131,7 @@ async function loadAudio(sg) {
   if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
   audio.removeAttribute('src');
   try { const blob = await idb.get(sg.id); if (blob && audioFor === sg.id) { audioUrl = URL.createObjectURL(blob); audio.src = audioUrl; audio.load(); } } catch {}
-  renderProg(); renderShow();
+  renderProg(); renderShow(); renderS();
 }
 const hasAudio = () => !!audioUrl;
 async function importAudio(file) {
@@ -1122,6 +1235,7 @@ function renderTransport() {
   const g = $('goBtn');
   g.innerHTML = play.on || play.counting ? `${ICON.stop} STOP` : `${ICON.play} ${clock() > 0.05 ? '從這裡開跑' : 'GO 開跑'}`;
   g.classList.toggle('live', play.on || play.counting);
+  const sp = $('sPlay'); sp.innerHTML = play.on || play.counting ? ICON.stop : ICON.play; sp.classList.toggle('live', play.on || play.counting); sp.setAttribute('aria-label', play.on ? '停止' : '播放');
 }
 $('songBtn').onclick = $('songBtn2').onclick = () => { renderSongMenu(); openSheet('songSheet'); };
 $('snapBtn').onclick = () => { opts.snap = !opts.snap; saveAll(); renderProg(); };
@@ -1251,6 +1365,7 @@ function tickUI() {
   const ci = curIdxAt(t);
   if (ci !== lastCi) { lastCi = ci; qEls.forEach((el, i) => el && el.classList.toggle('cur', i === ci)); if (play.on && qEls[ci] && !$('p-prog').hidden && !document.querySelector('.sheet.open')) qEls[ci].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   tickShow(t);
+  if (simple()) tickS(t);
 }
 (function loop() {
   if (play.on) {
@@ -1291,7 +1406,7 @@ function renderSongMenu() {
   $('songMenu').querySelectorAll('button').forEach(b => b.onclick = () => selectSong(b.dataset.id));
   $('songRename').value = song().name;
 }
-function selectSong(id) { stopPlay(); curSongId = id; headT = 0; saveAll(); closeSheet('songSheet'); loadAudio(song()); renderProg(); renderShow(); }
+function selectSong(id) { stopPlay(); curSongId = id; headT = 0; saveAll(); closeSheet('songSheet'); loadAudio(song()); renderProg(); renderShow(); renderS(); }
 $('newSong').onclick = () => { const s = newSong(); songs.push(s); selectSong(s.id); };
 $('renameSong').onclick = () => { const v = $('songRename').value.trim(); if (!v) return; song().name = v; saveAll(); renderProg(); renderShow(); renderSongMenu(); toast('已改名'); };
 $('audioFile2').onchange = e => { const f = e.target.files[0]; if (f) { closeSheet('songSheet'); song().bpmSet = false; importAudio(f); } e.target.value = ''; };
@@ -1388,19 +1503,150 @@ function importData(text) {
 $('importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) importData(await f.text()); e.target.value = ''; });
 $('importTextBtn').onclick = () => importData($('importText').value);
 
+
+// ======================================================================= 新手模式
+const PW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1011.4 0"/></svg>';
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+const SP = { dev: '設備', scene: '場景', play: '音樂' };
+const isOn = a => { const st = shown.get(a); return !!st && st.m !== 'off'; };
+function briRow(id, label, get, set) {
+  return { html: `<div class="dbri">${SUN}<input type="range" min="1" max="100" step="1" id="${id}" aria-label="${esc(label)} 亮度"><output id="${id}o"></output></div>`,
+    bind() { const r = $(id), o = $(id + 'o'), show = v => { r.value = v; o.textContent = v + '%'; r.style.setProperty('--p', v + '%'); }; show(get()); r.oninput = () => { show(+r.value); set(+r.value); }; return show; } };
+}
+let briShow = {};
+function renderSDev() {
+  const box = $('sDevList');
+  $('sDevEmpty').innerHTML = cfg ? '' : `<button class="addlook" style="width:100%;min-height:150px" id="sImport">${ICON.plusBig}加入我的燈</button><p class="hint">${window.__nativeApp ? '在「檔案」App 或聊天裡找到 GodoxLight.db，按「分享」選「燈控 Cue」，燈就會自動加進來。只要做一次，之後和 Godox App 共用。' : '選擇從 Godox App 取出的 GodoxLight.db，同一個專案的燈會一起加進來。'}</p>`;
+  if (!cfg) { $('sImport').onclick = () => openSheet('setupSheet'); box.innerHTML = ''; return; }
+  const all = briRow('sbAll', '全部燈', () => opts.master, v => { opts.master = v; store.set('godox.opts', opts); lights().forEach(l => { const st = shown.get(l.address); if (st && st.m !== 'off') apply(l.address, st); }); });
+  const rows = lights().map((l, j) => ({ l, j, r: briRow('sb' + j, name(l), () => (shown.get(l.address) || lastOn.get(l.address) || { i: 50 }).i, v => {
+    const a = l.address, base = clone(isOn(a) ? shown.get(a) : (lastOn.get(a) || cct(5600, 50))); base.i = v; apply(a, base);
+  }) }));
+  box.innerHTML = `<div class="dcard"><div class="dtop"><span class="dico all">ALL</span><div class="dname"><b>所有設備</b><small>${lights().length} 盞・整體亮度</small></div><button class="dpow" id="sAllPw" aria-label="全部燈電源">${PW}</button></div>${all.html}</div>` +
+    rows.map(({ l, j, r }) => `<div class="dcard" data-a="${l.address}"><div class="dtop"><span class="dico" data-ico>${L[j]}</span><button class="dname" data-open="${l.address}"><b>${esc(name(l))}</b><small data-st></small></button><button class="dpow" data-pw="${l.address}" aria-label="${esc(name(l))} 電源">${PW}</button></div>${r.html}</div>`).join('');
+  all.bind(); briShow = {};
+  rows.forEach(({ l, r }) => briShow[l.address] = r.bind());
+  box.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openCtl(+b.dataset.open));
+  box.querySelectorAll('[data-ico]').forEach((b, j) => b.onclick = () => openCtl(lights()[j].address));
+  box.querySelectorAll('[data-pw]').forEach(b => b.onclick = () => togglePower(+b.dataset.pw));
+  $('sAllPw').onclick = () => { const on = !lights().some(l => isOn(l.address)); lights().forEach(l => apply(l.address, on ? (lastOn.get(l.address) || cct(5600, 50)) : { m: 'off' }, true)); };
+  lights().forEach(l => paintS(l.address));
+}
+function paintS(a) {
+  const c = document.querySelector(`.dcard[data-a="${a}"]`);
+  if (c) {
+    const st = shown.get(a), on = isOn(a), ico = c.querySelector('[data-ico]');
+    ico.style.background = on ? css(st) : 'var(--s3)'; ico.style.color = on ? '#111' : 'var(--dim)';
+    c.querySelector('[data-st]').textContent = !st ? '還沒設定・點我調整' : on ? txt(st).replace('%・', '%・').replace(/H(\d+)° S\d+/, '彩色') : '關閉';
+    c.querySelector('[data-pw]').setAttribute('aria-pressed', on);
+    if (briShow[a] && st && st.i != null && document.activeElement !== c.querySelector('input')) briShow[a](st.i);
+  }
+  const ap = $('sAllPw'); if (ap) ap.setAttribute('aria-pressed', lights().some(l => isOn(l.address)));
+}
+// ----- 場景
+let scId = null;
+const stripHtml = s => `<div class="lstrip">${s.s.slice(0, N()).map(st => `<i style="background:${css(st, false)};opacity:${st && st.m !== 'off' ? 0.35 + 0.65 * st.i / 100 : 0.15}"></i>`).join('')}</div>`;
+function renderSScene() {
+  const box = $('sSceneList');
+  box.innerHTML = looks.map(s => `<div class="sscene${curLook === s.id ? ' cur' : ''}" data-id="${s.id}" role="button" tabindex="0" aria-label="套用 ${esc(s.name)}">${stripHtml(s)}<div class="ll"><b>${esc(s.name)}</b><button class="more" data-more="${s.id}" aria-label="${esc(s.name)} 更多">${ICON.dots}</button></div></div>`).join('') +
+    `<button class="addlook" id="sAddScene" style="min-height:124px">${ICON.plusBig}存成場景</button>`;
+  box.querySelectorAll('.sscene').forEach(el => {
+    el.onclick = e => { if (!e.target.closest('[data-more]')) fireLook(el.dataset.id); };
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fireLook(el.dataset.id); } };
+  });
+  box.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { scId = b.dataset.more; $('scTitle').textContent = looks.find(x => x.id === scId).name; openSheet('sceneSheet'); });
+  $('sAddScene').onclick = () => {
+    if (!cfg) return toast('先到「設備」加入燈');
+    const s = { id: uid(), name: `場景 ${looks.length + 1}`, s: lights().map(l => clone(shown.get(l.address)) || cct(5600, 70)) };
+    askName('場景名稱', s.name, ['白光', '暖光', '主歌', '副歌', 'Killing', '開場', '結尾'], v => { s.name = v || s.name; looks.push(s); curLook = s.id; saveAll(); renderLooks(); renderS(); toast(`已存成「${s.name}」`); });
+  };
+  $('sTpl').innerHTML = TPL.map(([n], i) => `<button class="chip" data-t="${i}">＋ ${n}</button>`).join('');
+  $('sTpl').querySelectorAll('button').forEach(b => b.onclick = () => { const [n, f] = TPL[+b.dataset.t]; const s = { id: uid(), name: n, s: f() }; looks.push(s); saveAll(); renderLooks(); renderS(); fireLook(s.id); toast(`已加入並套用「${n}」`); });
+}
+$('scUpdate').onclick = () => { const s = looks.find(x => x.id === scId); if (!s) return; s.s = lights().map(l => clone(shown.get(l.address)) || cct(5600, 70)); saveAll(); closeSheet('sceneSheet'); renderLooks(); renderS(); toast(`已更新「${s.name}」`); };
+$('scRename').onclick = () => { const s = looks.find(x => x.id === scId); if (!s) return; closeSheet('sceneSheet'); askName('場景名稱', s.name, ['白光', '暖光', '主歌', '副歌', 'Killing', '開場', '結尾'], v => { if (v) s.name = v; saveAll(); renderLooks(); renderS(); }); };
+$('scDel').onclick = () => { const i = looks.findIndex(x => x.id === scId); if (i < 0) return; const gone = looks.splice(i, 1)[0]; saveAll(); closeSheet('sceneSheet'); renderLooks(); renderS(); toast(`已刪除「${gone.name}」`, { label: '復原', run: () => { looks.splice(i, 0, gone); saveAll(); renderLooks(); renderS(); } }); };
+// ----- 音樂
+function renderSPlay() {
+  const sg = song();
+  $('sSongName').textContent = sg.name;
+  $('sAudio').innerHTML = hasAudio() ? '' : `<label class="noaudio" style="margin:8px 0">🎵 選擇音樂檔<small>${sg.audioName ? `之前用的是「${esc(sg.audioName)}」，請重新選擇` : '選舞者用的同一個 mp3'}</small><input type="file" id="sAudioFile" accept="audio/*,.mp3,.m4a,.aac,.wav"></label>`;
+  if (!hasAudio()) $('sAudioFile').onchange = e => { const f = e.target.files[0]; if (f) importAudio(f); };
+  $('sRec').setAttribute('aria-pressed', !!opts.rec);
+  $('sRecT').classList.toggle('recon', !!opts.rec); $('sRecT').textContent = opts.rec ? '● 錄燈光中' : '錄燈光';
+  $('sRecH').textContent = opts.rec ? (play.on ? '在想換燈的時候點場景。' : '按播放開始；現在點場景會設成「開場」的燈光。') : '打開後播放音樂，在想換燈的時候點下面的場景，就會記住。';
+  const n = sg.cues.length - 1;
+  $('sClear').textContent = n ? `清除這首的 ${n} 個換燈點，重錄` : '清除這首的燈光，重錄'; $('sClear').disabled = !n;
+  $('sRecScenes').innerHTML = looks.length ? looks.map(s => `<button class="sscene rec" data-id="${s.id}">${stripHtml(s)}<div class="ll"><b>${esc(s.name)}</b></div></button>`).join('') : '<p class="hint" style="grid-column:1/-1">還沒有場景，先到「場景」存幾個。</p>';
+  $('sRecScenes').querySelectorAll('button').forEach(b => b.onclick = () => recScene(b.dataset.id));
+  const bar = $('sBar');
+  if (!bar.dataset.ready) { bar.dataset.ready = 1; bar.addEventListener('pointerdown', e => { const r = bar.getBoundingClientRect(); seekTo(clamp((e.clientX - r.left) / r.width, 0, 1) * songLen()); }); }
+  bar.innerHTML = `<i class="fill"></i>` + sg.cues.map((c, i) => i ? `<i class="tick" style="left:${c.t / songLen() * 100}%;background:#ffb340"></i>` : '').join('') + '<i class="head"></i>';
+  lastSCi = -1; tickS(clock());
+}
+function recScene(id) {
+  const s = looks.find(x => x.id === id); if (!s) return;
+  fireLook(id);
+  if (!opts.rec) return;
+  const sg = song();
+  if (!play.on) {
+    if (clock() > 0.05) return toast(`已套用「${s.name}」（按播放後點場景才會記下來）`);
+    sg.cues[0].s = lights().map((l, j) => clone(s.s[j]) || sg.cues[0].s[j] || cct(5600, 70)); sg.cues[0].label = '開場';
+    saveAll(); renderProg(); renderS(); return toast(`開場燈光設為「${s.name}」`);
+  }
+  const t = +Math.max(0.001, clock()).toFixed(3);
+  sg.cues = sg.cues.filter((c, i) => i === 0 || Math.abs(c.t - t) > 0.15);
+  sg.cues.push({ id: uid(), t, fade: 0, label: s.name.slice(0, 20), s: s.s.slice(0, N()).map(clone) }); sortCues();
+  play.lastT = Math.max(play.lastT, t);
+  saveAll(); toast(`${fmtT(t)} → 「${s.name}」`); renderSPlay(); renderProg();
+}
+$('sRec').onclick = () => { opts.rec = !opts.rec; store.set('godox.opts', opts); renderSPlay(); };
+$('sClear').onclick = () => {
+  const sg = song(), old = sg.cues.slice(); sg.cues = [sg.cues[0]]; saveAll(); renderProg(); renderS();
+  toast('已清除，可以重錄', { label: '復原', run: () => { sg.cues = old; saveAll(); renderProg(); renderS(); } });
+};
+$('sSongBtn').onclick = () => { renderSongMenu(); openSheet('songSheet'); };
+$('sPlay').onclick = () => (play.on || play.counting) ? stopPlay() : startAt(clock() >= songLen() - 0.1 ? 0 : clock(), opts.countdown && !opts.rec, !opts.rec);
+let lastSCi = -1, lastRecOn = null;
+function tickS(t) {
+  if ($('s-play').hidden) return;
+  const sg = song(), ci = curIdxAt(t), nx = sg.cues[ci + 1];
+  if (ci !== lastSCi) { lastSCi = ci; $('sNow').textContent = cueName(sg.cues[ci], ci); $('sNext').textContent = nx ? cueName(nx, ci + 1) : '結束'; }
+  $('sTm').textContent = `${fmtT(t).replace(/\.\d$/, '')} / ${fmtT(sg.duration || songLen()).replace(/\.\d$/, '')}`;
+  const p = t / songLen() * 100 + '%', bar = $('sBar'), f = bar.querySelector('.fill'), h = bar.querySelector('.head');
+  if (f) { f.style.width = p; h.style.left = p; }
+  if (lastRecOn !== play.on) { lastRecOn = play.on; if (opts.rec) $('sRecH').textContent = play.on ? '在想換燈的時候點場景。' : '按播放開始；現在點場景會設成「開場」的燈光。'; }
+}
+function renderS() { if (!simple()) return; $('pageTitle').textContent = cfg ? (cfg.title || '我的燈') : '燈控 Cue'; renderSDev(); renderSScene(); renderSPlay(); }
+function goS(p) {
+  opts.spage = p; store.set('godox.opts', opts);
+  for (const k in SP) { $('st-' + k).setAttribute('aria-selected', k === p); $('s-' + k).hidden = k !== p; }
+  if (p === 'play') { lastSCi = -1; tickS(clock()); }
+}
+for (const k in SP) $('st-' + k).onclick = () => goS(k);
+function setUi(ui) {
+  opts.ui = ui; store.set('godox.opts', opts);
+  document.body.classList.toggle('simple', ui === 'simple');
+  $('modeTxt').textContent = ui === 'simple' ? '新手' : '高手';
+  document.querySelectorAll('#modeSheet [data-ui]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ui === ui));
+  if (ui === 'simple') { renderS(); goS(opts.spage); } else { renderAll(); go(opts.page); }
+}
+$('modeBtn').onclick = () => openSheet('modeSheet');
+document.querySelectorAll('#modeSheet [data-ui]').forEach(b => b.onclick = () => { closeSheet('modeSheet'); if (opts.ui !== b.dataset.ui) { setUi(b.dataset.ui); toast(b.dataset.ui === 'simple' ? '已切換到新手模式' : '已切換到高手模式'); } });
+
 // ======================================================================= 分頁與啟動
 const PAGES = { fix: '燈具', look: 'Looks', prog: '編排', show: '拍攝' };
 function go(p) {
   opts.page = p; store.set('godox.opts', opts);
   for (const k in PAGES) { $('t-' + k).setAttribute('aria-selected', k === p); $('p-' + k).hidden = k !== p; }
-  $('pageTitle').textContent = PAGES[p];
+  if (!simple()) $('pageTitle').textContent = PAGES[p];
   if (p === 'prog') requestAnimationFrame(drawWave);
   if (p === 'show') { renderShow(); }
   if (p === 'fix') renderFix();
 }
 for (const k in PAGES) $('t-' + k).onclick = () => go(k);
-function renderAll() { renderLink(); renderFix(); renderLooks(); renderProg(); renderShow(); }
-showCfg(); renderAll(); go(opts.page); loadAudio(song());
+function renderAll() { renderLink(); renderFix(); renderLooks(); renderProg(); renderShow(); renderS(); }
+showCfg(); renderAll(); go(opts.page); setUi(opts.ui); loadAudio(song());
 if (!cfg) setTimeout(() => openSheet('setupSheet'), 400);
 }
 </script>
