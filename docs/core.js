@@ -252,6 +252,18 @@
     return [0x40 | k.aid, ...ccmEncrypt(k.app, nonce, access, 4)];
   }
 
+  /* 存取訊息的下層傳輸：加密後超過 15 bytes（存取內容 > 11 bytes，例如閃光燈、爆炸等長光效指令）
+     依 Mesh 規範切成分段訊息，每段 12 bytes、各用一個序號。回傳 [[序號, transport], …] */
+  function accessPdus(k, iv, seq, src, dst, access) {
+    const nonce = [1, 0, ...be(seq, 3), ...be(src, 2), ...be(dst, 2), ...be(iv, 4)];
+    const up = ccmEncrypt(k.app, nonce, access, 4);
+    if (up.length <= 15) return [[seq, [0x40 | k.aid, ...up]]];
+    const segs = [];
+    for (let i = 0; i < up.length; i += 12) segs.push(up.slice(i, i + 12));
+    const n = segs.length - 1, sz = seq & 0x1fff;
+    return segs.map((m, o) => [seq + o, [0xc0 | k.aid, (sz >> 6) & 0x7f, ((sz & 0x3f) << 2) | (o >> 3), ((o & 7) << 5) | n, ...m]]);
+  }
+
   function proxySegments(type, pdu, chunk = 20) {
     const room = chunk - 1;
     if (pdu.length <= room) return [[type, ...pdu]];
@@ -344,7 +356,7 @@
 
   root.GodoxCore = {
     aesEncrypt, cmac, ccmEncrypt, ccmDecrypt, k2, k3, k4, makeKeys, hex, fromHex, be,
-    VENDOR_OPCODE, godoxPower, godoxHsi, godoxCct, godoxEffect, godoxFxV3, fxV3Params, godoxV3, rgbwToHsi, networkPdu, upperTransport, proxySegments,
+    VENDOR_OPCODE, godoxPower, godoxHsi, godoxCct, godoxEffect, godoxFxV3, fxV3Params, godoxV3, rgbwToHsi, networkPdu, upperTransport, accessPdus, proxySegments,
     parseBeacon, isFilterStatus, parseMeshJson, BeatDetector, ColorMapper,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

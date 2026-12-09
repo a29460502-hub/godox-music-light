@@ -332,9 +332,9 @@ const targets = () => !cfg ? [] : S.target === 'all' ? cfg.lights : cfg.lights.f
 function sendFrame(frame) {
   if (!link.ready) return;
   for (const l of targets()) {
-    const s = nextSeq();
-    const up = G.upperTransport(link.keys, link.iv, s, SRC, l.address, [...G.VENDOR_OPCODE, ...frame]);
-    write(0, G.networkPdu(link.keys, link.iv, false, 4, s, SRC, l.address, up));
+    const parts = G.accessPdus(link.keys, link.iv, nextSeq(), SRC, l.address, [...G.VENDOR_OPCODE, ...frame]);
+    for (let i = 1; i < parts.length; i++) nextSeq();   // 分段訊息每段各用一個序號
+    for (const [s, tp] of parts) write(0, G.networkPdu(link.keys, link.iv, false, 4, s, SRC, l.address, tp));
   }
 }
 function onNotify(e) {

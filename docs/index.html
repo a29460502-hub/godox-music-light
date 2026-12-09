@@ -590,6 +590,7 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 let toastT = 0;
+const hideToast = () => { clearTimeout(toastT); $('toast').classList.remove('show', 'act'); };
 function toast(msg, action) {
   const t = $('toast'); t.innerHTML = ''; t.append(msg);
   if (action) { const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { action.run(); t.classList.remove('show', 'act'); }; t.append(b); }
@@ -645,7 +646,7 @@ saveAll();
 
 // ======================================================================= 抽屜
 let onClose = {};
-function openSheet(id) { $(id).classList.add('open'); document.querySelector(`[data-close="${id}"]`).classList.add('open'); }
+function openSheet(id) { hideToast(); $(id).classList.add('open'); document.querySelector(`[data-close="${id}"]`).classList.add('open'); }
 function closeSheet(id) { $(id).classList.remove('open'); document.querySelector(`[data-close="${id}"]`).classList.remove('open'); if (onClose[id]) onClose[id](); }
 document.querySelectorAll('.sheet-bg').forEach(bg => bg.addEventListener('click', () => closeSheet(bg.dataset.close)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.sheet.open').forEach(s => closeSheet(s.id)); });
@@ -731,8 +732,9 @@ function write(type, pdu) {
 const proxyConfig = payload => write(2, G.networkPdu(link.keys, link.iv, true, 0, nextSeq(), SRC, 0, payload, true));
 function sendTo(addr, frame) {
   if (!link.ready) return;
-  const s = nextSeq();
-  write(0, G.networkPdu(link.keys, link.iv, false, 4, s, SRC, addr, G.upperTransport(link.keys, link.iv, s, SRC, addr, [...G.VENDOR_OPCODE, ...frame])));
+  const parts = G.accessPdus(link.keys, link.iv, nextSeq(), SRC, addr, [...G.VENDOR_OPCODE, ...frame]);
+  for (let i = 1; i < parts.length; i++) nextSeq();   // 分段訊息每段各用一個序號
+  for (const [s, tp] of parts) write(0, G.networkPdu(link.keys, link.iv, false, 4, s, SRC, addr, tp));
 }
 function onNotify(e) {
   const b = Array.from(new Uint8Array(e.target.value.buffer)); if (!b.length) return;
@@ -833,7 +835,10 @@ function reapplyAll() { lastKey.clear(); powered.clear(); lights().forEach(l => 
 function setBlackout(on) {
   blackout = on; $('boBtn').setAttribute('aria-pressed', on); $('boBtn').textContent = on ? '全黑中・點一下恢復' : '全黑';
   if (on) { pending.clear(); lights().forEach(l => { sendTo(l.address, G.godoxPower(false)); powered.set(l.address, false); }); }
-  else reapplyAll();
+  else {   // 恢復：先開電源（全黑送的是關機），再送回原本的燈光
+    lastKey.clear();
+    lights().forEach(l => { const st = shown.get(l.address); if (st && st.m !== 'off') { sendTo(l.address, G.godoxPower(true)); powered.set(l.address, true); } apply(l.address, st, true); });
+  }
 }
 $('boBtn').onclick = () => setBlackout(!blackout);
 
@@ -928,7 +933,7 @@ function editor(o) {
     if (names.includes('speed')) param(add(), { label: o.simple ? '速度' : 'SPEED 速度', min: 0, max: 100, step: 1, get: () => st.sp, set: v => { st.sp = v; ch(); } });
     if (names.includes('option_value')) {
       const sg = add(); sg.className = 'seg'; sg.style.marginBottom = '14px';
-      sg.innerHTML = `<button data-c="cct" aria-pressed="${st.c !== 'hsi'}">CCT</button><button data-c="hsi" aria-pressed="${st.c === 'hsi'}">HSI</button>`;
+      sg.innerHTML = `<button data-c="cct" aria-pressed="${st.c !== 'hsi'}">${o.simple ? '白光' : 'CCT'}</button><button data-c="hsi" aria-pressed="${st.c === 'hsi'}">${o.simple ? '彩色' : 'HSI'}</button>`;
       sg.querySelectorAll('button').forEach(b => b.onclick = () => { st.c = b.dataset.c; editor(o); ch(true); });
     }
     if (names.includes('temperature') || (names.includes('option_value') && st.c !== 'hsi'))
@@ -957,6 +962,13 @@ async function loadAudio(sg) {
   renderSong(); renderShow();
 }
 const hasAudio = () => !!audioUrl;
+// 檔名變歌名：拿掉副檔名、(youtube)、頻道名等尾巴
+function songTitle(fn) {
+  let t = fn.replace(/\.[^.]+$/, '').replace(/\s*\((youtube|\d+)\)\s*/gi, ' ').replace(/\s*\[[^\]]*\]\s*$/, '');
+  const dash = t.lastIndexOf(' - '); if (dash > 8) t = t.slice(0, dash);
+  t = t.replace(/\s+(M[_/]?V|MV|Official (Music )?Video|Official MV|Official Audio|Performance Video|Lyric Video)$/i, '').trim();
+  return (t || fn).slice(0, 40);
+}
 async function importAudio(file) {
   const sg = song(); toast('分析音樂中…');
   try {
@@ -968,7 +980,7 @@ async function importAudio(file) {
     const r = analyse(ab);
     Object.assign(sg, { duration: ab.duration, peaks: r.peaks, audioName: file.name });
     if (!sg.bpmSet) { sg.bpm = r.bpm; sg.offset = r.offset; }
-    if (/^(新歌曲|我的第一首歌)$/.test(sg.name)) sg.name = file.name.replace(/\.[^.]+$/, '').slice(0, 40);
+    if (/^(新歌曲|我的第一首歌)$/.test(sg.name)) sg.name = songTitle(file.name);
     audioFor = null; headT = 0; saveAll(); await loadAudio(sg);
     toast(opts.adv ? `偵測到 ${sg.bpm} BPM，不準可按 ♩ 調整` : '音樂已載入');
   } catch (e) { toast('無法讀取這個音樂檔：' + (e && e.message || e)); }
@@ -1183,7 +1195,7 @@ function importData(text) {
     let ns = 0; if (Array.isArray(d.scenes)) for (const x of d.scenes.slice(0, 100)) { looks.push({ id: uid(), name: String(x.name || 'Look').slice(0, 20), s: vl(x.s) }); ns++; }
     if (Array.isArray(d.plot)) d.plot.forEach((p, j) => { const l = lights()[j]; if (l && p && Number.isFinite(+p.x) && Number.isFinite(+p.y)) pos[l.address] = { x: clamp(+p.x, 0.06, 0.94), y: clamp(+p.y, 0.08, 0.86) }; });
     closeSheet('shareSheet'); selectSong(s.id); sortCues(); saveAll(); renderScenes(); renderLights();
-    toast(`已匯入「${s.name}」${ns ? `和 ${ns} 個 Look` : ''}，請選音樂檔`);
+    toast(`已匯入「${s.name}」${ns ? `和 ${ns} 個場景` : ''}，請選音樂檔`);
   } catch (e) { toast('匯入失敗：' + e.message); }
 }
 $('importFile').addEventListener('change', async e => { const f = e.target.files[0]; if (f) importData(await f.text()); e.target.value = ''; });
@@ -1558,7 +1570,8 @@ $('recBtn').onclick = () => { setRec(!opts.rec); if (opts.rec && !looks.length) 
 $('recStop').onclick = () => setRec(false);
 
 // ======================================================================= 拍攝模式
-function openShow() { $('show').hidden = false; document.body.classList.add('showing'); renderShow(); }
+// 進入拍攝模式時回到開頭（要從中間開始，用「從這裡開始」的段落按鈕）
+function openShow() { hideToast(); if (!play.on && !play.counting) seekTo(0); $('show').hidden = false; document.body.classList.add('showing'); renderShow(); }
 function closeShow() { $('show').hidden = true; document.body.classList.remove('showing'); renderSong(); }
 $('showBtn').onclick = () => { if (opts.rec) setRec(false); openShow(); };
 $('showExit').onclick = () => { if (play.on || play.counting) stopPlay(); closeShow(); };

@@ -40,6 +40,18 @@ const cfg = G.parseMeshJson(JSON.stringify({ netKeys: [{ key: 'AA'.repeat(16) }]
 eq('mesh json', JSON.stringify(cfg.lights), '[{"name":"ML100R","address":258}]');
 const segs = G.proxySegments(0, new Array(29).fill(7));
 eq('segments', segs.map(s => s[0].toString(16) + ':' + s.length).join(','), '40:20,c0:11');
+// 分段：短指令和原本完全一樣；長光效指令切成符合 Mesh 規範的分段，接回來能解密
+const one = G.accessPdus(K, 0x12345678, 0x3129ab, 0x0600, 0x0102, acc);
+eq('short = unsegmented', one.length + ':' + x(one[0][1]), '1:' + x(up));
+const longAcc = [...G.VENDOR_OPCODE, ...G.godoxFxV3(5, 80, { option: 1, option_value: 200 })];
+const sp = G.accessPdus(K, 0x12345678, 0x100000, 0x0700, 0x0002, longAcc);
+eq('long segments', sp.map(([s, t]) => (s - 0x100000) + ':' + t.length + ':' + (t[0] >> 6)).join(','), '0:16:3,1:12:3');
+const hdr = sp.map(([, t]) => ({ szmic: t[1] >> 7, seqZero: ((t[1] & 0x7f) << 6) | (t[2] >> 2), segO: ((t[2] & 3) << 3) | (t[3] >> 5), segN: t[3] & 0x1f }));
+eq('segment headers', JSON.stringify(hdr), JSON.stringify([{ szmic: 0, seqZero: 0, segO: 0, segN: 1 }, { szmic: 0, seqZero: 0, segO: 1, segN: 1 }]));
+const joined = sp.flatMap(([, t]) => t.slice(4));
+const nonceL = [1, 0, 0x10, 0x00, 0x00, 0x07, 0x00, 0x00, 0x02, 0x12, 0x34, 0x56, 0x78];
+eq('segmented decrypt', x(G.ccmDecrypt(K.app, nonceL, joined, 4) || []), x(longAcc));
+eq('every segment fits', sp.every(([, t]) => t.length <= 16), true);
 const d = new G.BeatDetector(44100, 1024); let beats = 0;
 for (let i = 0; i < Math.floor(10 * 44100 / 1024); i++) {
   const t = i * 1024 / 44100, kick = (t % 0.5) < 1024 / 44100;
