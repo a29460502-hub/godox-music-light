@@ -110,5 +110,25 @@
   };
   try { Object.defineProperty(navigator, 'wakeLock', { value: wakeLock, configurable: true }); } catch {}
 
+  // 從其他 App「分享 / 用燈控 Cue 開啟」GodoxLight.db
+  const gotDb = bytes => {
+    if (!bytes || !bytes.length) return;
+    if (window.__importGodoxDb) window.__importGodoxDb(bytes); else window.__pendingGodoxDb = bytes;
+  };
+  const b64ToBytes = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  if (window.Capacitor.getPlatform() === 'android') {
+    const Shared = capx.registerPlugin('SharedFile');
+    const take = () => Shared.take().then(r => r && r.data && gotDb(b64ToBytes(r.data))).catch(() => {});
+    Shared.addListener('file', take); take();
+  } else {
+    const App = capx.registerPlugin('App');
+    const open = async url => {
+      if (!url || !/^file:/i.test(url)) return;
+      try { const r = await fetch(window.Capacitor.convertFileSrc(url)); gotDb(new Uint8Array(await r.arrayBuffer())); } catch {}
+    };
+    App.addListener('appUrlOpen', e => open(e.url));
+    App.getLaunchUrl().then(r => open(r && r.url)).catch(() => {});
+  }
+
   window.__nativeApp = true;
 })();

@@ -328,6 +328,7 @@ input[type=range]:disabled{opacity:.3}
   <div class="grab"></div>
   <h2>燈具金鑰</h2>
   <p id="keyInfo">從 Godox App 取出 GodoxLight.db 後在這裡選擇，同一個 Godox 專案裡的燈會一起匯入。</p>
+  <script>if (window.__nativeApp) document.getElementById('keyInfo').textContent = '在「檔案」App 或聊天裡對 GodoxLight.db 按「分享」→「燈控 Cue」就會自動匯入，或在這裡選擇檔案。只要做一次。';</script>
   <label class="btn">選擇 GodoxLight.db<input id="dbFile" type="file"></label>
   <details><summary>或貼上 meshJson 文字</summary><textarea id="meshText"></textarea><button class="btn ghost sm" id="meshTextBtn" style="margin-top:6px">使用這段文字</button></details>
   <p>金鑰只存在這支手機的瀏覽器裡，不會上傳。</p>
@@ -735,7 +736,7 @@ function plot(o) {
 // ======================================================================= ① 燈具
 let fixPlot = null, dragging = false;
 function renderFix() {
-  $('fixEmpty').innerHTML = cfg ? '' : `<button class="addlook" style="width:100%;min-height:140px" id="importNow">${ICON.plusBig}匯入燈具（GodoxLight.db）</button><p class="hint">從 Godox App 取出燈的金鑰檔後匯入，同一個專案的燈會一起出現。</p>`;
+  $('fixEmpty').innerHTML = cfg ? '' : `<button class="addlook" style="width:100%;min-height:140px" id="importNow">${ICON.plusBig}匯入燈具（GodoxLight.db）</button><p class="hint">${window.__nativeApp ? '在「檔案」App 或聊天裡找到 GodoxLight.db，按「分享」選「燈控 Cue」，燈就會自動加進來；只要做一次，之後和 Godox App 共用，不用重新配對。' : '從 Godox App 取出燈的金鑰檔後匯入，同一個專案的燈會一起出現。'}</p>`;
   $('fixBody').hidden = !cfg;
   if (!cfg) { $('importNow').onclick = () => openSheet('setupSheet'); $('fixInfo').textContent = ''; return; }
   $('fixInfo').textContent = `${cfg.title || 'Godox 專案'}・${lights().length} 盞燈`;
@@ -1322,11 +1323,11 @@ function loadSql() {
   if (!sqlReady) sqlReady = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'vendor/sql-wasm.js'; s.onload = () => initSqlJs({ locateFile: f => 'vendor/' + f }).then(res, rej); s.onerror = () => { sqlReady = null; rej(new Error('無法載入 SQLite 讀取器')); }; document.head.appendChild(s); });
   return sqlReady;
 }
-$('dbFile').addEventListener('change', async e => {
-  const f = e.target.files[0]; if (!f) return;
+// 讀 GodoxLight.db（檔案選擇、或 App 版從其他 App「分享」過來都走這裡）
+async function importDb(bytes) {
   $('keyInfo').textContent = '讀取中…';
   try {
-    const SQL = await loadSql(), db = new SQL.Database(new Uint8Array(await f.arrayBuffer()));
+    const SQL = await loadSql(), db = new SQL.Database(bytes);
     const rows = db.exec('SELECT id, meshJson, title FROM Project');
     let best = null;
     for (const [id, t, title] of (rows.length ? rows[0].values.filter(r => r[1]) : [])) { try { const c = G.parseMeshJson(t); if (c && (!best || c.lights.length > best.c.lights.length)) best = { id, t, c, title }; } catch {} }
@@ -1336,8 +1337,14 @@ $('dbFile').addEventListener('change', async e => {
     if (!best) throw new Error('檔案裡找不到已配對的 Godox 燈');
     useMesh(best.t, names, fxv, best.title || '');
   } catch (err) { $('keyInfo').textContent = '匯入失敗：' + err.message; $('keyInfo').style.color = '#ff8f8f'; }
+}
+$('dbFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  await importDb(new Uint8Array(await f.arrayBuffer()));
   e.target.value = '';
 });
+window.__importGodoxDb = bytes => { openSheet('setupSheet'); return importDb(bytes); };
+if (window.__pendingGodoxDb) { const b = window.__pendingGodoxDb; window.__pendingGodoxDb = null; window.__importGodoxDb(b); }
 $('meshTextBtn').onclick = () => useMesh($('meshText').value);
 
 // ======================================================================= 分享

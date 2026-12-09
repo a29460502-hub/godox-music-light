@@ -76,5 +76,33 @@
 	<array><string>bluetooth-central</string><string>audio</string></array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Godox 燈具資料</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array><string>io.github.a29460502hub.lightcue.godoxdb</string><string>public.database</string></array>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.a29460502hub.lightcue.godoxdb</string>
+			<key>UTTypeDescription</key>
+			<string>SQLite 資料庫</string>
+			<key>UTTypeConformsTo</key>
+			<array><string>public.data</string><string>public.database</string></array>
+			<key>UTTypeTagSpecification</key>
+			<dict><key>public.filename-extension</key><array><string>db</string><string>sqlite</string></array></dict>
+		</dict>
+	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
 </dict>
 </plist>
