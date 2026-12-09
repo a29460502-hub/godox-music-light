@@ -8,8 +8,8 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // CI 會帶入 build 編號，讓新版可以直接覆蓋安裝
-        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
-        versionName System.getenv("VERSION_NAME") ?: "1.0"
+        versionCode = Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
+        versionName = System.getenv("VERSION_NAME") ?: "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -23,16 +23,16 @@ android {
     signingConfigs {
         sideload {
             if (ks.exists()) {
-                storeFile ks
-                storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias System.getenv("KEY_ALIAS") ?: "cue"
-                keyPassword System.getenv("KEYSTORE_PASSWORD")
+                storeFile = ks
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS") ?: "cue"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
             }
         }
     }
     buildTypes {
         release {
-            if (ks.exists()) signingConfig signingConfigs.sideload else signingConfig signingConfigs.debug
+            signingConfig = ks.exists() ? signingConfigs.sideload : signingConfigs.debug
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
