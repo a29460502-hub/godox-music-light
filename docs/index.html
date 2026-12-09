@@ -180,7 +180,7 @@ input[type=range].tall::-moz-range-track{height:12px;border-radius:6px}
 .dots i{width:18px;height:18px;border-radius:50%;border:1.5px solid #2c2c32;font:700 9px/15px -apple-system,sans-serif;text-align:center;color:#111;font-style:normal}
 .dots i.keep{background:transparent!important;border-style:dashed;color:#555}
 .tag{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--s3);color:var(--acc);font-size:13px;font-weight:700}
-.showbtn{width:100%;min-height:58px;border-radius:15px;background:var(--s2);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.showbtn{width:100%;min-height:58px;border-radius:15px;background:var(--s2);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 12px}
 .showbtn svg{width:22px;height:22px}
 .recbar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + var(--navh));z-index:7;background:#1a1212f5;backdrop-filter:blur(12px);border-top:1.5px solid var(--live);padding:10px 0 12px}
 .recbar .in{max-width:640px;margin:0 auto}
@@ -262,6 +262,96 @@ body.rec .toast{bottom:calc(env(safe-area-inset-bottom) + var(--navh) + 128px)}
 body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
 .toast.show{opacity:1}.toast.act{pointer-events:auto}
 .toast button{color:var(--acc);font-weight:800;min-height:32px}
+
+/* ===================== 版面：手機直／橫、平板直／橫 =====================
+   窄直式（手機直拿）：底部分頁、單欄、抽屜從下方出來（上面的預設樣式）
+   側邊分頁（平板任何方向、手機橫拿）：分頁移到左側，抽屜從右側滑出 */
+.app{max-width:640px}
+@media (min-width:768px), (orientation:landscape) and (max-height:540px){
+  :root{--railw:calc(env(safe-area-inset-left) + 88px)}
+  body{padding-left:var(--railw)}
+  .app,body.rec .app{max-width:1180px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
+  body.rec .app{padding-bottom:calc(env(safe-area-inset-bottom) + 140px)}
+  .top{padding-right:calc(env(safe-area-inset-right) + 14px)}
+  .page{padding:0 calc(env(safe-area-inset-right) + 18px) 0 18px}
+  .banner{width:calc(100% - 36px - env(safe-area-inset-right));margin:2px calc(env(safe-area-inset-right) + 18px) 14px 18px}
+  .nav{right:auto;top:0;bottom:0;width:var(--railw);border-top:0;border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 64px) 0 env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .nav div{display:flex;flex-direction:column;gap:6px}
+  .nav button{height:74px;border-radius:14px;margin:0 8px}
+  .nav button[aria-selected=true]{background:#ffb34014}
+  .recbar{left:var(--railw);bottom:0;padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+  .recbar .in{max-width:1180px}
+  .toast{bottom:calc(env(safe-area-inset-bottom) + 22px);left:calc(50% + var(--railw) / 2)}
+  body.rec .toast{bottom:calc(env(safe-area-inset-bottom) + 130px)}
+  body.showing .toast{left:50%}
+  /* 抽屜改成右側面板 */
+  .sheet{left:auto;right:0;top:0;bottom:0;width:min(460px,100%);max-width:none;margin:0;max-height:none;height:100dvh;border-top:0;border-left:1px solid var(--line);border-radius:20px 0 0 20px;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 18px) calc(env(safe-area-inset-bottom) + 22px) 18px;transform:translateX(105%)}
+  .sheet .grab{display:none}
+  .sh{top:-14px}
+  /* 燈光：卡片排成多欄 */
+  #lList{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  #lList .dcard{margin:0}
+  #lList .dcard.all{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .lstrip{height:92px}
+  .wave{height:150px}
+  .noaudio{height:150px}
+}
+/* 寬螢幕橫放（平板橫拿、手機橫拿）：歌曲頁兩欄、燈位圖和燈卡片並排、拍攝模式兩欄 */
+@media (orientation:landscape) and (min-width:900px), (orientation:landscape) and (max-height:540px){
+  #p-song:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+  .songL{position:sticky;top:calc(env(safe-area-inset-top) + 58px);max-height:calc(100dvh - 72px);overflow:auto;scrollbar-width:none}
+  .songR{min-height:200px}
+  #lBody.plotv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  #lBody.plotv #viewSeg{grid-column:1/-1}
+  #lBody.plotv #plotBox{position:sticky;top:calc(env(safe-area-inset-top) + 64px)}
+  #lBody.plotv #lList{grid-template-columns:1fr}
+  .shoot .in{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+  .shoot .showtop{grid-column:1/-1}
+  .shR{position:sticky;top:0}
+  .shR .gowrap{margin-top:0!important}
+  .shR .big{min-height:170px;font-size:30px}
+  .shR .showbtns button{min-height:72px}
+}
+/* 手機橫拿：高度很矮，壓縮垂直空間 */
+@media (orientation:landscape) and (max-height:540px){
+  :root{--railw:calc(env(safe-area-inset-left) + 76px)}
+  .top{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px}
+  .top h1{font-size:19px}
+  .nav{padding-top:calc(env(safe-area-inset-top) + 50px)}
+  .nav button{height:62px;margin:0 6px;font-size:11px}
+  .banner{padding:8px 12px;margin-bottom:8px}
+  .banner small{display:none}
+  .wave,.noaudio{height:84px}
+  .card{padding:10px 12px}
+  .trans{margin-top:6px}
+  .tb,.pv,.recb{height:46px}
+  .tc b{font-size:20px}
+  .showbtn{min-height:46px;font-size:15px}
+  .lstrip{height:64px}
+  .shoot{padding-top:calc(env(safe-area-inset-top) + 6px)}
+  .now{padding:10px 14px}
+  .now .lab{font-size:28px}
+  .next{padding:8px 14px}
+  .next .cd{font-size:28px}
+  .shR .big{min-height:120px}
+  .shR .showbtns button{min-height:54px}
+  .recs button .lstrip{height:30px}
+  .recbar{padding-top:6px}
+  .recbar .cap{padding-bottom:4px}
+  .count{font-size:120px}
+  .songL{top:calc(env(safe-area-inset-top) + 46px);max-height:calc(100dvh - 54px)}
+  body.rec .songL{max-height:calc(100dvh - 160px)}
+  body.rec .showbtn,body.rec #songBtn svg{display:none}
+  body.rec .wave{height:64px}
+}
+/* 平板直拿：單欄但更寬，換燈點和波形加大 */
+@media (min-width:768px) and (orientation:portrait){
+  .wave,.noaudio{height:180px}
+  .now .lab{font-size:44px}
+  .big{min-height:110px;font-size:30px}
+  .shoot .in{max-width:760px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -297,6 +387,7 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
 
   <!-- 歌曲 -->
   <section class="page" id="p-song" hidden>
+   <div class="songL">
     <div class="row between" style="margin-bottom:4px">
       <button class="song" id="songBtn" aria-haspopup="dialog"><span id="songName">歌曲</span><svg viewBox="0 0 12 8"><path d="M0 0h12L6 8z" fill="currentColor"/></svg></button>
     </div>
@@ -315,9 +406,12 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
         <button class="pill" id="pvLightBtn" aria-pressed="true">編輯時燈同步</button>
       </div>
     </div>
+    <button class="showbtn" id="showBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>進入拍攝模式</button>
+   </div>
+   <div class="songR">
     <div class="row between" style="margin:6px 4px 4px"><span class="cap">換燈點</span><span class="cap" id="qCount"></span></div>
     <div id="cueList"></div>
-    <button class="showbtn" id="showBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>進入拍攝模式</button>
+   </div>
   </section>
 </div>
 
@@ -339,6 +433,7 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
     <span class="nm" id="showName"></span>
     <span class="take">TAKE <span id="takeN">1</span><button id="takeReset" aria-label="Take 歸零">↺</button></span>
   </div>
+  <div class="shL">
   <div class="now">
     <div class="cap">現在</div>
     <div class="lab" id="nowLab">—</div>
@@ -349,12 +444,15 @@ body.showing .toast{bottom:calc(env(safe-area-inset-bottom) + 20px)}
   <div class="bar" id="showBar"></div>
   <div class="cap" style="margin:0 2px 6px">從這裡開始</div>
   <div class="sections" id="sections"></div>
-  <div style="margin-top:12px"><button class="big" id="goBtn"></button></div>
+  </div>
+  <div class="shR">
+  <div style="margin-top:12px" class="gowrap"><button class="big" id="goBtn"></button></div>
   <div class="showbtns">
     <button id="boBtn" aria-pressed="false">全黑</button>
     <button id="lockBtn">鎖定畫面</button>
   </div>
   <div class="pills"><button class="pill" id="cntBtn" aria-pressed="true">倒數 3 秒</button></div>
+  </div>
 </div></div>
 
 <div class="count" id="count" aria-live="assertive"></div>
@@ -1157,7 +1255,7 @@ function renderLights() {
   if (!cfg) { $('lImport').onclick = () => openSheet('setSheet'); fixPlot = null; return; }
   const v = opts.adv ? opts.view : 'list';
   $('viewSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
-  $('plotBox').hidden = v !== 'plot';
+  $('plotBox').hidden = v !== 'plot'; $('lBody').classList.toggle('plotv', v === 'plot');
   fixPlot = v === 'plot' ? plot({ el: $('fixPlot'), drag: dragging, sel: null, states: j => shown.get(lights()[j].address), onTap: j => openCtl(lights()[j].address) }) : null;
   $('dragBtn').setAttribute('aria-pressed', dragging); $('dragBtn').textContent = dragging ? '完成' : '移動燈位';
   $('dragHint').textContent = dragging ? '把燈拖到現場的位置。' : '上方是背景，下方是相機。點燈可以調整。';
